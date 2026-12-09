@@ -85,5 +85,19 @@ def publish(repo: Path, *, remote: str, branch: str, push: bool) -> str:
         return "unchanged"
     pushed = _run(repo, "push", remote, branch)
     if pushed.returncode != 0:
-        raise PublishError(pushed.stderr.strip() or "git push failed")
+        # Someone else (for example a code change pushed from elsewhere) moved
+        # the branch. Rebase our JSON commit on top of it and try once more,
+        # otherwise every later publish would be rejected as non-fast-forward.
+        pulled = _run(repo, "pull", "--rebase", "--autostash", remote, branch)
+        if pulled.returncode != 0:
+            _run(repo, "rebase", "--abort")
+            raise PublishError(
+                (pulled.stderr.strip() or pulled.stdout.strip() or "git pull --rebase failed")
+                + " (push was rejected: "
+                + (pushed.stderr.strip() or "git push failed")
+                + ")"
+            )
+        pushed = _run(repo, "push", remote, branch)
+        if pushed.returncode != 0:
+            raise PublishError(pushed.stderr.strip() or "git push failed")
     return "pushed"

@@ -89,5 +89,47 @@ class PublishTests(unittest.TestCase):
                 _ensure_allowlist(["README.md"])
 
 
+class PushRaceTests(unittest.TestCase):
+    def test_push_rebases_when_the_remote_moved(self) -> None:
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            bare = root / "remote.git"
+            _git(root, "init", "--bare", "-b", "main", str(bare))
+            mine = root / "mine"
+            other = root / "other"
+            _git(root, "clone", str(bare), str(mine))
+            for repo in (mine,):
+                _git(repo, "config", "user.email", "poller@example.com")
+                _git(repo, "config", "user.name", "H66 poller test")
+                _git(repo, "config", "commit.gpgsign", "false")
+            for relative in ALLOWED_PUBLISH:
+                path = mine / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("{}\n", encoding="utf-8")
+            (mine / "README.md").write_text("one\n", encoding="utf-8")
+            _git(mine, "add", "--", ".")
+            _git(mine, "commit", "-m", "base")
+            _git(mine, "push", "origin", "HEAD:main")
+            _git(mine, "branch", "--set-upstream-to=origin/main")
+            _git(root, "clone", str(bare), str(other))
+            _git(other, "config", "user.email", "other@example.com")
+            _git(other, "config", "user.name", "Other")
+            _git(other, "config", "commit.gpgsign", "false")
+            (other / "README.md").write_text("two\n", encoding="utf-8")
+            _git(other, "commit", "-am", "code change from elsewhere")
+            _git(other, "push", "origin", "HEAD:main")
+
+            (mine / "docs" / "data" / "latest.json").write_text('{"schema": 1}\n', encoding="utf-8")
+            self.assertEqual(publish(mine, remote="origin", branch="main", push=True), "pushed")
+            log = subprocess.run(
+                ["git", "-C", str(bare), "log", "--format=%s", "main"],
+                check=True,
+                capture_output=True,
+                text=True,
+            ).stdout.splitlines()
+            self.assertEqual(log[0], "Update heat pump readings")
+            self.assertIn("code change from elsewhere", log)
+
+
 if __name__ == "__main__":
     unittest.main()

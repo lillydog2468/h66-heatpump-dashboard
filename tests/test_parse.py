@@ -136,5 +136,21 @@ class ParseTests(unittest.TestCase):
         self.assertFalse(parsed.status.alarm_active)
 
 
+class RunningCompressorTests(unittest.TestCase):
+    def test_value_is_the_last_cell_not_the_0w_consumption_link(self) -> None:
+        html = FIXTURE.read_text(encoding="utf-8")
+        row = "<td>&nbsp;1A01</td><td>Compressor"
+        start = html.index(row)
+        end = html.index("</tr>", start)
+        # Same shape as the live page: name cell with a 0W link, a stray </td>, then the value.
+        live = (
+            "<td>&nbsp;1A01</td><td>Compressor&nbsp;&nbsp;<a href='?id=27'>"
+            "<span class = 'setting'>0W</span></a></td></td><td>1&nbsp;</td>"
+        )
+        parsed = parse_html(html[:start] + live + html[end:])
+        self.assertEqual(parsed.registers["1A01"].value, 1.0)
+        self.assertEqual(parsed.registers["1A01"].name, "Compressor")
+
+
 if __name__ == "__main__":
     unittest.main()
