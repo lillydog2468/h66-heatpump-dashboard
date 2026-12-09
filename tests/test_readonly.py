@@ -201,6 +201,8 @@ class ReadOnlyTests(unittest.TestCase):
                 continue
             if ".git" in path.parts:
                 continue
+            if path == ROOT / "config.json":
+                continue  # local, gitignored, holds the real gateway address
             text = path.read_text(encoding="utf-8", errors="ignore")
             for banned in BANNED_IN_REPO:
                 self.assertNotIn(banned, text, f"{banned} in {path}")
