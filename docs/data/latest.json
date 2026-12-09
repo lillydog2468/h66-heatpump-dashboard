@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-09T17:40:10Z",
+  "updated": "2026-12-09T17:50:45Z",
   "status": {
     "version": "360801",
     "controller": "Rego 600",
-    "system_time": "18:40:10",
-    "uptime": "0d, 7h, 39m",
+    "system_time": "18:50:45",
+    "uptime": "0d, 7h, 49m",
     "boot_count": 2,
     "set_count": 2,
     "hd_online": "down",
@@ -18,7 +18,7 @@
   "compressor": "idle",
   "mode": "hot_water",
   "boost_minutes": 0,
-  "heat_carrier_delta": 12,
+  "heat_carrier_delta": 12.1,
   "power_configured": false,
   "readings": [
     {
@@ -35,36 +35,36 @@
       "label": "Heat carrier return",
       "device_name": "Heat carrier Return",
       "group": "temperature",
-      "value": 35.8,
+      "value": 38.9,
       "unit": "°C",
-      "display": "35.8 °C"
+      "display": "38.9 °C"
     },
     {
       "id": "0004",
       "label": "Heat carrier forward",
       "device_name": "Heat carrier Forwrd",
       "group": "temperature",
-      "value": 47.8,
+      "value": 51,
       "unit": "°C",
-      "display": "47.8 °C"
+      "display": "51.0 °C"
     },
     {
       "id": "0005",
       "label": "Brine in",
       "device_name": "Brine in/Evaporator",
       "group": "temperature",
-      "value": 10.4,
+      "value": 10.6,
       "unit": "°C",
-      "display": "10.4 °C"
+      "display": "10.6 °C"
     },
     {
       "id": "0006",
       "label": "Brine out",
       "device_name": "Brine out/Condenser",
       "group": "temperature",
-      "value": 10.9,
+      "value": 11.1,
       "unit": "°C",
-      "display": "10.9 °C"
+      "display": "11.1 °C"
     },
     {
       "id": "0007",
@@ -80,18 +80,18 @@
       "label": "Hot water, top",
       "device_name": "Warm water 1 / Top",
       "group": "temperature",
-      "value": 42.2,
+      "value": 45.9,
       "unit": "°C",
-      "display": "42.2 °C"
+      "display": "45.9 °C"
     },
     {
       "id": "000B",
       "label": "Hot gas",
       "device_name": "Hot gas",
       "group": "temperature",
-      "value": 9.1,
+      "value": 9,
       "unit": "°C",
-      "display": "9.1 °C"
+      "display": "9.0 °C"
     },
     {
       "id": "3104",
