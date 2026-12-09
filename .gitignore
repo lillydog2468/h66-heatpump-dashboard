@@ -1,4 +1,4 @@
-data/
+/data/
 config.json
 __pycache__/
 *.py[cod]
