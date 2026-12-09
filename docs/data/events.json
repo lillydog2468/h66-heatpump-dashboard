@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-09T19:15:30Z",
+  "updated": "2026-12-09T19:26:05Z",
   "events": [
     {
       "t": "2026-12-09T15:54:12Z",
@@ -86,6 +86,24 @@
       "from": 0,
       "to": 1,
       "mode": "hot_water"
+    },
+    {
+      "t": "2026-12-09T19:17:03Z",
+      "kind": "setpoint_change",
+      "summary": "External control changed from 1 to 0",
+      "label": "External control",
+      "from": 1,
+      "to": 0,
+      "unit": "",
+      "id": "1233"
+    },
+    {
+      "t": "2026-12-09T19:24:34Z",
+      "kind": "valve_change",
+      "summary": "Diverter valve moved to heating",
+      "from": 1,
+      "to": 0,
+      "mode": "heating"
     }
   ]
 }

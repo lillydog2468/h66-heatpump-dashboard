@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-09T19:15:30Z",
+  "updated": "2026-12-09T19:26:05Z",
   "status": {
     "version": "360801",
     "controller": "Rego 600",
-    "system_time": "20:15:29",
-    "uptime": "0d, 9h, 14m",
+    "system_time": "20:26:05",
+    "uptime": "0d, 9h, 25m",
     "boot_count": 2,
     "set_count": 4,
     "hd_online": "down",
@@ -16,9 +16,9 @@
     "alarm_description": null
   },
   "compressor": "running",
-  "mode": "hot_water",
+  "mode": "heating",
   "boost_minutes": 0,
-  "heat_carrier_delta": 0.5,
+  "heat_carrier_delta": 14.6,
   "power_configured": false,
   "readings": [
     {
@@ -26,45 +26,45 @@
       "label": "Radiator return",
       "device_name": "Radiator Return",
       "group": "temperature",
-      "value": 22.6,
+      "value": 24.2,
       "unit": "°C",
-      "display": "22.6 °C"
+      "display": "24.2 °C"
     },
     {
       "id": "0003",
       "label": "Heat carrier return",
       "device_name": "Heat carrier Return",
       "group": "temperature",
-      "value": 21.2,
+      "value": 25.6,
       "unit": "°C",
-      "display": "21.2 °C"
+      "display": "25.6 °C"
     },
     {
       "id": "0004",
       "label": "Heat carrier forward",
       "device_name": "Heat carrier Forwrd",
       "group": "temperature",
-      "value": 21.7,
+      "value": 40.2,
       "unit": "°C",
-      "display": "21.7 °C"
+      "display": "40.2 °C"
     },
     {
       "id": "0005",
       "label": "Brine in",
       "device_name": "Brine in/Evaporator",
       "group": "temperature",
-      "value": 13.5,
+      "value": 10.5,
       "unit": "°C",
-      "display": "13.5 °C"
+      "display": "10.5 °C"
     },
     {
       "id": "0006",
       "label": "Brine out",
       "device_name": "Brine out/Condenser",
       "group": "temperature",
-      "value": 13.4,
+      "value": 5.3,
       "unit": "°C",
-      "display": "13.4 °C"
+      "display": "5.3 °C"
     },
     {
       "id": "0007",
@@ -80,18 +80,18 @@
       "label": "Hot water, top",
       "device_name": "Warm water 1 / Top",
       "group": "temperature",
-      "value": 40.9,
+      "value": 48.4,
       "unit": "°C",
-      "display": "40.9 °C"
+      "display": "48.4 °C"
     },
     {
       "id": "000B",
       "label": "Hot gas",
       "device_name": "Hot gas",
       "group": "temperature",
-      "value": 7.5,
+      "value": 11.9,
       "unit": "°C",
-      "display": "7.5 °C"
+      "display": "11.9 °C"
     },
     {
       "id": "3104",
@@ -206,9 +206,9 @@
       "label": "External control",
       "device_name": "External control",
       "group": "setting",
-      "value": 1,
+      "value": 0,
       "unit": "",
-      "display": "On"
+      "display": "Off"
     },
     {
       "id": "020A",
@@ -296,9 +296,9 @@
       "label": "Diverter valve",
       "device_name": "Switch valve 1",
       "group": "operation",
-      "value": 1,
+      "value": 0,
       "unit": "",
-      "display": "Hot water"
+      "display": "Heating"
     },
     {
       "id": "1A20",
