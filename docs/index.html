@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f3efe7">
+  <title>Heat pump</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to readings</a>
+  <header class="top">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">IVT Greenline C · Rego 600</p>
+        <h1>Heat pump</h1>
+      </div>
+      <nav aria-label="Pages">
+        <a href="index.html" aria-current="page">Dashboard</a>
+        <a href="alarms.html">Alarms</a>
+        <a href="lifetime.html">Lifetime</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    <div class="wrap" id="app">
+      <p class="quiet">Loading readings…</p>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>Read-only. This page cannot change the heat pump. No address, IP address, or MAC address is published.</p>
+    </div>
+  </footer>
+  <noscript><p class="wrap">This dashboard needs JavaScript to load the readings.</p></noscript>
+  <script src="site-config.js"></script>
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
+  <script src="js/format.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

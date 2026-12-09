@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f3efe7">
+  <title>Alarms · Heat pump</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to alarms</a>
+  <header class="top">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">IVT Greenline C · Rego 600</p>
+        <h1>Alarms</h1>
+      </div>
+      <nav aria-label="Pages">
+        <a href="index.html">Dashboard</a>
+        <a href="alarms.html" aria-current="page">Alarms</a>
+        <a href="lifetime.html">Lifetime</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    <div class="wrap">
+      <div class="explain">
+        <p>High-pressure trips are alarm code 15, the high pressure switch. Each one below is a moment the poller saw the alarm come on, with the readings at that moment and how long the compressor had been running.</p>
+        <p>The pump’s own alarm list, menu row 11 at service level K2, stays on the controller display. The gateway cannot read it. This log starts when polling starts.</p>
+      </div>
+      <div id="app" class="section">
+        <p class="quiet">Loading alarms…</p>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>Read-only. This page cannot change the heat pump.</p>
+    </div>
+  </footer>
+  <script src="js/format.js"></script>
+  <script src="js/alarms.js"></script>
+</body>
+</html>

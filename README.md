@@ -1,2 +1,266 @@
-# h66-heatpump-dashboard
-Read-only dashboard for Keith's IVT Greenline heat pump via Husdata H66
+# Heat pump dashboard
+
+A read-only view of an IVT Greenline C ground-source heat pump with a Rego 600 controller, read through a Husdata H66 gateway.
+
+The gateway sits on the home network. A Mac on that network polls the H66 home page, keeps a local history, and publishes compact JSON. GitHub Pages serves a static site from `docs/`, so the dashboard can be opened from anywhere.
+
+```
+Mac (launchd, /usr/bin/python3)
+    |  HTTP GET /     every 90 seconds
+    v
+H66 gateway
+    |
+    v
+SQLite  data/h66.db     (on the Mac, not in git)
+    |
+    v  about every 10 minutes, and only if a reading changed the files
+docs/data/*.json  -- git commit and push -->  GitHub  -->  GitHub Pages
+```
+
+The poller is Python 3 from the standard library only. It does not need pip packages, and it does not need the `gh` CLI.
+
+## What you can see
+
+- Whether the compressor is running or idle, and whether the diverter valve is on heating or hot water.
+- Any active alarm, the last high-pressure trip (code 15), and how long the compressor had been running.
+- Temperatures, including brine in and out, heat-carrier forward and return and the gap between them, hot gas, hot water, outdoor, and radiator return.
+- Compressor, valve, and pump bands over 24 hours, 7 days, and 30 days.
+- Lifetime hour counters, the heating / hot-water split, hours gained since polling started, and hours added per day and per week.
+- A log of setpoint changes and of hot-water boost start and end.
+- How old the published reading is. A live reading older than 20 minutes is marked stale.
+
+Sensors that read about −48 °C are not fitted and are hidden. Power and kilowatt-hours are hidden while they read 0, which they do until the H66 power counter is configured.
+
+## What the pump does not remember
+
+The Rego 600 does not give the H66 a history. There is no start counter, no alarm count, and no energy total in the registers this gateway publishes. `CFAA` (power) and `5FAB` (kWh) stay at 0 until someone configures them on the H66.
+
+The four hour counters are running totals:
+
+| Register | Meaning | Captured value |
+| --- | --- | --- |
+| 6C55 | Compressor hours, heating | 10,035 h |
+| 6C56 | Compressor hours, hot water | 13,033 h |
+| 6C58 | Auxiliary hours, heating | 1,018 h |
+| 6C59 | Auxiliary hours, hot water | 1,432 h |
+
+The poller stores those totals each time it reads. Daily and weekly figures are the difference between snapshots. They start when polling starts. Nothing on the site reconstructs the years before that.
+
+The controller’s own alarm list (menu row 11, service level K2) is only on the pump’s display. The H66 cannot read it. Code 15 in this project is whatever the poller saw on the home page, not a copy of that menu.
+
+Yearly averages divide the totals by the pump’s age. The age is `commissioned_year` in the config, default **2004**, shown on the site as **approx., ~22 years**. It is not read from the pump. Change the year if it is wrong.
+
+`1A07` is the diverter valve: 0 heating, 1 hot water. `1A20` is the alarm flag. `BA91` is the last alarm code and stays put after the alarm clears. 15 is the high pressure switch.
+
+## Safety
+
+The poller is strictly read-only.
+
+- The only HTTP call is `GET` of the gateway home page, path `/`.
+- `/log` is on the allowlist so a future read could use it. The poller does not request it.
+- A query string is rejected, so a settings link such as `?id=` cannot be fetched.
+- `/config`, `/registers`, `/lcd`, and every other path are rejected.
+- There is no request body and no code path that posts a setting.
+- `poller/boost.py` is a disabled stub. Calling it raises `NotImplementedError`. It does not open a connection.
+
+`tests/test_readonly.py` checks the allowlist, scans the poller source, and runs one poll against a local server, asserting the only request was `GET /`.
+
+The H66’s own setting-count is shown on the dashboard. A read-only poller should not make that number rise.
+
+Trade-style retries do not apply here. A failed read is logged and tried again on the next interval. A failed read never writes over the last good JSON, so a gateway outage leaves the site showing the previous reading until it becomes stale.
+
+## Privacy
+
+This repository is public. Anyone with the link can see temperatures, run hours, and alarms.
+
+The published JSON and the site do not contain the gateway’s IP address, MAC address, or Wi-Fi signal. Those fields are parsed only so the tests can prove they are thrown away. They are not stored in SQLite and not written to `docs/data/`.
+
+The pages send `noindex`, which keeps them out of search engines. The repository itself is still public. Do not put the gateway address, a token, or a password in a committed file. `config.json` is gitignored.
+
+The example address in `config.example.json` is `192.0.2.65`, which is a documentation address, not the gateway.
+
+## Preview data
+
+`docs/data/*.json` is shipped with `"sample": true` so the site renders before the Mac has polled. The latest values match a captured H66 home page (alarm code 15, compressor idle, valve on hot water, the temperatures and hour counters from that page). The month of earlier points is a preview so the graphs and the alarm log have something to draw. It is not an archive from the pump. The first real export sets `"sample": false` and replaces these files.
+
+## Layout
+
+| Path | Role |
+| --- | --- |
+| `poller/` | Read, parse, store, detect events, export JSON, git publish |
+| `tests/` | Parser, events, export privacy, read-only allowlist |
+| `docs/` | The GitHub Pages site |
+| `docs/data/` | `latest.json`, `series-24h.json`, `series-7d.json`, `series-30d.json`, `events.json`, `alarms.json`, `lifetime.json` |
+| `launchd/com.keith.h66poller.plist` | launchd template |
+| `config.example.json` | Copy to `config.json` and edit |
+| `data/h66.db` | Created on the Mac. Gitignored |
+
+Events recorded locally: compressor start and stop, diverter valve changes, alarm raised and cleared (with every fitted register at the trip and the few samples before it), hot-water boost start and end, and changes to setting registers `0203`, `2204`, `2205`, `0207`, `0208`, `020B`, `7209`, `1215`, `B21B`, `1233`, `020A`, and `2210`.
+
+Register `7209` is the extra-hot-water timer. The Rego counts it down itself, so the log records the start, the end, and any increase. It does not record every countdown step.
+
+The published `events.json` is a short list (setpoint and boost history, plus the last fortnight of other events). Full alarm snapshots are in `alarms.json`. The SQLite file on the Mac keeps the full local history.
+
+## Set up the Mac
+
+The Mac needs to be on the same network as the H66. `/usr/bin/python3` and `git` are enough.
+
+```bash
+cd ~
+git clone git@github.com:lillydog2468/h66-heatpump-dashboard.git
+cd h66-heatpump-dashboard
+python3 -m unittest discover -s tests
+cp config.example.json config.json
+```
+
+Edit `config.json`:
+
+- `h66_url` is the gateway’s home page. Use the address of the H66, with no path and no query. The poller always requests `/` on that host. The value in `config.example.json` is a documentation address, not a real gateway.
+- `repo_path` is the clone, or leave `.` if launchd’s working directory is the clone.
+- `poll_interval_seconds` defaults to 90. Use something from 60 to 120.
+- `export_interval_seconds` defaults to 600 (about 10 minutes).
+- `commissioned_year` defaults to 2004.
+- `git_push` should stay true once git auth works.
+
+Check the gateway without writing anything:
+
+```bash
+python3 -m poller --dry-run
+```
+
+That prints a one-paragraph summary. It does not create the database and it does not touch git.
+
+One real cycle, writing JSON locally but not pushing:
+
+```bash
+python3 -m poller --once --no-push
+python3 -m http.server -d docs 8765
+```
+
+Open `http://127.0.0.1:8765/`. Then install launchd so it keeps running.
+
+### launchd
+
+Edit the three paths in `launchd/com.keith.h66poller.plist` if the clone is not `~/h66-heatpump-dashboard` under the user `keith`.
+
+```bash
+cp launchd/com.keith.h66poller.plist ~/Library/LaunchAgents/
+launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.keith.h66poller.plist 2>/dev/null || true
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.keith.h66poller.plist
+launchctl enable gui/$(id -u)/com.keith.h66poller
+launchctl kickstart -k gui/$(id -u)/com.keith.h66poller
+```
+
+On an older macOS, `launchctl load ~/Library/LaunchAgents/com.keith.h66poller.plist` and `launchctl unload …` do the same job.
+
+Logs:
+
+```bash
+tail -f ~/Library/Logs/h66poller.log
+tail -f ~/Library/Logs/h66poller.err
+```
+
+A gateway that is off is logged and retried. The process stays up.
+
+Uninstall:
+
+```bash
+launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.keith.h66poller.plist
+rm ~/Library/LaunchAgents/com.keith.h66poller.plist
+```
+
+The database `data/h66.db` can stay. Delete it only if you want the history to start again. Deleting it does not change the pump.
+
+## Git push from the Mac
+
+The poller commits and pushes only the JSON files under `docs/data/`. If they have not changed, it does nothing. It will not commit `config.json`, the database, or anything else. A push that fails is logged; the poller keeps reading.
+
+There is no `gh` CLI on the Mac. Use either a deploy key or a fine-grained personal access token, limited to this repository.
+
+### Deploy key
+
+```bash
+ssh-keygen -t ed25519 -f ~/.ssh/h66_dashboard -C "h66-poller"
+```
+
+Add `~/.ssh/h66_dashboard.pub` in GitHub → this repository → Settings → Deploy keys, with **Allow write access**.
+
+`~/.ssh/config`:
+
+```
+Host github-h66
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/h66_dashboard
+  IdentitiesOnly yes
+```
+
+```bash
+git remote set-url origin git@github-h66:lillydog2468/h66-heatpump-dashboard.git
+git push origin main
+```
+
+The first push confirms the key. After that, launchd can push without a prompt.
+
+### Fine-grained personal access token
+
+Create a token at GitHub → Settings → Developer settings → Fine-grained tokens.
+
+- Repository access: only `h66-heatpump-dashboard`
+- Permissions: Contents, Read and write
+
+```bash
+git remote set-url origin https://github.com/lillydog2468/h66-heatpump-dashboard.git
+git push origin main
+```
+
+Use your GitHub username and the token as the password. macOS Keychain stores it. Do not put the token in `config.json` or in the repository.
+
+`git` on the Mac needs a name and email (`git config --global user.name` and `user.email`) or the commit step will fail and the log will say so. The JSON files are still written locally.
+
+## GitHub Pages
+
+In the repository: Settings → Pages → Build and deployment → Deploy from a branch → Branch `main`, folder `/docs` → Save.
+
+The site is then:
+
+https://lillydog2468.github.io/h66-heatpump-dashboard/
+
+The first deploy can take a minute. After that, each push of `docs/data/` updates the readings. The browser fetches the JSON with `cache: "no-store"`.
+
+## Point it at another gateway
+
+Change `h66_url` in `config.json` and restart the job:
+
+```bash
+launchctl kickstart -k gui/$(id -u)/com.keith.h66poller
+```
+
+Use the home page URL only. The address stays in `config.json` on the Mac. It is not written into the JSON that gets pushed.
+
+Environment variables override the file if you would rather not edit it: `H66_URL`, `H66_POLL_INTERVAL`, `H66_EXPORT_INTERVAL`, `H66_COMMISSIONED_YEAR`, `H66_REPO`, `H66_DB`, `H66_GIT_PUSH`, `H66_CONFIG`.
+
+## Planned: hot water boost
+
+Not built. Nothing in this repository can start or cancel a boost, and nothing talks to Hubitat.
+
+What is on the site today is display only. Register `7209` (Extra hot water, 0–1440 minutes) is shown as **Boost active, X min left** or **No boost**. When the value leaves 0, or returns to 0, the poller logs a start or end with the time and the duration. The Rego counts the minutes down itself.
+
+The public page must not hold a token. The only control it can offer is a link. Set `boostHref` in `docs/site-config.js` to a Hubitat dashboard URL you are willing to publish, or leave it blank. Do not put the H66 address or a token in that file.
+
+A future design, which needs an explicit go-ahead before any of it is written:
+
+- A Hubitat virtual switch, exposed to HomeKit, is watched by the Mac poller.
+- The poller would post `SETHP:7209=<minutes>` as a form body to the H66 page `.`, read `7209` back to confirm, and refuse if alarm `1A20` is active or a boost is already running.
+- The Rego counts down. The poller would send 0 to cancel early, and turn the Hubitat switch off when the timer reaches 0.
+- Every step would be logged.
+
+Until that is approved, `poller/boost.py` only raises an error. There is no HTTP client for it, and the tests fail if a POST or a settings write appears in `poller/`.
+
+## Tests
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+The fixture under `tests/fixtures/` is a captured home page with the address and MAC replaced by documentation values.

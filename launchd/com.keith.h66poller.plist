@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.keith.h66poller</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/python3</string>
+    <string>-m</string>
+    <string>poller</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/keith/h66-heatpump-dashboard</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>H66_CONFIG</key>
+    <string>/Users/keith/h66-heatpump-dashboard/config.json</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>10</integer>
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>StandardOutPath</key>
+  <string>/Users/keith/Library/Logs/h66poller.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/keith/Library/Logs/h66poller.err</string>
+</dict>
+</plist>
