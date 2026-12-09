@@ -70,6 +70,15 @@ class PublishTests(unittest.TestCase):
             again = publish(repo, remote="origin", branch="main", push=False)
             self.assertEqual(again, "unchanged")
 
+    def test_published_json_is_not_gitignored(self) -> None:
+        repo = Path(__file__).resolve().parents[1]
+        result = subprocess.run(
+            ["git", "-C", str(repo), "check-ignore", "docs/data/latest.json"],
+            capture_output=True,
+            text=True,
+        )
+        self.assertNotEqual(result.returncode, 0, result.stdout)
+
     def test_refuses_a_path_outside_the_json(self) -> None:
         with TemporaryDirectory() as tmp:
             repo = Path(tmp)
