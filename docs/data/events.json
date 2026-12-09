@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-09T17:50:45Z",
+  "updated": "2026-12-09T18:01:21Z",
   "events": [
     {
       "t": "2026-12-09T15:54:12Z",
@@ -48,6 +48,14 @@
       "summary": "High pressure switch (HP) tripped (code 15)",
       "code": 15,
       "description": "High pressure switch (HP)"
+    },
+    {
+      "t": "2026-12-09T17:53:49Z",
+      "kind": "valve_change",
+      "summary": "Diverter valve moved to heating",
+      "from": 1,
+      "to": 0,
+      "mode": "heating"
     }
   ]
 }
