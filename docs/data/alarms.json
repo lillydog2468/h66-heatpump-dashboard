@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-09T21:22:38Z",
+  "updated": "2026-12-09T21:33:19Z",
   "alarms": [
     {
       "code": 15,
@@ -3544,8 +3544,8 @@
         }
       ],
       "t": "2026-12-09T19:57:50Z",
-      "cleared_at": null,
-      "active": true
+      "cleared_at": "2026-12-09T21:33:19Z",
+      "active": false
     }
   ]
 }
