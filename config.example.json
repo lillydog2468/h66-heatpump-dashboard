@@ -1,0 +1,14 @@
+{
+  "h66_url": "http://192.0.2.65/",
+  "poll_interval_seconds": 90,
+  "export_interval_seconds": 600,
+  "timeout_seconds": 20,
+  "repo_path": ".",
+  "db_path": "data/h66.db",
+  "commissioned_year": 2004,
+  "timezone": "Europe/London",
+  "git_remote": "origin",
+  "git_branch": "main",
+  "git_push": true,
+  "preceding_samples": 5
+}

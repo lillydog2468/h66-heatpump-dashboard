@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f3efe7">
+  <title>Lifetime · Heat pump</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to lifetime totals</a>
+  <header class="top">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">IVT Greenline C · Rego 600</p>
+        <h1>Lifetime</h1>
+      </div>
+      <nav aria-label="Pages">
+        <a href="index.html">Dashboard</a>
+        <a href="alarms.html">Alarms</a>
+        <a href="lifetime.html" aria-current="page">Lifetime</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    <div class="wrap">
+      <div class="explain">
+        <p>The heat pump keeps no history the gateway can read. There is no start counter, no stored alarm log, and no energy total on the Rego 600 registers the H66 publishes. The four hour counters are running totals. The poller writes them down each time it looks, and every chart on this page is worked out from those snapshots.</p>
+        <p>Nothing here reaches back before polling started. The controller’s own alarm list (menu row 11, service level K2) is only on the pump’s display.</p>
+        <p>The age used for the yearly averages is <span id="age-line">the configured commissioning year</span>. It is not read from the pump. Change <span class="id">commissioned_year</span> in the poller config if the year is wrong.</p>
+      </div>
+      <div id="app" class="section">
+        <p class="quiet">Loading totals…</p>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>Read-only. Hour counters cannot be reset from this page.</p>
+    </div>
+  </footer>
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
+  <script src="js/format.js"></script>
+  <script src="js/lifetime.js"></script>
+</body>
+</html>
