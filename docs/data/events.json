@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-09T18:11:56Z",
+  "updated": "2026-12-09T18:22:32Z",
   "events": [
     {
       "t": "2026-12-09T15:54:12Z",
@@ -56,6 +56,23 @@
       "from": 1,
       "to": 0,
       "mode": "heating"
+    },
+    {
+      "t": "2026-12-09T18:15:00Z",
+      "kind": "alarm_cleared",
+      "summary": "High pressure switch (HP) cleared",
+      "code": 15,
+      "description": "High pressure switch (HP)"
+    },
+    {
+      "t": "2026-12-09T18:16:31Z",
+      "kind": "setpoint_change",
+      "summary": "External control changed from 0 to 1",
+      "label": "External control",
+      "from": 0,
+      "to": 1,
+      "unit": "",
+      "id": "1233"
     }
   ]
 }
