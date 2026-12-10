@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-10T13:59:45Z",
+  "updated": "2026-12-10T14:10:23Z",
   "events": [
     {
       "t": "2026-12-09T15:54:12Z",
@@ -524,6 +524,26 @@
       "from": 0,
       "to": 1,
       "mode": "hot_water"
+    },
+    {
+      "t": "2026-12-10T14:02:50Z",
+      "kind": "compressor_stop",
+      "summary": "Compressor stopped"
+    },
+    {
+      "t": "2026-12-10T14:05:51Z",
+      "kind": "valve_change",
+      "summary": "Diverter valve moved to heating",
+      "from": 1,
+      "to": 0,
+      "mode": "heating"
+    },
+    {
+      "t": "2026-12-10T14:08:52Z",
+      "kind": "alarm_raised",
+      "summary": "High pressure switch (HP) tripped (code 15)",
+      "code": 15,
+      "description": "High pressure switch (HP)"
     }
   ]
 }
