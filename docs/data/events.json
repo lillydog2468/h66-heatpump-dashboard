@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-10T14:10:23Z",
+  "updated": "2026-12-10T14:21:01Z",
   "events": [
     {
       "t": "2026-12-09T15:54:12Z",
@@ -540,6 +540,20 @@
     },
     {
       "t": "2026-12-10T14:08:52Z",
+      "kind": "alarm_raised",
+      "summary": "High pressure switch (HP) tripped (code 15)",
+      "code": 15,
+      "description": "High pressure switch (HP)"
+    },
+    {
+      "t": "2026-12-10T14:11:57Z",
+      "kind": "alarm_cleared",
+      "summary": "High pressure switch (HP) cleared",
+      "code": 15,
+      "description": "High pressure switch (HP)"
+    },
+    {
+      "t": "2026-12-10T14:13:28Z",
       "kind": "alarm_raised",
       "summary": "High pressure switch (HP) tripped (code 15)",
       "code": 15,

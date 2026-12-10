@@ -1,24 +1,24 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-10T14:10:23Z",
+  "updated": "2026-12-10T14:21:01Z",
   "status": {
     "version": "360801",
     "controller": "Rego 600",
-    "system_time": "15:10:23",
-    "uptime": "0d, 0h, 47m",
+    "system_time": "15:21:01",
+    "uptime": "0d, 0h, 58m",
     "boot_count": 60,
     "set_count": 4,
     "hd_online": "down",
     "alarm_active": true,
-    "alarm_text": "High pressure switch (HP) (15)",
-    "alarm_code": 15,
-    "alarm_description": "High pressure switch (HP)"
+    "alarm_text": "High return HP (GT9) (16)",
+    "alarm_code": 16,
+    "alarm_description": "High return (GT9)"
   },
   "compressor": "idle",
   "mode": "heating",
   "boost_minutes": 0,
-  "heat_carrier_delta": 8.6,
+  "heat_carrier_delta": -4,
   "power_configured": false,
   "readings": [
     {
@@ -26,45 +26,45 @@
       "label": "Radiator return",
       "device_name": "Radiator Return",
       "group": "temperature",
-      "value": 15,
+      "value": 16.7,
       "unit": "°C",
-      "display": "15.0 °C"
+      "display": "16.7 °C"
     },
     {
       "id": "0003",
       "label": "Heat carrier return",
       "device_name": "Heat carrier Return",
       "group": "temperature",
-      "value": 32.9,
+      "value": 50.3,
       "unit": "°C",
-      "display": "32.9 °C"
+      "display": "50.3 °C"
     },
     {
       "id": "0004",
       "label": "Heat carrier forward",
       "device_name": "Heat carrier Forwrd",
       "group": "temperature",
-      "value": 41.5,
+      "value": 46.3,
       "unit": "°C",
-      "display": "41.5 °C"
+      "display": "46.3 °C"
     },
     {
       "id": "0005",
       "label": "Brine in",
       "device_name": "Brine in/Evaporator",
       "group": "temperature",
-      "value": 9.1,
+      "value": 9.5,
       "unit": "°C",
-      "display": "9.1 °C"
+      "display": "9.5 °C"
     },
     {
       "id": "0006",
       "label": "Brine out",
       "device_name": "Brine out/Condenser",
       "group": "temperature",
-      "value": 7.9,
+      "value": 9,
       "unit": "°C",
-      "display": "7.9 °C"
+      "display": "9.0 °C"
     },
     {
       "id": "0007",
@@ -80,18 +80,18 @@
       "label": "Hot water, top",
       "device_name": "Warm water 1 / Top",
       "group": "temperature",
-      "value": 43.3,
+      "value": 39.7,
       "unit": "°C",
-      "display": "43.3 °C"
+      "display": "39.7 °C"
     },
     {
       "id": "000B",
       "label": "Hot gas",
       "device_name": "Hot gas",
       "group": "temperature",
-      "value": 13.2,
+      "value": 11.9,
       "unit": "°C",
-      "display": "13.2 °C"
+      "display": "11.9 °C"
     },
     {
       "id": "3104",
@@ -314,9 +314,9 @@
       "label": "Last alarm code",
       "device_name": "Alarm Code",
       "group": "operation",
-      "value": 15,
+      "value": 16,
       "unit": "",
-      "display": "15 · High pressure switch (HP)"
+      "display": "16 · High return (GT9)"
     },
     {
       "id": "6C55",
