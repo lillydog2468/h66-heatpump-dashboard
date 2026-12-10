@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-10T17:32:22Z",
+  "updated": "2026-12-10T17:42:59Z",
   "events": [
     {
       "t": "2026-12-09T15:54:12Z",
@@ -861,6 +861,22 @@
     },
     {
       "t": "2026-12-10T17:21:44Z",
+      "kind": "valve_change",
+      "summary": "Diverter valve moved to hot water",
+      "from": 0,
+      "to": 1,
+      "mode": "hot_water"
+    },
+    {
+      "t": "2026-12-10T17:35:27Z",
+      "kind": "valve_change",
+      "summary": "Diverter valve moved to heating",
+      "from": 1,
+      "to": 0,
+      "mode": "heating"
+    },
+    {
+      "t": "2026-12-10T17:41:29Z",
       "kind": "valve_change",
       "summary": "Diverter valve moved to hot water",
       "from": 0,
