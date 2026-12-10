@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-10T01:27:00Z",
+  "updated": "2026-12-10T01:37:44Z",
   "status": {
     "version": "360801",
     "controller": "Rego 600",
-    "system_time": "02:27:00",
-    "uptime": "0d, 0h, 8m",
-    "boot_count": 18,
+    "system_time": "02:37:44",
+    "uptime": "0d, 0h, 4m",
+    "boot_count": 19,
     "set_count": 4,
     "hd_online": "down",
     "alarm_active": false,
