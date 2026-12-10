@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-10T13:27:54Z",
+  "updated": "2026-12-10T13:38:32Z",
   "events": [
     {
       "t": "2026-12-09T15:54:12Z",
@@ -431,6 +431,99 @@
       "to": 0,
       "unit": "°C",
       "id": "020A"
+    },
+    {
+      "t": "2026-12-10T13:30:59Z",
+      "kind": "setpoint_change",
+      "summary": "Room temperature setpoint changed from 0 to 20 °C",
+      "label": "Room temperature setpoint",
+      "from": 0,
+      "to": 20,
+      "unit": "°C",
+      "id": "0203"
+    },
+    {
+      "t": "2026-12-10T13:30:59Z",
+      "kind": "setpoint_change",
+      "summary": "Room sensor influence changed from 0 to 5",
+      "label": "Room sensor influence",
+      "from": 0,
+      "to": 5,
+      "unit": "",
+      "id": "2204"
+    },
+    {
+      "t": "2026-12-10T13:30:59Z",
+      "kind": "setpoint_change",
+      "summary": "Heat curve changed from 0 to 1.7",
+      "label": "Heat curve",
+      "from": 0,
+      "to": 1.7,
+      "unit": "",
+      "id": "2205"
+    },
+    {
+      "t": "2026-12-10T13:30:59Z",
+      "kind": "setpoint_change",
+      "summary": "Heat curve offset changed from 0 to 1.1 °C",
+      "label": "Heat curve offset",
+      "from": 0,
+      "to": 1.1,
+      "unit": "°C",
+      "id": "0207"
+    },
+    {
+      "t": "2026-12-10T13:30:59Z",
+      "kind": "setpoint_change",
+      "summary": "Hot water stop temperature changed from 0 to 43.9 °C",
+      "label": "Hot water stop temperature",
+      "from": 0,
+      "to": 43.9,
+      "unit": "°C",
+      "id": "0208"
+    },
+    {
+      "t": "2026-12-10T13:30:59Z",
+      "kind": "setpoint_change",
+      "summary": "Hot water difference changed from 0 to 5 °C",
+      "label": "Hot water difference",
+      "from": 0,
+      "to": 5,
+      "unit": "°C",
+      "id": "020B"
+    },
+    {
+      "t": "2026-12-10T13:30:59Z",
+      "kind": "setpoint_change",
+      "summary": "Electric heater limit changed from 0 to 1",
+      "label": "Electric heater limit",
+      "from": 0,
+      "to": 1,
+      "unit": "",
+      "id": "B21B"
+    },
+    {
+      "t": "2026-12-10T13:30:59Z",
+      "kind": "setpoint_change",
+      "summary": "Summer mode changed from 0 to 18 °C",
+      "label": "Summer mode",
+      "from": 0,
+      "to": 18,
+      "unit": "°C",
+      "id": "020A"
+    },
+    {
+      "t": "2026-12-10T13:35:31Z",
+      "kind": "compressor_start",
+      "summary": "Compressor started"
+    },
+    {
+      "t": "2026-12-10T13:35:31Z",
+      "kind": "valve_change",
+      "summary": "Diverter valve moved to hot water",
+      "from": 0,
+      "to": 1,
+      "mode": "hot_water"
     }
   ]
 }

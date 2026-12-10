@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-10T13:27:54Z",
+  "updated": "2026-12-10T13:38:32Z",
   "status": {
     "version": "360801",
     "controller": "Rego 600",
-    "system_time": "14:27:54",
-    "uptime": "0d, 0h, 4m",
+    "system_time": "14:38:32",
+    "uptime": "0d, 0h, 15m",
     "boot_count": 60,
     "set_count": 4,
     "hd_online": "down",
@@ -15,10 +15,10 @@
     "alarm_code": null,
     "alarm_description": null
   },
-  "compressor": "idle",
-  "mode": "heating",
+  "compressor": "running",
+  "mode": "hot_water",
   "boost_minutes": 0,
-  "heat_carrier_delta": 0,
+  "heat_carrier_delta": 14.1,
   "power_configured": false,
   "readings": [
     {
@@ -26,99 +26,72 @@
       "label": "Radiator return",
       "device_name": "Radiator Return",
       "group": "temperature",
-      "value": 0,
+      "value": 11.5,
       "unit": "°C",
-      "display": "0.0 °C"
-    },
-    {
-      "id": "0002",
-      "label": "Radiator forward",
-      "device_name": "Radiator Forward",
-      "group": "temperature",
-      "value": 0,
-      "unit": "°C",
-      "display": "0.0 °C"
+      "display": "11.5 °C"
     },
     {
       "id": "0003",
       "label": "Heat carrier return",
       "device_name": "Heat carrier Return",
       "group": "temperature",
-      "value": 0,
+      "value": 15.4,
       "unit": "°C",
-      "display": "0.0 °C"
+      "display": "15.4 °C"
     },
     {
       "id": "0004",
       "label": "Heat carrier forward",
       "device_name": "Heat carrier Forwrd",
       "group": "temperature",
-      "value": 0,
+      "value": 29.5,
       "unit": "°C",
-      "display": "0.0 °C"
+      "display": "29.5 °C"
     },
     {
       "id": "0005",
       "label": "Brine in",
       "device_name": "Brine in/Evaporator",
       "group": "temperature",
-      "value": 0,
+      "value": 10.6,
       "unit": "°C",
-      "display": "0.0 °C"
+      "display": "10.6 °C"
     },
     {
       "id": "0006",
       "label": "Brine out",
       "device_name": "Brine out/Condenser",
       "group": "temperature",
-      "value": 0,
+      "value": 5.8,
       "unit": "°C",
-      "display": "0.0 °C"
+      "display": "5.8 °C"
     },
     {
       "id": "0007",
       "label": "Outdoor",
       "device_name": "Outdoor",
       "group": "temperature",
-      "value": 0,
+      "value": 6.1,
       "unit": "°C",
-      "display": "0.0 °C"
-    },
-    {
-      "id": "0008",
-      "label": "Indoor",
-      "device_name": "Indoor",
-      "group": "temperature",
-      "value": 0,
-      "unit": "°C",
-      "display": "0.0 °C"
+      "display": "6.1 °C"
     },
     {
       "id": "0009",
       "label": "Hot water, top",
       "device_name": "Warm water 1 / Top",
       "group": "temperature",
-      "value": 0,
+      "value": 19.3,
       "unit": "°C",
-      "display": "0.0 °C"
-    },
-    {
-      "id": "000A",
-      "label": "Hot water, middle",
-      "device_name": "Warm water 2 / Mid",
-      "group": "temperature",
-      "value": 0,
-      "unit": "°C",
-      "display": "0.0 °C"
+      "display": "19.3 °C"
     },
     {
       "id": "000B",
       "label": "Hot gas",
       "device_name": "Hot gas",
       "group": "temperature",
-      "value": 0,
+      "value": 5.9,
       "unit": "°C",
-      "display": "0.0 °C"
+      "display": "5.9 °C"
     },
     {
       "id": "3104",
@@ -134,72 +107,72 @@
       "label": "Heating setpoint",
       "device_name": "Heating setpoint",
       "group": "temperature",
-      "value": 0,
+      "value": 25.5,
       "unit": "°C",
-      "display": "0.0 °C"
+      "display": "25.5 °C"
     },
     {
       "id": "0111",
       "label": "Hot water setpoint",
       "device_name": "Warm water setpoint",
       "group": "temperature",
-      "value": 0,
+      "value": 43.9,
       "unit": "°C",
-      "display": "0.0 °C"
+      "display": "43.9 °C"
     },
     {
       "id": "0203",
       "label": "Room temperature setpoint",
       "device_name": "Room temp setpoint",
       "group": "setting",
-      "value": 0,
+      "value": 20,
       "unit": "°C",
-      "display": "0.0 °C"
+      "display": "20.0 °C"
     },
     {
       "id": "2204",
       "label": "Room sensor influence",
       "device_name": "Room sensor influence",
       "group": "setting",
-      "value": 0,
+      "value": 5,
       "unit": "",
-      "display": "0"
+      "display": "5"
     },
     {
       "id": "2205",
       "label": "Heat curve",
       "device_name": "Heat set 1, CurveL",
       "group": "setting",
-      "value": 0,
+      "value": 1.7,
       "unit": "",
-      "display": "0"
+      "display": "1.7"
     },
     {
       "id": "0207",
       "label": "Heat curve offset",
       "device_name": "Heat set 3, Parallel",
       "group": "setting",
-      "value": 0,
+      "value": 1.1,
       "unit": "°C",
-      "display": "0.0 °C"
+      "display": "1.1 °C"
     },
     {
       "id": "0208",
       "label": "Hot water stop temperature",
       "device_name": "Warm Water stop temp",
       "group": "setting",
-      "value": 0,
+      "value": 43.9,
       "unit": "°C",
-      "display": "0.0 °C"
+      "display": "43.9 °C"
     },
     {
       "id": "020B",
       "label": "Hot water difference",
       "device_name": "Warm water Difference",
       "group": "setting",
-      "value": 0,
+      "value": 5,
       "unit": "°C",
-      "display": "0.0 °C"
+      "display": "5.0 °C"
     },
     {
       "id": "7209",
@@ -224,9 +197,9 @@
       "label": "Electric heater limit",
       "device_name": "Elect. heater Max powr",
       "group": "setting",
-      "value": 0,
+      "value": 1,
       "unit": "",
-      "display": "0"
+      "display": "3 kW allowed"
     },
     {
       "id": "1233",
@@ -242,9 +215,9 @@
       "label": "Summer mode",
       "device_name": "Summer mode",
       "group": "setting",
-      "value": 0,
+      "value": 18,
       "unit": "°C",
-      "display": "0.0 °C"
+      "display": "18.0 °C"
     },
     {
       "id": "2210",
@@ -260,18 +233,18 @@
       "label": "Alarm reset",
       "device_name": "Alarm reset",
       "group": "setting",
-      "value": 0,
+      "value": 1,
       "unit": "",
-      "display": "0"
+      "display": "1"
     },
     {
       "id": "1A01",
       "label": "Compressor",
       "device_name": "Compressor",
       "group": "operation",
-      "value": 0,
+      "value": 1,
       "unit": "",
-      "display": "Idle"
+      "display": "Running"
     },
     {
       "id": "1A02",
@@ -296,36 +269,36 @@
       "label": "Ground-source pump",
       "device_name": "Pump Cold circuit",
       "group": "operation",
-      "value": 0,
+      "value": 1,
       "unit": "",
-      "display": "Off"
+      "display": "On"
     },
     {
       "id": "1A05",
       "label": "Heat-circuit pump",
       "device_name": "Pump Heat circuit",
       "group": "operation",
-      "value": 0,
+      "value": 1,
       "unit": "",
-      "display": "Off"
+      "display": "On"
     },
     {
       "id": "1A06",
       "label": "Radiator pump",
       "device_name": "Pump Radiator",
       "group": "operation",
-      "value": 0,
+      "value": 1,
       "unit": "",
-      "display": "Off"
+      "display": "On"
     },
     {
       "id": "1A07",
       "label": "Diverter valve",
       "device_name": "Switch valve 1",
       "group": "operation",
-      "value": 0,
+      "value": 1,
       "unit": "",
-      "display": "Heating"
+      "display": "Hot water"
     },
     {
       "id": "1A20",
@@ -341,51 +314,51 @@
       "label": "Last alarm code",
       "device_name": "Alarm Code",
       "group": "operation",
-      "value": 0,
+      "value": 15,
       "unit": "",
-      "display": "None"
+      "display": "15 · High pressure switch (HP)"
     },
     {
       "id": "6C55",
       "label": "Compressor hours, heating",
       "device_name": "Compr. cons. heating",
       "group": "hours",
-      "value": 0,
+      "value": 10035,
       "unit": "h",
-      "display": "0 h"
+      "display": "10,035 h"
     },
     {
       "id": "6C56",
       "label": "Compressor hours, hot water",
       "device_name": "Compr. cons. hotwat",
       "group": "hours",
-      "value": 0,
+      "value": 13034,
       "unit": "h",
-      "display": "0 h"
+      "display": "13,034 h"
     },
     {
       "id": "6C58",
       "label": "Auxiliary hours, heating",
       "device_name": "Aux cons. heating",
       "group": "hours",
-      "value": 0,
+      "value": 1019,
       "unit": "h",
-      "display": "0 h"
+      "display": "1,019 h"
     },
     {
       "id": "6C59",
       "label": "Auxiliary hours, hot water",
       "device_name": "Aux cons. hot water",
       "group": "hours",
-      "value": 0,
+      "value": 1433,
       "unit": "h",
-      "display": "0 h"
+      "display": "1,433 h"
     }
   ],
   "counters": {
-    "compressor_heating_h": 0,
-    "compressor_hot_water_h": 0,
-    "aux_heating_h": 0,
-    "aux_hot_water_h": 0
+    "compressor_heating_h": 10035,
+    "compressor_hot_water_h": 13034,
+    "aux_heating_h": 1019,
+    "aux_hot_water_h": 1433
   }
 }
