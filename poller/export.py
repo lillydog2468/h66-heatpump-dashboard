@@ -19,6 +19,7 @@ from poller.registers import (
     group_for,
     label_for,
 )
+from poller.runs import build_runs
 from poller.store import Store
 
 PUBLISHED_FILES = (
@@ -29,6 +30,7 @@ PUBLISHED_FILES = (
     "events.json",
     "alarms.json",
     "lifetime.json",
+    "runs.json",
 )
 
 _COUNTER_KEYS = tuple(COUNTER_IDS.keys())
@@ -177,6 +179,29 @@ def _point(group: list[Sample], *, duty: bool) -> dict:
     return point
 
 
+LIVE_POINT_SECONDS = 60
+
+
+def thin_samples(samples: list[Sample], *, min_seconds: int = LIVE_POINT_SECONDS) -> list[Sample]:
+    """Keep about one sample a minute, but never lose an on/off change.
+
+    With a 15 second poll the 24 hour graph would otherwise carry four times
+    the points for no visible gain.
+    """
+    if len(samples) < 3:
+        return list(samples)
+    keys = [SERIES_FIELDS[name] for name in BINARY_FIELDS if name in SERIES_FIELDS]
+    kept = [samples[0]]
+    last_state = tuple(samples[0].raw(idx) for idx in keys)
+    for sample in samples[1:-1]:
+        state = tuple(sample.raw(idx) for idx in keys)
+        if state != last_state or (sample.ts - kept[-1].ts).total_seconds() >= min_seconds:
+            kept.append(sample)
+            last_state = state
+    kept.append(samples[-1])
+    return kept
+
+
 def _series_document(
     samples: list[Sample],
     *,
@@ -190,7 +215,7 @@ def _series_document(
     chosen = [sample for sample in samples if start <= sample.ts <= end]
     duty = bucket_seconds is not None
     if bucket_seconds is None:
-        groups = [[sample] for sample in chosen]
+        groups = [[sample] for sample in thin_samples(chosen)]
     else:
         buckets: dict[int, list[Sample]] = defaultdict(list)
         for sample in chosen:
@@ -437,18 +462,18 @@ def build_lifetime(
     }
 
 
-def export_all(
+def build_all(
     store: Store,
-    dest: Path,
     *,
     commissioned_year: int,
     timezone_name: str,
     sample_data: bool,
     now: datetime | None = None,
-) -> None:
+) -> dict[str, dict]:
+    """Every published document, built in memory. Empty if nothing is stored."""
     latest = store.latest()
     if latest is None:
-        return
+        return {}
     end = now or latest.ts
     if end.tzinfo is None:
         raise ValueError("now must be timezone-aware")
@@ -459,40 +484,67 @@ def export_all(
     if not samples:
         samples = [latest]
 
-    _dump(dest / "latest.json", build_latest(latest, sample_data=sample_data))
+    docs: dict[str, dict] = {"latest.json": build_latest(latest, sample_data=sample_data)}
     windows = (
         ("series-24h.json", timedelta(hours=24), None, "24h"),
         ("series-7d.json", timedelta(days=7), 15 * 60, "7d"),
         ("series-30d.json", timedelta(days=30), 60 * 60, "30d"),
     )
     for name, span, bucket, label in windows:
-        start = end - span
-        _dump(
-            dest / name,
-            _series_document(
-                samples,
-                start=start,
-                end=end,
-                bucket_seconds=bucket,
-                window=label,
-                updated=updated,
-                sample_data=sample_data,
-            ),
-        )
-    events = store.events_between(None, end)
-    _dump(dest / "events.json", build_events(events, updated=updated, sample_data=sample_data, now=end))
-    _dump(dest / "alarms.json", build_alarms(events, updated=updated, sample_data=sample_data))
-    # Lifetime uses the whole database, not only the last 32 days.
-    all_samples = store.all_samples()
-    _dump(
-        dest / "lifetime.json",
-        build_lifetime(
-            all_samples,
-            commissioned_year=commissioned_year,
-            timezone_name=timezone_name,
+        docs[name] = _series_document(
+            samples,
+            start=end - span,
+            end=end,
+            bucket_seconds=bucket,
+            window=label,
             updated=updated,
             sample_data=sample_data,
-            now=end,
-        ),
+        )
+    events = store.events_between(None, end)
+    docs["events.json"] = build_events(events, updated=updated, sample_data=sample_data, now=end)
+    docs["alarms.json"] = build_alarms(events, updated=updated, sample_data=sample_data)
+    # Lifetime uses the whole database, not only the last 32 days.
+    docs["lifetime.json"] = build_lifetime(
+        store.all_samples(),
+        commissioned_year=commissioned_year,
+        timezone_name=timezone_name,
+        updated=updated,
+        sample_data=sample_data,
+        now=end,
+    )
+    docs["runs.json"] = build_runs_doc(store, latest, sample_data=sample_data, timezone_name=timezone_name)
+    return docs
+
+
+def build_runs_doc(store: Store, latest: Sample, *, sample_data: bool, timezone_name: str) -> dict:
+    return build_runs(
+        store.runs_since(latest.ts - timedelta(days=8)),
+        latest,
+        sample_data=sample_data,
+        timezone_name=timezone_name,
+        counters=_counters(latest),
     )
 
+
+def export_all(
+    store: Store,
+    dest: Path,
+    *,
+    commissioned_year: int,
+    timezone_name: str,
+    sample_data: bool,
+    now: datetime | None = None,
+) -> None:
+    docs = build_all(
+        store,
+        commissioned_year=commissioned_year,
+        timezone_name=timezone_name,
+        sample_data=sample_data,
+        now=now,
+    )
+    write_docs(docs, dest)
+
+
+def write_docs(docs: dict[str, dict], dest: Path) -> None:
+    for name, payload in docs.items():
+        _dump(dest / name, payload)

@@ -5,33 +5,41 @@ from __future__ import annotations
 import fcntl
 import logging
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from poller.config import Config
-from poller.export import export_all
+from poller.export import _point, build_all, build_events, build_alarms, build_latest, build_runs_doc, write_docs
 from poller.fetch import ReadOnlyError, fetch_home
-from poller.model import Sample, utc_now
+from poller.hubitat import HubitatPusher, values_from_sample
+from poller.model import Sample, iso, utc_now
 from poller.parse import parse_html
 from poller.publish import PublishError, publish
+from poller.server import LiveCache, start_server
 from poller.store import Store
 from poller.summary import summarise
 
 log = logging.getLogger("h66poller")
 
+THIN_EVERY_SECONDS = 3600
+THIN_KEEP_SECONDS = 90
 
-def _export(cfg: Config, store: Store, *, push: bool) -> None:
+
+def _export(cfg: Config, store: Store, cache: LiveCache | None, *, push: bool) -> None:
+    """Build everything once, write it to docs/data, refresh the live cache, publish."""
     if store.latest() is None:
         log.info("nothing stored yet, so the published JSON was left as it is")
         return
     dest = cfg.repo_path / "docs" / "data"
-    export_all(
+    docs = build_all(
         store,
-        dest,
         commissioned_year=cfg.commissioned_year,
         timezone_name=cfg.timezone,
         sample_data=False,
         now=datetime.now(timezone.utc),
     )
+    write_docs(docs, dest)
+    if cache is not None:
+        cache.set_all(docs)
     log.info("wrote JSON in %s", dest)
     if not push or not cfg.git_push:
         return
@@ -47,6 +55,19 @@ def _export(cfg: Config, store: Store, *, push: bool) -> None:
         log.error("git publish failed: %s", exc)
 
 
+def _update_live(cfg: Config, store: Store, cache: LiveCache, sample: Sample, new_events: bool) -> None:
+    """Refresh the in-memory documents after every poll. No disk, no git."""
+    cache.set_latest(build_latest(sample, sample_data=False))
+    cache.set("runs.json", build_runs_doc(store, sample, sample_data=False, timezone_name=cfg.timezone))
+    cache.append_series_point(_point([sample], duty=False), iso(sample.ts))
+    if new_events:
+        now = datetime.now(timezone.utc)
+        events = store.events_between(None, now)
+        updated = iso(sample.ts)
+        cache.set("events.json", build_events(events, updated=updated, sample_data=False, now=now))
+        cache.set("alarms.json", build_alarms(events, updated=updated, sample_data=False))
+
+
 def run(cfg: Config, *, once: bool, push: bool) -> int:
     cfg.db_path.parent.mkdir(parents=True, exist_ok=True)
     lock_path = cfg.db_path.with_suffix(".lock")
@@ -58,7 +79,35 @@ def run(cfg: Config, *, once: bool, push: bool) -> int:
         return 3
 
     store = Store(cfg.db_path)
+    cache: LiveCache | None = None
+    server = None
+    pusher: HubitatPusher | None = None
+    if not once and cfg.local_server_port:
+        cache = LiveCache(cfg.poll_interval_seconds)
+        try:
+            if store.latest() is not None:
+                cache.set_all(
+                    build_all(
+                        store,
+                        commissioned_year=cfg.commissioned_year,
+                        timezone_name=cfg.timezone,
+                        sample_data=False,
+                        now=datetime.now(timezone.utc),
+                    )
+                )
+            server = start_server(
+                cfg.repo_path / "docs", cache, bind=cfg.local_server_bind, port=cfg.local_server_port
+            )
+        except OSError as exc:
+            log.error("local live server could not start (%s). Carrying on without it.", exc)
+            cache = None
+    if not once and cfg.hubitat.enabled:
+        pusher = HubitatPusher(cfg.hubitat)
+        pusher.start()
+
+    next_poll = time.monotonic()
     next_export = time.monotonic()
+    next_thin = time.monotonic()
     try:
         while True:
             stored = False
@@ -81,6 +130,13 @@ def run(cfg: Config, *, once: bool, push: bool) -> int:
                 )
                 for event in events:
                     log.info("event %s: %s", event.kind, event.payload.get("summary", ""))
+                if cache is not None:
+                    try:
+                        _update_live(cfg, store, cache, sample, bool(events))
+                    except Exception as exc:  # noqa: BLE001
+                        log.error("live update failed: %s", exc)
+                if pusher is not None:
+                    pusher.submit(values_from_sample(sample))
             except ReadOnlyError as exc:
                 log.error("read-only check failed: %s", exc)
                 if once:
@@ -97,16 +153,34 @@ def run(cfg: Config, *, once: bool, push: bool) -> int:
             due = once or time.monotonic() >= next_export
             if stored and due:
                 try:
-                    _export(cfg, store, push=push)
+                    _export(cfg, store, cache, push=push)
                 except Exception as exc:  # noqa: BLE001
                     log.error("export failed: %s", exc)
                     if once:
                         return 1
                 next_export = time.monotonic() + cfg.export_interval_seconds
+            if not once and time.monotonic() >= next_thin:
+                try:
+                    cutoff = datetime.now(timezone.utc) - timedelta(hours=cfg.raw_keep_hours)
+                    removed = store.thin_samples(older_than=cutoff, keep_seconds=THIN_KEEP_SECONDS)
+                    if removed:
+                        log.info("thinned %s old samples to one per %s s", removed, THIN_KEEP_SECONDS)
+                except Exception as exc:  # noqa: BLE001
+                    log.error("thinning failed: %s", exc)
+                next_thin = time.monotonic() + THIN_EVERY_SECONDS
             if once:
                 return 0 if stored else 1
-            time.sleep(cfg.poll_interval_seconds)
+            # Fixed cadence, so a slow poll does not push every later one back.
+            next_poll += cfg.poll_interval_seconds
+            delay = next_poll - time.monotonic()
+            if delay < 1:
+                next_poll = time.monotonic() + 1
+                delay = 1
+            time.sleep(delay)
     finally:
+        if server is not None:
+            server.shutdown()
+            server.server_close()
         store.close()
         fcntl.flock(lock_file, fcntl.LOCK_UN)
         lock_file.close()

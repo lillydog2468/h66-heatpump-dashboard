@@ -473,3 +473,41 @@ footer p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Live badge and runs tables */
+.live-badge {
+  display: inline-block;
+  margin: 4px 0 0;
+  padding: 2px 10px 2px 22px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.live-badge::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.live-badge.live { background: var(--green-soft); border-color: #b9dcc9; color: var(--green); }
+.live-badge.live::before { background: var(--green); animation: pulse 1.6s ease-in-out infinite; }
+.live-badge.warn { background: var(--gold-soft); color: var(--gold); border-color: #e6d6a3; }
+.live-badge.warn::before { background: var(--gold); }
+.live-badge.bad { background: var(--red-soft); color: var(--red); border-color: #e4b8bd; }
+.live-badge.bad::before { background: var(--red); }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.panel.scroll { overflow-x: auto; }
+.runs-table tr.running td { background: var(--green-soft); font-weight: 600; }
+.section h3 { font-family: var(--serif); font-size: 1.05rem; margin: 18px 0 8px; }
+@media (prefers-reduced-motion: reduce) { .live-badge.live::before { animation: none; } }
+.cards + .panel, .section > .cards { margin-bottom: 14px; }
+.section > .cards + .panel { margin-top: 14px; }

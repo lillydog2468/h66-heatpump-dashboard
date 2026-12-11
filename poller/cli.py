@@ -46,9 +46,9 @@ def main(argv: list[str] | None = None) -> int:
     except (OSError, ValueError, ReadOnlyError, KeyError) as exc:
         logging.error("config: %s", exc)
         return 2
-    if cfg.poll_interval_seconds < 60 or cfg.poll_interval_seconds > 120:
+    if cfg.poll_interval_seconds < 10 or cfg.poll_interval_seconds > 120:
         logging.warning(
-            "poll interval is %ss; 60 to 120 seconds is the intended range",
+            "poll interval is %ss; 10 to 120 seconds is the intended range",
             cfg.poll_interval_seconds,
         )
     if args.dry_run:

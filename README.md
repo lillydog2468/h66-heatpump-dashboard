@@ -6,7 +6,7 @@ The gateway sits on the home network. A Mac on that network polls the H66 home p
 
 ```
 Mac (launchd, /usr/bin/python3)
-    |  HTTP GET /     every 90 seconds
+    |  HTTP GET /     every 15 seconds
     v
 H66 gateway
     |
@@ -15,7 +15,11 @@ SQLite  data/h66.db     (on the Mac, not in git)
     |
     v  about every 10 minutes, and only if a reading changed the files
 docs/data/*.json  -- git commit and push -->  GitHub  -->  GitHub Pages
+
+Same process, every poll: in-memory JSON --> local web server on the home network (port 8660)
 ```
+
+There is one poller process. Every 15 seconds it reads the H66 and updates an in-memory copy of the JSON. A small web server thread inside the same process serves `docs/` and that in-memory JSON on the home network, so `http://<the Mac>:8660/` is a live dashboard (badge "Live · 15 s"). Only every 10 minutes does it write `docs/data/*.json` and push to GitHub. The public Pages site is therefore about 10 minutes behind, and says so.
 
 The poller is Python 3 from the standard library only. It does not need pip packages, and it does not need the `gh` CLI.
 
@@ -117,8 +121,11 @@ Edit `config.json`:
 
 - `h66_url` is the gateway’s home page. Use the address of the H66, with no path and no query. The poller always requests `/` on that host. The value in `config.example.json` is a documentation address, not a real gateway.
 - `repo_path` is the clone, or leave `.` if launchd’s working directory is the clone.
-- `poll_interval_seconds` defaults to 90. Use something from 60 to 120.
-- `export_interval_seconds` defaults to 600 (about 10 minutes).
+- `poll_interval_seconds` defaults to 90, and is 15 on Keith's Mac. The minimum is 10.
+- `export_interval_seconds` defaults to 600 (about 10 minutes). This is how often the JSON is written to disk and pushed to GitHub.
+- `local_server_port` (for example 8660) turns on the local live dashboard. 0 or missing leaves it off. `local_server_bind` is `127.0.0.1` unless you set `0.0.0.0` to allow other devices on the home network. The server is read-only (GET and HEAD only) and has no login, so keep it to a home network.
+- `raw_keep_hours` (default 36): samples older than this are thinned to one per 90 seconds. Runs, events and alarm snapshots are stored separately and are not thinned.
+- `hubitat_push` is off unless `"enabled": true`. See "Hubitat push" below.
 - `commissioned_year` defaults to 2004.
 - `git_push` should stay true once git auth works.
 
@@ -264,3 +271,20 @@ python3 -m unittest discover -s tests
 ```
 
 The fixture under `tests/fixtures/` is a captured home page with the address and MAC replaced by documentation values.
+
+
+## Compressor and immersion runs
+
+`docs/data/runs.json` (and the "Compressor & immersion runs" section of the page) comes from the stored samples:
+
+- Compressor: register `1A01`. Each run is labelled heating, hot water, or mixed from the diverter valve `1A07`.
+- Immersion (add heat): `1A02` (step 1), `1A03` (step 2), or `3104` above 0. Each run says which step or steps were on.
+- A run starts at the first poll that sees the unit on and stops at the first poll that sees it off, so times are good to about 15 seconds. If the poller loses contact with a run open, the run ends at the last time it was seen on and is marked as estimated (shown with "≈").
+- Run hours for the last 24 hours and 7 days, and the Rego's lifetime run-hour counters.
+- No kWh, and no estimated kWh: the H66's power and energy registers (`CFAA`, `5FAB`) read 0 because nothing is configured, so the page shows run times and hours only.
+
+## Hubitat push (optional, off by default)
+
+`poller/hubitat.py` can push changed readings to Hubitat virtual devices through the Maker API. Set `hubitat_push.enabled` to true in `config.json` (never in git) with `base_url`, `access_token` (or `H66_HUBITAT_TOKEN`), and a `devices` list of `{"source", "device_id", "kind"}`. Sources are `compressor`, `immersion`, `add_step1`, `add_step2`, `valve_hot_water`, `alarm`, `flow_temp`, `return_temp`, `outdoor_temp`, `hot_water_top_temp`, `brine_in`, `brine_out`. Kinds are `switch` (on/off), `contact` (open/close), and `number` (a command such as `setTemperature`, sent only when the value moves by `min_change`).
+
+It sends only changes, at most one update per device per `min_interval_seconds`, from a background thread with a short timeout, so Hubitat being slow or away cannot hold up the poll. It never talks to the heat pump.

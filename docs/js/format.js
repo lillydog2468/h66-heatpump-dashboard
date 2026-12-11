@@ -1,6 +1,7 @@
-/* Shared formatting for the static dashboard. British English, UK time. */
+/* Shared formatting for the static dashboard. British English, Prague time. */
 
-const UK_TIME = "Europe/London";
+const PAGE_TZ = "Europe/Prague";
+const PAGE_TZ_LABEL = "Prague time";
 
 function loadJson(path) {
   return fetch(path, { cache: "no-store" }).then((response) => {
@@ -28,13 +29,47 @@ function el(tag, attrs, children) {
 function formatWhen(iso) {
   if (!iso) return "";
   return new Intl.DateTimeFormat("en-GB", {
-    timeZone: UK_TIME,
+    timeZone: PAGE_TZ,
     weekday: "short",
     day: "numeric",
     month: "short",
     hour: "2-digit",
     minute: "2-digit",
   }).format(new Date(iso));
+}
+
+function formatWhenSeconds(iso) {
+  if (!iso) return "";
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: PAGE_TZ,
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  }).format(new Date(iso));
+}
+
+function formatClock(iso) {
+  if (!iso) return "";
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: PAGE_TZ,
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  }).format(new Date(iso));
+}
+
+function secondsText(seconds) {
+  if (seconds == null || Number.isNaN(Number(seconds))) return "—";
+  const total = Math.max(0, Math.round(Number(seconds)));
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const sec = total % 60;
+  if (h > 0) return h + " h " + String(m).padStart(2, "0") + " min";
+  if (m > 0) return m + " min " + String(sec).padStart(2, "0") + " s";
+  return sec + " s";
 }
 
 function formatDay(isoDate) {
@@ -84,8 +119,8 @@ function ageText(iso) {
   return days === 1 ? "Updated 1 day ago" : "Updated " + days + " days ago";
 }
 
-function isStale(iso) {
-  return ageMillis(iso) > 20 * 60 * 1000;
+function isStale(iso, limitMillis) {
+  return ageMillis(iso) > (limitMillis || 20 * 60 * 1000);
 }
 
 function describe(latest) {

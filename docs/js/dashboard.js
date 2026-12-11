@@ -248,21 +248,23 @@ function boostBlock(latest) {
   return block;
 }
 
-function render(latest, alarms, events) {
-  const app = document.getElementById("app");
-  app.replaceChildren();
+const state = { live: false, intervalMs: 60000, alarms: null, events: null, ticks: 0, lastUpdated: null, timer: null, range: "24h" };
+
+function renderTop(latest, alarms) {
+  const top = document.getElementById("live-top");
+  top.replaceChildren();
   if (latest.sample) {
-    app.append(
+    top.append(
       el("div", { class: "banner" }, [
         el("strong", { text: "Sample reading. " }),
-        "Captured " + formatWhen(latest.updated) + " UK time, from one saved gateway page. Not a live reading. The poller replaces this when it publishes.",
+        "Captured " + formatWhen(latest.updated) + " " + PAGE_TZ_LABEL + ", from one saved gateway page. Not a live reading. The poller replaces this when it publishes.",
       ])
     );
-  } else if (isStale(latest.updated)) {
-    app.append(
+  } else if (isStale(latest.updated, state.live ? 120000 : undefined)) {
+    top.append(
       el("div", { class: "banner stale", role: "alert" }, [
         el("strong", { text: "Readings are stale. " }),
-        ageText(latest.updated) + ". The poller has not published for more than 20 minutes. The gateway may be offline.",
+        ageText(latest.updated) + (state.live ? ". The poller has not read the heat pump for more than 2 minutes. The gateway or the Mac may be offline." : ". The poller has not published for more than 20 minutes. The gateway may be offline."),
       ])
     );
   }
@@ -318,36 +320,218 @@ function render(latest, alarms, events) {
   const updated = el("article", { class: "card" });
   updated.append(el("p", { class: "kicker", text: "Data" }));
   if (latest.sample) {
-    updated.append(el("p", { class: "value", text: "Sample" }), el("p", { class: "detail", text: formatWhen(latest.updated) + " UK" }));
+    updated.append(el("p", { class: "value", text: "Sample" }), el("p", { class: "detail", text: formatWhen(latest.updated) + " Prague" }));
   } else {
     updated.append(
       el("p", { class: "value", text: ageText(latest.updated).replace("Updated ", "") }),
-      el("p", { class: "detail", text: formatWhen(latest.updated) + " UK" })
+      el("p", { class: "detail", text: formatWhen(latest.updated) + " Prague" })
     );
   }
   cards.append(updated);
-  app.append(cards);
+  top.append(cards);
 
   const lead = el("p", { class: "lead", text: describe(latest) });
-  app.append(lead);
+  top.append(lead);
   if (trip) {
     const extra = el("p", { class: "quiet" });
     extra.append("Last high-pressure trip " + formatWhen(trip.t) + ". " + runSentence(trip) + " ");
     extra.append(el("a", { href: "alarms.html", text: "Open the alarm log." }));
-    app.append(extra);
+    top.append(extra);
   }
   const clock = latest.status && latest.status.system_time ? " Controller clock " + latest.status.system_time + "." : "";
   const uptime = latest.status && latest.status.uptime ? " Gateway uptime " + latest.status.uptime + "." : "";
   const sets = latest.status && latest.status.set_count != null ? " Gateway setting-count " + latest.status.set_count + " (a read-only poller should not make this rise)." : "";
-  app.append(el("p", { class: "quiet", text: (latest.status.controller || "Rego 600") + " · gateway " + (latest.status.version || "unknown") + "." + clock + uptime + sets }));
+  top.append(el("p", { class: "quiet", text: (latest.status.controller || "Rego 600") + " · gateway " + (latest.status.version || "unknown") + "." + clock + uptime + sets }));
 
-  const readings = el("section", { class: "section" });
-  readings.append(
+}
+
+function runsStatusCard(title, info, idleText) {
+  const running = info && info.running;
+  const card = el("article", { class: "card " + (running ? "ok" : "") });
+  card.append(el("p", { class: "kicker", text: title }));
+  card.append(el("p", { class: "value", text: running ? "Running" : "Idle" }));
+  if (running) {
+    const since = info.since_seen === false ? "at least since " : "since ";
+    const mins = secondsText((Date.now() - Date.parse(info.since)) / 1000);
+    card.append(el("p", { class: "detail", text: since + formatClock(info.since) + " (" + mins + ")" }));
+  } else {
+    card.append(el("p", { class: "detail", text: idleText }));
+  }
+  return card;
+}
+
+function hoursCell(value) {
+  return el("td", { class: "num", text: hoursText(value) });
+}
+
+function renderRuns(runs) {
+  const section = document.getElementById("runs-section");
+  section.replaceChildren();
+  section.append(
+    el("div", { class: "section-head" }, [el("h2", { text: "Compressor & immersion runs" })]),
+    el("p", { class: "note", text: "Run times only, in " + PAGE_TZ_LABEL + ". The pump's power and energy counters are not set up, so no energy is shown or estimated." })
+  );
+  if (!runs) {
+    section.append(el("p", { class: "quiet", text: "No run data yet." }));
+    return;
+  }
+  const cards = el("div", { class: "cards" });
+  const comp = runs.status.compressor;
+  const imm = runs.status.immersion;
+  cards.append(
+    runsStatusCard("Compressor", comp, "Not running"),
+    runsStatusCard("Immersion (add heat)", imm, "Off")
+  );
+  const compDetail = comp.running && comp.valve ? el("p", { class: "detail", text: "On " + comp.valve }) : null;
+  if (compDetail) cards.children[0].append(compDetail);
+  if (imm.running) {
+    const steps = [imm.step1 ? "step 1" : null, imm.step2 ? "step 2" : null].filter(Boolean).join(" + ");
+    cards.children[1].append(el("p", { class: "detail", text: steps ? "Now: " + steps : "Add heat on" }));
+  }
+  section.append(cards);
+
+  const hours = el("table", { class: "readings runs-hours" });
+  hours.append(
+    el("thead", {}, [
+      el("tr", {}, [
+        el("th", { text: "Run hours" }),
+        el("th", { class: "num", text: "Compressor" }),
+        el("th", { class: "num", text: "of which heating" }),
+        el("th", { class: "num", text: "of which hot water" }),
+        el("th", { class: "num", text: "Immersion" }),
+        el("th", { class: "num", text: "Combined" }),
+      ]),
+    ])
+  );
+  const hb = el("tbody");
+  [["Last 24 hours", runs.summary.last_24h], ["Last 7 days", runs.summary.last_7d]].forEach(([label, row]) => {
+    hb.append(
+      el("tr", {}, [
+        el("td", { text: label }),
+        hoursCell(row.compressor_h),
+        hoursCell(row.compressor_heating_h),
+        hoursCell(row.compressor_hot_water_h),
+        hoursCell(row.immersion_h),
+        hoursCell(row.combined_h),
+      ])
+    );
+  });
+  hours.append(hb);
+  section.append(el("div", { class: "panel scroll" }, [hours]));
+  const life = runs.lifetime_h || {};
+  section.append(
+    el("p", {
+      class: "quiet",
+      text:
+        "Combined is compressor hours plus immersion hours added together. Since the pump was installed, the Rego counters read " +
+        hoursText(life.compressor) + " compressor and " + hoursText(life.immersion) + " add heat.",
+    })
+  );
+
+  const table = el("table", { class: "readings runs-table" });
+  table.append(
+    el("thead", {}, [
+      el("tr", {}, [
+        el("th", { text: "Start" }),
+        el("th", { text: "Stop" }),
+        el("th", { class: "num", text: "Duration" }),
+        el("th", { text: "Unit" }),
+        el("th", { text: "Mode / step" }),
+      ]),
+    ])
+  );
+  const body = el("tbody");
+  const list = runs.runs || [];
+  if (!list.length) {
+    body.append(el("tr", {}, [el("td", { colspan: "5", text: "No runs recorded yet." })]));
+  }
+  list.forEach((run) => {
+    const seconds = run.running ? Math.max(run.duration_seconds, (Date.now() - Date.parse(run.start)) / 1000) : run.duration_seconds;
+    const startText = (run.start_seen ? "" : "≈ ") + formatWhenSeconds(run.start);
+    const stopText = run.running ? "Running" : (run.stop_estimated ? "≈ " : "") + formatWhenSeconds(run.stop);
+    const attrs = {};
+    if (!run.start_seen) attrs.title = "The poller did not see this run start, so the start is the first time it saw it on.";
+    if (run.stop_estimated) attrs.title = "The poller lost contact, so the stop time is the last time it saw the unit on.";
+    body.append(
+      el("tr", { class: run.running ? "running" : "" }, [
+        el("td", { text: startText, title: attrs.title }),
+        el("td", { text: stopText }),
+        el("td", { class: "num", text: secondsText(seconds) }),
+        el("td", { text: run.unit === "compressor" ? "Compressor" : "Immersion" }),
+        el("td", { text: run.detail }),
+      ])
+    );
+  });
+  table.append(body);
+  section.append(
+    el("div", { class: "section-head" }, [el("h3", { text: "Recent runs (newest first)" })]),
+    el("div", { class: "panel scroll" }, [table])
+  );
+}
+
+function renderReadings(latest) {
+  const readings = document.getElementById("readings-section");
+  readings.replaceChildren(
     el("div", { class: "section-head" }, [el("h2", { text: "Live readings" })]),
     el("p", { class: "note", text: "Sensors that read about −48 °C are not fitted, and they are hidden. Power is hidden while it reads 0." }),
     el("div", { class: "panel" }, [readingsTable(latest)])
   );
-  app.append(readings);
+}
+
+function renderActivity(events) {
+  const list = document.getElementById("activity-list");
+  if (!list) return;
+  list.replaceChildren();
+  const recent = (events.events || []).slice(-12).reverse();
+  if (!recent.length) {
+    list.append(el("li", {}, [el("span", { text: "No changes recorded yet." })]));
+  }
+  recent.forEach((event) => {
+    const row = el("li");
+    row.append(el("span", { text: event.summary || event.kind }));
+    row.append(el("time", { datetime: event.t, text: formatWhen(event.t) }));
+    list.append(row);
+  });
+}
+
+function setBadge(kind, text) {
+  const badge = document.getElementById("live-badge");
+  if (!badge) return;
+  badge.className = "live-badge " + kind;
+  badge.textContent = text;
+}
+
+function updateBadge(latest, ok) {
+  const intervalText = Math.round(state.intervalMs / 1000) + " s";
+  if (!ok) {
+    setBadge("bad", state.live ? "Live · connection lost, retrying" : "Could not refresh, retrying");
+    return;
+  }
+  if (state.live) {
+    const age = ageMillis(latest.updated);
+    if (age > 120000) setBadge("warn", "Live · readings " + Math.round(age / 60000) + " min old");
+    else setBadge("live", "Live · " + Math.round((latest.live_interval_seconds || 15)) + " s");
+  } else if (isStale(latest.updated)) {
+    setBadge("warn", "Published copy · stale, checked every " + intervalText);
+  } else {
+    setBadge("static", "Published copy · refreshed about every 10 min");
+  }
+}
+
+function render(latest, alarms, events, runs) {
+  const app = document.getElementById("app");
+  app.replaceChildren();
+  state.alarms = alarms;
+  state.events = events;
+  app.append(
+    el("div", { id: "live-top" }),
+    el("section", { class: "section", id: "runs-section" }),
+    el("section", { class: "section", id: "readings-section" })
+  );
+  renderTop(latest, alarms);
+  renderRuns(runs);
+  renderReadings(latest);
+  updateBadge(latest, true);
 
   const graphs = el("section", { class: "section", id: "graphs" });
   const switcher = el("div", { class: "switch", role: "group", "aria-label": "Time range" });
@@ -392,19 +576,9 @@ function render(latest, alarms, events) {
 
   const activity = el("section", { class: "section" });
   activity.append(el("div", { class: "section-head" }, [el("h2", { text: "Recent activity" })]));
-  const list = el("ol", { class: "activity panel" });
-  const recent = (events.events || []).slice(-12).reverse();
-  if (!recent.length) {
-    list.append(el("li", {}, [el("span", { text: "No changes recorded yet." })]));
-  }
-  recent.forEach((event) => {
-    const row = el("li");
-    row.append(el("span", { text: event.summary || event.kind }));
-    row.append(el("time", { datetime: event.t, text: formatWhen(event.t) }));
-    list.append(row);
-  });
-  activity.append(list);
+  activity.append(el("ol", { class: "activity panel", id: "activity-list" }));
   app.append(activity);
+  renderActivity(events);
 
   switcher.addEventListener("click", (event) => {
     const button = event.target.closest("button");
@@ -417,6 +591,7 @@ function render(latest, alarms, events) {
 
 async function showRange(id) {
   const range = RANGES.find((item) => item.id === id);
+  state.range = id;
   try {
     if (!seriesCache[id]) seriesCache[id] = await loadJson(range.file);
     renderCharts(seriesCache[id]);
@@ -426,15 +601,72 @@ async function showRange(id) {
   }
 }
 
+async function refresh(full) {
+  let latest;
+  try {
+    latest = await loadJson("data/latest.json");
+  } catch (error) {
+    updateBadge(null, false);
+    return;
+  }
+  const changed = latest.updated !== state.lastUpdated;
+  state.lastUpdated = latest.updated;
+  state.live = Boolean(latest.live_interval_seconds);
+  const wanted = state.live ? Math.max(10, latest.live_interval_seconds) * 1000 : 60000;
+  if (wanted !== state.intervalMs) {
+    state.intervalMs = wanted;
+    schedule();
+  }
+  try {
+    const runs = await loadJson("data/runs.json").catch(() => null);
+    const slow = full || (!state.live && changed);
+    if (slow) {
+      const [alarms, events] = await Promise.all([loadJson("data/alarms.json"), loadJson("data/events.json")]);
+      state.alarms = alarms;
+      state.events = events;
+      renderActivity(events);
+    }
+    renderTop(latest, state.alarms);
+    renderRuns(runs);
+    renderReadings(latest);
+    updateBadge(latest, true);
+    if (slow) {
+      Object.keys(seriesCache).forEach((key) => delete seriesCache[key]);
+      await showRange(state.range);
+    }
+  } catch (error) {
+    updateBadge(latest, false);
+  }
+}
+
+function schedule() {
+  if (state.timer) clearInterval(state.timer);
+  state.timer = setInterval(() => {
+    if (document.hidden) return;
+    state.ticks += 1;
+    // Cheap files every tick. Alarms, activity and graphs about once a minute.
+    const every = Math.max(1, Math.round(60000 / state.intervalMs));
+    refresh(state.live && state.ticks % every === 0);
+  }, state.intervalMs);
+}
+
 async function main() {
   chartDefaults();
   try {
-    const [latest, alarms, events] = await Promise.all([
+    const [latest, alarms, events, runs] = await Promise.all([
       loadJson("data/latest.json"),
       loadJson("data/alarms.json"),
       loadJson("data/events.json"),
+      loadJson("data/runs.json").catch(() => null),
     ]);
-    render(latest, alarms, events);
+    state.live = Boolean(latest.live_interval_seconds);
+    state.intervalMs = state.live ? Math.max(10, latest.live_interval_seconds) * 1000 : 60000;
+    state.lastUpdated = latest.updated;
+    render(latest, alarms, events, runs);
+    schedule();
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) refresh(true);
+    });
   } catch (error) {
     document.getElementById("app").replaceChildren(el("p", { class: "banner stale", text: error.message }));
   }

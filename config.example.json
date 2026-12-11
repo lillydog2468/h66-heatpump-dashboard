@@ -1,14 +1,30 @@
 {
   "h66_url": "http://192.0.2.65/",
-  "poll_interval_seconds": 90,
+  "poll_interval_seconds": 15,
   "export_interval_seconds": 600,
   "timeout_seconds": 20,
   "repo_path": ".",
   "db_path": "data/h66.db",
   "commissioned_year": 2004,
-  "timezone": "Europe/London",
+  "timezone": "Europe/Prague",
   "git_remote": "origin",
   "git_branch": "main",
   "git_push": true,
-  "preceding_samples": 5
+  "preceding_samples": 5,
+  "local_server_port": 8660,
+  "local_server_bind": "0.0.0.0",
+  "raw_keep_hours": 36,
+  "hubitat_push": {
+    "enabled": false,
+    "base_url": "http://HUBITAT-HOST/apps/api/MAKER-APP-ID",
+    "access_token": "",
+    "min_interval_seconds": 15,
+    "timeout_seconds": 2,
+    "devices": [
+      {"source": "compressor", "device_id": 0, "kind": "switch"},
+      {"source": "immersion", "device_id": 0, "kind": "switch"},
+      {"source": "alarm", "device_id": 0, "kind": "contact"},
+      {"source": "flow_temp", "device_id": 0, "kind": "number", "command": "setTemperature", "min_change": 0.5, "decimals": 1}
+    ]
+  }
 }

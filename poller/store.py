@@ -9,6 +9,10 @@ from pathlib import Path
 
 from poller.detect import diff_events
 from poller.model import Event, Register, Sample, Status, as_utc, parse_iso
+from poller.runs import DEFAULT_MAX_GAP_SECONDS, Run, RunTracker, runs_from_samples
+
+_HISTORY_LIMIT = 800
+_TS_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS samples (
@@ -22,6 +26,18 @@ CREATE TABLE IF NOT EXISTS events (
     kind TEXT NOT NULL,
     payload TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS runs (
+    id INTEGER PRIMARY KEY,
+    unit TEXT NOT NULL,
+    start TEXT NOT NULL,
+    stop TEXT,
+    body TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS meta (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_runs_start ON runs(start);
 CREATE INDEX IF NOT EXISTS idx_samples_ts ON samples(ts);
 CREATE INDEX IF NOT EXISTS idx_events_kind_ts ON events(kind, ts);
 """
@@ -43,19 +59,114 @@ def _sample_from_row(ts: str, payload: str) -> Sample:
 
 
 class Store:
-    def __init__(self, path: Path) -> None:
+    def __init__(self, path: Path, *, max_gap_seconds: int = DEFAULT_MAX_GAP_SECONDS) -> None:
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self._db = sqlite3.connect(self.path)
         self._db.row_factory = sqlite3.Row
         self._db.executescript(_SCHEMA)
+        self._recent: list[Sample] = []
+        self._latest_cache: Sample | None = None
+        self._tracker = RunTracker(max_gap_seconds)
+        self._max_gap_seconds = max_gap_seconds
+        self._backfill_runs()
+        self._restore_tracker()
+
+    # ---- runs ----------------------------------------------------------
+
+    def _meta(self, key: str) -> str | None:
+        row = self._db.execute("SELECT value FROM meta WHERE key = ?", (key,)).fetchone()
+        return None if row is None else row["value"]
+
+    def _backfill_runs(self) -> None:
+        """Build the runs table once from the samples already stored."""
+        if self._meta("runs_backfilled") == "1":
+            return
+        rows = self._db.execute("SELECT ts, payload FROM samples ORDER BY ts").fetchall()
+        samples = [_sample_from_row(row["ts"], row["payload"]) for row in rows]
+        runs = runs_from_samples(samples, self._max_gap_seconds)
+        with self._db:
+            self._db.execute("DELETE FROM runs")
+            for run in runs:
+                self._save_run(run)
+            self._db.execute(
+                "INSERT OR REPLACE INTO meta (key, value) VALUES ('runs_backfilled', '1')"
+            )
+
+    def _restore_tracker(self) -> None:
+        rows = self._db.execute(
+            "SELECT id, unit, start, stop, body FROM runs WHERE stop IS NULL"
+        ).fetchall()
+        open_runs = [_run_from_row(row) for row in rows]
+        last = self._db.execute("SELECT ts FROM samples ORDER BY ts DESC LIMIT 1").fetchone()
+        self._tracker.restore(open_runs, parse_iso(last["ts"]) if last else None)
+
+    def _save_run(self, run: Run) -> None:
+        body = json.dumps(run.as_dict(), separators=(",", ":"))
+        start = run.start.strftime(_TS_FORMAT)
+        stop = run.stop.strftime(_TS_FORMAT) if run.stop else None
+        if run.id is None:
+            cursor = self._db.execute(
+                "INSERT INTO runs (unit, start, stop, body) VALUES (?, ?, ?, ?)",
+                (run.unit, start, stop, body),
+            )
+            run.id = int(cursor.lastrowid)
+        else:
+            self._db.execute(
+                "UPDATE runs SET stop = ?, body = ? WHERE id = ?", (stop, body, run.id)
+            )
+
+    def all_runs(self) -> list[Run]:
+        rows = self._db.execute(
+            "SELECT id, unit, start, stop, body FROM runs ORDER BY start, id"
+        ).fetchall()
+        return [_run_from_row(row) for row in rows]
+
+    def runs_since(self, since: datetime) -> list[Run]:
+        """Runs that started after ``since``, plus any still open."""
+        rows = self._db.execute(
+            """
+            SELECT id, unit, start, stop, body FROM runs
+            WHERE start >= ? OR stop IS NULL OR stop >= ?
+            ORDER BY start, id
+            """,
+            (since.strftime(_TS_FORMAT), since.strftime(_TS_FORMAT)),
+        ).fetchall()
+        return [_run_from_row(row) for row in rows]
+
+    # ---- retention -----------------------------------------------------
+
+    def thin_samples(self, *, older_than: datetime, keep_seconds: int = 90) -> int:
+        """Keep one sample per ``keep_seconds`` for anything older than the cut-off.
+
+        Runs and events are stored separately, so they are not affected.
+        """
+        cutoff = older_than.strftime(_TS_FORMAT)
+        with self._db:
+            cursor = self._db.execute(
+                """
+                DELETE FROM samples
+                WHERE ts < ?
+                  AND id NOT IN (
+                    SELECT MIN(id) FROM samples
+                    WHERE ts < ?
+                    GROUP BY CAST(strftime('%s', ts) AS INTEGER) / ?
+                  )
+                """,
+                (cutoff, cutoff, keep_seconds),
+            )
+        self._recent = []
+        return int(cursor.rowcount or 0)
 
     def close(self) -> None:
         self._db.close()
 
     def add_sample(self, sample: Sample, *, preceding: int = 5) -> list[Event]:
         sample.ts = as_utc(sample.ts).replace(microsecond=0)
-        history = self.samples_before(sample.ts, limit=800)
+        if self._recent and self._recent[-1].ts < sample.ts:
+            history = self._recent
+        else:
+            history = self.samples_before(sample.ts, limit=_HISTORY_LIMIT)
         previous = history[-1] if history else None
         boost_started_at = self._open_boost_start()
         events, _open = diff_events(
@@ -81,9 +192,15 @@ class Store:
                     ),
                 )
                 event.id = int(cursor.lastrowid)
+            for run in self._tracker.observe(sample):
+                self._save_run(run)
+        self._recent = (list(history) + [sample])[-_HISTORY_LIMIT:]
+        self._latest_cache = sample
         return events
 
     def latest(self) -> Sample | None:
+        if self._latest_cache is not None:
+            return self._latest_cache
         row = self._db.execute(
             "SELECT ts, payload FROM samples ORDER BY ts DESC LIMIT 1"
         ).fetchone()
@@ -176,6 +293,12 @@ class Store:
                 "INSERT INTO events (ts, kind, payload) VALUES (?, ?, ?)",
                 event_rows,
             )
+            self._db.execute("DELETE FROM runs")
+            for run in runs_from_samples(history, self._max_gap_seconds):
+                self._save_run(run)
+        self._restore_tracker()
+        self._latest_cache = None
+        self._recent = []
 
     def count_samples(self) -> int:
         return int(self._db.execute("SELECT COUNT(*) FROM samples").fetchone()[0])
@@ -198,6 +321,16 @@ class Store:
         if row is None:
             return None
         return parse_iso(row["ts"])
+
+
+def _run_from_row(row) -> Run:
+    return Run.from_row(
+        int(row["id"]),
+        row["unit"],
+        parse_iso(row["start"]),
+        parse_iso(row["stop"]) if row["stop"] else None,
+        json.loads(row["body"]),
+    )
 
 
 def window(end: datetime, **delta) -> tuple[datetime, datetime]:

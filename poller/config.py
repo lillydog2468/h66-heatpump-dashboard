@@ -4,11 +4,12 @@ from __future__ import annotations
 
 import json
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from poller.fetch import ReadOnlyError, home_url
+from poller.hubitat import HubitatConfig, parse_config as parse_hubitat
 
 DEFAULT_POLL_SECONDS = 90
 DEFAULT_EXPORT_SECONDS = 600
@@ -28,6 +29,12 @@ class Config:
     git_branch: str = "main"
     git_push: bool = True
     preceding_samples: int = 5
+    # Local live dashboard. A port of 0 leaves the server off.
+    local_server_port: int = 0
+    local_server_bind: str = "127.0.0.1"
+    # Full-resolution samples are kept this long, then thinned to one per 90 s.
+    raw_keep_hours: int = 36
+    hubitat: HubitatConfig = field(default_factory=HubitatConfig)
 
 
 def _env_int(name: str) -> int | None:
@@ -86,8 +93,8 @@ def load_config(path: str | None = None) -> Config:
     export = _env_int("H66_EXPORT_INTERVAL")
     if export is None:
         export = int(data.get("export_interval_seconds", DEFAULT_EXPORT_SECONDS))
-    if poll < 30:
-        poll = 30
+    if poll < 10:
+        poll = 10
     if export < 60:
         export = 60
 
@@ -109,6 +116,15 @@ def load_config(path: str | None = None) -> Config:
 
     timeout = float(data.get("timeout_seconds", 20))
 
+    port = _env_int("H66_LOCAL_PORT")
+    if port is None:
+        port = int(data.get("local_server_port", 0) or 0)
+    if port < 0 or port > 65535:
+        raise ReadOnlyError("local_server_port looks wrong")
+    bind = str(data.get("local_server_bind") or "127.0.0.1")
+    raw_keep = max(6, int(data.get("raw_keep_hours", 36)))
+    hubitat = parse_hubitat(data.get("hubitat_push"))
+
     return Config(
         h66_url=url,
         poll_interval_seconds=poll,
@@ -122,4 +138,8 @@ def load_config(path: str | None = None) -> Config:
         git_branch=str(data.get("git_branch") or "main"),
         git_push=push,
         preceding_samples=preceding,
+        local_server_port=port,
+        local_server_bind=bind,
+        raw_keep_hours=raw_keep,
+        hubitat=hubitat,
     )

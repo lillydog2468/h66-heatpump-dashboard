@@ -98,7 +98,7 @@ function incidentCard(alarm) {
   const title = alarm.description || "Alarm " + alarm.code;
   card.append(el("h3", { text: title }));
   const meta = el("p", { class: "quiet" });
-  meta.append(formatWhen(alarm.t) + " UK. ");
+  meta.append(formatWhen(alarm.t) + " (" + PAGE_TZ_LABEL + "). ");
   meta.append(el("span", { class: alarm.active ? "pill bad" : "pill", text: alarm.active ? "Still active" : "Cleared" }));
   if (alarm.cleared_at) meta.append(" " + formatWhen(alarm.cleared_at));
   card.append(meta);

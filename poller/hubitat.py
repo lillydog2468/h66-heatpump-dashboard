@@ -1,0 +1,274 @@
+"""Optional, change-only push of H66 readings to Hubitat virtual devices.
+
+Off unless ``hubitat_push.enabled`` is true in config.json. When it is on,
+a value is sent only when it has changed (a number must move by at least its
+``min_change``), no faster than ``min_interval_seconds`` per device, and from
+a background thread with a short timeout, so a slow or absent Hubitat can
+never hold up the 15 second poll. Failed sends are retried after a back-off.
+
+It uses the Hubitat Maker API shape, a GET such as
+``<base_url>/devices/<id>/<command>[/<value>]?access_token=<token>``. The
+access token lives in config.json (not committed) or the H66_HUBITAT_TOKEN
+environment variable, and is never logged. It never talks to the heat pump.
+
+Example mapping entry:
+    {"source": "compressor", "device_id": 123, "kind": "switch"}
+    {"source": "flow_temp", "device_id": 124, "kind": "number",
+     "command": "setTemperature", "min_change": 0.5, "decimals": 1}
+"""
+
+from __future__ import annotations
+
+import logging
+import os
+import queue
+import threading
+import time
+import urllib.parse
+import urllib.request
+from dataclasses import dataclass, field
+from typing import Callable
+
+from poller.model import Sample
+from poller.runs import unit_state
+
+log = logging.getLogger("h66poller.hubitat")
+
+KINDS = ("switch", "contact", "number")
+SOURCES = (
+    "compressor",
+    "immersion",
+    "add_step1",
+    "add_step2",
+    "valve_hot_water",
+    "alarm",
+    "flow_temp",
+    "return_temp",
+    "outdoor_temp",
+    "hot_water_top_temp",
+    "brine_in",
+    "brine_out",
+)
+_TEMP_REGISTERS = {
+    "flow_temp": "0004",
+    "return_temp": "0003",
+    "outdoor_temp": "0007",
+    "hot_water_top_temp": "0009",
+    "brine_in": "0005",
+    "brine_out": "0006",
+}
+
+
+class HubitatConfigError(ValueError):
+    pass
+
+
+@dataclass
+class Mapping:
+    source: str
+    device_id: int
+    kind: str = "switch"
+    command: str = "setTemperature"
+    min_change: float = 0.5
+    decimals: int = 1
+
+    @property
+    def key(self) -> str:
+        return f"{self.source}:{self.device_id}"
+
+
+@dataclass
+class HubitatConfig:
+    enabled: bool = False
+    base_url: str = ""
+    token: str = field(default="", repr=False)
+    mappings: list[Mapping] = field(default_factory=list)
+    min_interval_seconds: float = 15.0
+    timeout_seconds: float = 2.0
+    retry_seconds: float = 60.0
+
+
+def parse_config(data: dict | None) -> HubitatConfig:
+    """Read the ``hubitat_push`` block. Missing or disabled means off."""
+    if not data or not data.get("enabled"):
+        return HubitatConfig(enabled=False)
+    base = str(data.get("base_url") or "").strip().rstrip("/")
+    token = os.environ.get("H66_HUBITAT_TOKEN") or str(data.get("access_token") or "")
+    parts = urllib.parse.urlsplit(base)
+    if parts.scheme not in {"http", "https"} or not parts.netloc or parts.query:
+        raise HubitatConfigError("hubitat_push.base_url must be like http://hub/apps/api/<app id>")
+    if not token:
+        raise HubitatConfigError("hubitat_push needs access_token (or H66_HUBITAT_TOKEN)")
+    mappings = []
+    for item in data.get("devices") or []:
+        source = str(item.get("source"))
+        kind = str(item.get("kind") or "switch")
+        if source not in SOURCES:
+            raise HubitatConfigError(f"unknown hubitat_push source {source!r}")
+        if kind not in KINDS:
+            raise HubitatConfigError(f"unknown hubitat_push kind {kind!r}")
+        if kind == "number" and source not in _TEMP_REGISTERS:
+            raise HubitatConfigError(f"{source!r} is on/off, so use kind switch or contact")
+        mappings.append(
+            Mapping(
+                source=source,
+                device_id=int(item["device_id"]),
+                kind=kind,
+                command=str(item.get("command") or "setTemperature"),
+                min_change=float(item.get("min_change", 0.5)),
+                decimals=int(item.get("decimals", 1)),
+            )
+        )
+    if not mappings:
+        raise HubitatConfigError("hubitat_push is enabled but has no devices")
+    return HubitatConfig(
+        enabled=True,
+        base_url=base,
+        token=token,
+        mappings=mappings,
+        min_interval_seconds=max(1.0, float(data.get("min_interval_seconds", 15))),
+        timeout_seconds=min(10.0, max(0.5, float(data.get("timeout_seconds", 2)))),
+        retry_seconds=max(5.0, float(data.get("retry_seconds", 60))),
+    )
+
+
+def values_from_sample(sample: Sample) -> dict[str, float | None]:
+    """The few readings that can be pushed. None means unknown."""
+    state = unit_state(sample)
+    values: dict[str, float | None] = {
+        "compressor": 1.0 if state["compressor"] else 0.0,
+        "immersion": 1.0 if state["immersion"] else 0.0,
+        "add_step1": 1.0 if state["step1"] else 0.0,
+        "add_step2": 1.0 if state["step2"] else 0.0,
+        "valve_hot_water": 1.0 if state["hot_water"] else 0.0,
+        "alarm": 1.0 if sample.status.alarm_active else 0.0,
+    }
+    for source, idx in _TEMP_REGISTERS.items():
+        values[source] = sample.value(idx)
+    return values
+
+
+def request_path(mapping: Mapping, value: float) -> str:
+    """The Maker API path (no host, no token) for one update."""
+    base = f"/devices/{int(mapping.device_id)}"
+    if mapping.kind == "switch":
+        return f"{base}/{'on' if value >= 0.5 else 'off'}"
+    if mapping.kind == "contact":
+        return f"{base}/{'open' if value >= 0.5 else 'close'}"
+    shown = round(float(value), mapping.decimals)
+    return f"{base}/{urllib.parse.quote(mapping.command)}/{shown}"
+
+
+class ChangeTracker:
+    """Decides what to send. Holds no network code, so it is easy to test."""
+
+    def __init__(self, mappings: list[Mapping], *, min_interval_seconds: float, retry_seconds: float = 60.0) -> None:
+        self.mappings = mappings
+        self.min_interval = min_interval_seconds
+        self.retry = retry_seconds
+        self._sent: dict[str, float] = {}
+        self._sent_at: dict[str, float] = {}
+        self._failed_at: dict[str, float] = {}
+
+    def due(self, values: dict[str, float | None], now: float) -> list[tuple[Mapping, float]]:
+        out = []
+        for mapping in self.mappings:
+            value = values.get(mapping.source)
+            if value is None:
+                continue
+            key = mapping.key
+            if key in self._failed_at and now - self._failed_at[key] < self.retry:
+                continue
+            if key in self._sent_at and now - self._sent_at[key] < self.min_interval:
+                continue
+            if self._differs(mapping, self._sent.get(key), value):
+                out.append((mapping, value))
+        return out
+
+    @staticmethod
+    def _differs(mapping: Mapping, previous: float | None, value: float) -> bool:
+        if previous is None:
+            return True
+        if mapping.kind == "number":
+            return abs(float(value) - float(previous)) >= max(mapping.min_change, 10 ** (-mapping.decimals) / 2)
+        return (value >= 0.5) != (previous >= 0.5)
+
+    def sent(self, mapping: Mapping, value: float, now: float) -> None:
+        self._sent[mapping.key] = value
+        self._sent_at[mapping.key] = now
+        self._failed_at.pop(mapping.key, None)
+
+    def failed(self, mapping: Mapping, now: float) -> None:
+        self._failed_at[mapping.key] = now
+
+
+Sender = Callable[[str, float], None]
+
+
+def make_sender(cfg: HubitatConfig) -> Sender:
+    def send(path: str, timeout: float) -> None:
+        query = urllib.parse.urlencode({"access_token": cfg.token})
+        request = urllib.request.Request(
+            f"{cfg.base_url}{path}?{query}",
+            data=None,
+            method="GET",
+            headers={"User-Agent": "h66-poller-hubitat/1.0"},
+        )
+        with urllib.request.urlopen(request, timeout=timeout) as response:  # noqa: S310
+            response.read(256)
+
+    return send
+
+
+class HubitatPusher:
+    """Background worker. ``submit`` never blocks the poll loop."""
+
+    def __init__(self, cfg: HubitatConfig, sender: Sender | None = None, clock: Callable[[], float] = time.monotonic) -> None:
+        self.cfg = cfg
+        self._send = sender or make_sender(cfg)
+        self._clock = clock
+        self.tracker = ChangeTracker(
+            cfg.mappings, min_interval_seconds=cfg.min_interval_seconds, retry_seconds=cfg.retry_seconds
+        )
+        self._queue: queue.Queue = queue.Queue(maxsize=1)
+        self._thread: threading.Thread | None = None
+
+    def start(self) -> None:
+        self._thread = threading.Thread(target=self._run, name="h66-hubitat-push", daemon=True)
+        self._thread.start()
+        log.info("Hubitat change-only push is on for %s device(s)", len(self.cfg.mappings))
+
+    def submit(self, values: dict[str, float | None]) -> None:
+        try:
+            self._queue.put_nowait(values)
+        except queue.Full:
+            try:
+                self._queue.get_nowait()
+            except queue.Empty:
+                pass
+            try:
+                self._queue.put_nowait(values)
+            except queue.Full:
+                pass
+
+    def process(self, values: dict[str, float | None]) -> int:
+        """Send whatever has changed. Returns how many sends succeeded."""
+        now = self._clock()
+        done = 0
+        for mapping, value in self.tracker.due(values, now):
+            try:
+                self._send(request_path(mapping, value), self.cfg.timeout_seconds)
+                self.tracker.sent(mapping, value, self._clock())
+                done += 1
+            except Exception as exc:  # noqa: BLE001 — a Hubitat hiccup must never matter
+                self.tracker.failed(mapping, self._clock())
+                log.warning("Hubitat push for %s failed: %s", mapping.source, type(exc).__name__)
+        return done
+
+    def _run(self) -> None:
+        while True:
+            values = self._queue.get()
+            try:
+                self.process(values)
+            except Exception as exc:  # noqa: BLE001
+                log.warning("Hubitat push error: %s", type(exc).__name__)
