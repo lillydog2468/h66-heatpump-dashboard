@@ -17,14 +17,34 @@
   "hubitat_push": {
     "enabled": false,
     "base_url": "http://HUBITAT-HOST/apps/api/MAKER-APP-ID",
-    "access_token": "",
+    "token_file": "~/path/to/maker_token.txt",
     "min_interval_seconds": 15,
-    "timeout_seconds": 2,
+    "timeout_seconds": 3,
     "devices": [
-      {"source": "compressor", "device_id": 0, "kind": "switch"},
-      {"source": "immersion", "device_id": 0, "kind": "switch"},
-      {"source": "alarm", "device_id": 0, "kind": "contact"},
-      {"source": "flow_temp", "device_id": 0, "kind": "number", "command": "setTemperature", "min_change": 0.5, "decimals": 1}
+      {
+        "source": "compressor",
+        "device_id": 0,
+        "kind": "switch"
+      },
+      {
+        "source": "alarm",
+        "device_id": 0,
+        "kind": "switch"
+      },
+      {
+        "source": "alarm_code",
+        "device_id": 0,
+        "kind": "variable",
+        "command": "setVariable"
+      },
+      {
+        "source": "flow_temp",
+        "device_id": 0,
+        "kind": "number",
+        "command": "setTemperature",
+        "min_change": 0.2,
+        "decimals": 1
+      }
     ]
   }
 }

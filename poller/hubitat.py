@@ -8,8 +8,9 @@ never hold up the 15 second poll. Failed sends are retried after a back-off.
 
 It uses the Hubitat Maker API shape, a GET such as
 ``<base_url>/devices/<id>/<command>[/<value>]?access_token=<token>``. The
-access token lives in config.json (not committed) or the H66_HUBITAT_TOKEN
-environment variable, and is never logged. It never talks to the heat pump.
+access token is read in memory from ``token_file`` (a path to a file kept
+outside the repository), the H66_HUBITAT_TOKEN environment variable, or
+``access_token`` in config.json (not committed). It is never logged or printed. It never talks to the heat pump.
 
 Example mapping entry:
     {"source": "compressor", "device_id": 123, "kind": "switch"}
@@ -21,20 +22,22 @@ from __future__ import annotations
 
 import logging
 import os
+import re
 import queue
 import threading
 import time
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
-from typing import Callable
+from pathlib import Path
+from typing import Callable, Optional
 
 from poller.model import Sample
 from poller.runs import unit_state
 
 log = logging.getLogger("h66poller.hubitat")
 
-KINDS = ("switch", "contact", "number")
+KINDS = ("switch", "contact", "number", "variable")
 SOURCES = (
     "compressor",
     "immersion",
@@ -42,14 +45,17 @@ SOURCES = (
     "add_step2",
     "valve_hot_water",
     "alarm",
+    "alarm_code",
     "flow_temp",
     "return_temp",
     "outdoor_temp",
     "hot_water_top_temp",
     "brine_in",
     "brine_out",
+    "rad_return",
 )
 _TEMP_REGISTERS = {
+    "rad_return": "0001",
     "flow_temp": "0004",
     "return_temp": "0003",
     "outdoor_temp": "0007",
@@ -88,17 +94,33 @@ class HubitatConfig:
     retry_seconds: float = 60.0
 
 
+def _load_token(data: dict) -> str:
+    """Read the token without ever echoing it, even in an error message."""
+    env = os.environ.get("H66_HUBITAT_TOKEN")
+    if env:
+        return env.strip()
+    token_file = data.get("token_file")
+    if token_file:
+        try:
+            text = Path(str(token_file)).expanduser().read_text(encoding="utf-8")
+        except OSError as exc:
+            raise HubitatConfigError(f"hubitat_push.token_file could not be read ({type(exc).__name__})") from None
+        found = re.search(r"access_token=([^\s&\"']+)", text)
+        return (found.group(1) if found else text.strip().split()[0] if text.strip() else "")
+    return str(data.get("access_token") or "")
+
+
 def parse_config(data: dict | None) -> HubitatConfig:
     """Read the ``hubitat_push`` block. Missing or disabled means off."""
     if not data or not data.get("enabled"):
         return HubitatConfig(enabled=False)
     base = str(data.get("base_url") or "").strip().rstrip("/")
-    token = os.environ.get("H66_HUBITAT_TOKEN") or str(data.get("access_token") or "")
+    token = _load_token(data)
     parts = urllib.parse.urlsplit(base)
     if parts.scheme not in {"http", "https"} or not parts.netloc or parts.query:
         raise HubitatConfigError("hubitat_push.base_url must be like http://hub/apps/api/<app id>")
     if not token:
-        raise HubitatConfigError("hubitat_push needs access_token (or H66_HUBITAT_TOKEN)")
+        raise HubitatConfigError("hubitat_push needs token_file, access_token or H66_HUBITAT_TOKEN")
     mappings = []
     for item in data.get("devices") or []:
         source = str(item.get("source"))
@@ -107,8 +129,11 @@ def parse_config(data: dict | None) -> HubitatConfig:
             raise HubitatConfigError(f"unknown hubitat_push source {source!r}")
         if kind not in KINDS:
             raise HubitatConfigError(f"unknown hubitat_push kind {kind!r}")
-        if kind == "number" and source not in _TEMP_REGISTERS:
+        numeric = source in _TEMP_REGISTERS or source == "alarm_code"
+        if kind in {"number", "variable"} and not numeric:
             raise HubitatConfigError(f"{source!r} is on/off, so use kind switch or contact")
+        if kind in {"switch", "contact"} and source == "alarm_code":
+            raise HubitatConfigError("alarm_code is a number, so use kind variable or number")
         mappings.append(
             Mapping(
                 source=source,
@@ -141,7 +166,8 @@ def values_from_sample(sample: Sample) -> dict[str, float | None]:
         "add_step1": 1.0 if state["step1"] else 0.0,
         "add_step2": 1.0 if state["step2"] else 0.0,
         "valve_hot_water": 1.0 if state["hot_water"] else 0.0,
-        "alarm": 1.0 if sample.status.alarm_active else 0.0,
+        "alarm": 1.0 if (sample.status.alarm_active or (sample.raw("1A20") or 0) >= 0.5) else 0.0,
+        "alarm_code": sample.raw("BA91"),
     }
     for source, idx in _TEMP_REGISTERS.items():
         values[source] = sample.value(idx)
@@ -155,6 +181,8 @@ def request_path(mapping: Mapping, value: float) -> str:
         return f"{base}/{'on' if value >= 0.5 else 'off'}"
     if mapping.kind == "contact":
         return f"{base}/{'open' if value >= 0.5 else 'close'}"
+    if mapping.kind == "variable":
+        return f"{base}/{urllib.parse.quote(mapping.command)}/{int(round(float(value)))}"
     shown = round(float(value), mapping.decimals)
     return f"{base}/{urllib.parse.quote(mapping.command)}/{shown}"
 
@@ -189,6 +217,8 @@ class ChangeTracker:
     def _differs(mapping: Mapping, previous: float | None, value: float) -> bool:
         if previous is None:
             return True
+        if mapping.kind == "variable":
+            return int(round(value)) != int(round(previous))
         if mapping.kind == "number":
             return abs(float(value) - float(previous)) >= max(mapping.min_change, 10 ** (-mapping.decimals) / 2)
         return (value >= 0.5) != (previous >= 0.5)
@@ -202,11 +232,11 @@ class ChangeTracker:
         self._failed_at[mapping.key] = now
 
 
-Sender = Callable[[str, float], None]
+Sender = Callable[[str, float], Optional[int]]
 
 
 def make_sender(cfg: HubitatConfig) -> Sender:
-    def send(path: str, timeout: float) -> None:
+    def send(path: str, timeout: float) -> int | None:
         query = urllib.parse.urlencode({"access_token": cfg.token})
         request = urllib.request.Request(
             f"{cfg.base_url}{path}?{query}",
@@ -216,6 +246,7 @@ def make_sender(cfg: HubitatConfig) -> Sender:
         )
         with urllib.request.urlopen(request, timeout=timeout) as response:  # noqa: S310
             response.read(256)
+            return response.status
 
     return send
 
@@ -257,12 +288,19 @@ class HubitatPusher:
         done = 0
         for mapping, value in self.tracker.due(values, now):
             try:
-                self._send(request_path(mapping, value), self.cfg.timeout_seconds)
+                status = self._send(request_path(mapping, value), self.cfg.timeout_seconds)
                 self.tracker.sent(mapping, value, self._clock())
                 done += 1
+                log.info("Hubitat push %s -> device %s: HTTP %s", mapping.source, mapping.device_id, status or "ok")
             except Exception as exc:  # noqa: BLE001 — a Hubitat hiccup must never matter
                 self.tracker.failed(mapping, self._clock())
-                log.warning("Hubitat push for %s failed: %s", mapping.source, type(exc).__name__)
+                code = getattr(exc, "code", None)
+                log.warning(
+                    "Hubitat push for %s failed: %s%s",
+                    mapping.source,
+                    type(exc).__name__,
+                    f" (HTTP {code})" if code else "",
+                )
         return done
 
     def _run(self) -> None:

@@ -146,5 +146,56 @@ class SafetyTests(unittest.TestCase):
             self.assertEqual(cfg.local_server_bind, "127.0.0.1")
 
 
+
+
+class TokenAndMappingTests(unittest.TestCase):
+    def test_token_file_is_read_in_memory_and_not_in_errors(self) -> None:
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            token = Path(tmp) / "t.txt"
+            token.write_text("abc-123-secret\n", encoding="utf-8")
+            cfg = parse_config({"enabled": True, "base_url": "http://hub/apps/api/1", "token_file": str(token),
+                                "devices": [{"source": "compressor", "device_id": 5}]})
+            self.assertEqual(cfg.token, "abc-123-secret")
+            self.assertNotIn("abc-123-secret", repr(cfg))
+            token.write_text("http://hub/apps/api/1/devices?access_token=zzz-999\n", encoding="utf-8")
+            cfg = parse_config({"enabled": True, "base_url": "http://hub/apps/api/1", "token_file": str(token),
+                                "devices": [{"source": "compressor", "device_id": 5}]})
+            self.assertEqual(cfg.token, "zzz-999")
+            with self.assertRaises(HubitatConfigError) as caught:
+                parse_config({"enabled": True, "base_url": "http://hub/apps/api/1",
+                              "token_file": str(Path(tmp) / "missing"), "devices": [{"source": "compressor", "device_id": 5}]})
+            self.assertNotIn("secret", str(caught.exception))
+
+    def test_all_eleven_virtual_devices_map(self) -> None:
+        devices = [
+            {"source": "compressor", "device_id": 500, "kind": "switch"},
+            {"source": "add_step1", "device_id": 499, "kind": "switch"},
+            {"source": "add_step2", "device_id": 501, "kind": "switch"},
+            {"source": "valve_hot_water", "device_id": 502, "kind": "switch"},
+            {"source": "alarm", "device_id": 503, "kind": "switch"},
+            {"source": "alarm_code", "device_id": 504, "kind": "variable", "command": "setVariable"},
+            {"source": "flow_temp", "device_id": 505, "kind": "number", "min_change": 0.2},
+            {"source": "return_temp", "device_id": 506, "kind": "number", "min_change": 0.2},
+            {"source": "outdoor_temp", "device_id": 507, "kind": "number", "min_change": 0.2},
+            {"source": "hot_water_top_temp", "device_id": 508, "kind": "number", "min_change": 0.2},
+            {"source": "rad_return", "device_id": 509, "kind": "number", "min_change": 0.2},
+        ]
+        cfg = parse_config({"enabled": True, "base_url": "http://hub/apps/api/1", "access_token": "t", "devices": devices})
+        self.assertEqual(len(cfg.mappings), 11)
+        by_source = {m.source: m for m in cfg.mappings}
+        self.assertEqual(request_path(by_source["alarm_code"], 15.0), "/devices/504/setVariable/15")
+        self.assertEqual(request_path(by_source["rad_return"], 29.46), "/devices/509/setTemperature/29.5")
+        tracker = ChangeTracker(cfg.mappings, min_interval_seconds=15)
+        values = {m.source: 1.0 for m in cfg.mappings}
+        self.assertEqual(len(tracker.due(values, 0)), 11)  # all pushed once at start
+        for mapping, value in tracker.due(values, 0):
+            tracker.sent(mapping, value, 0)
+        values["alarm_code"] = 15.0
+        values["flow_temp"] = 1.1
+        self.assertEqual([m.source for m, _ in tracker.due(values, 100)], ["alarm_code"])
+
+
 if __name__ == "__main__":
     unittest.main()

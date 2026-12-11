@@ -285,6 +285,8 @@ The fixture under `tests/fixtures/` is a captured home page with the address and
 
 ## Hubitat push (optional, off by default)
 
-`poller/hubitat.py` can push changed readings to Hubitat virtual devices through the Maker API. Set `hubitat_push.enabled` to true in `config.json` (never in git) with `base_url`, `access_token` (or `H66_HUBITAT_TOKEN`), and a `devices` list of `{"source", "device_id", "kind"}`. Sources are `compressor`, `immersion`, `add_step1`, `add_step2`, `valve_hot_water`, `alarm`, `flow_temp`, `return_temp`, `outdoor_temp`, `hot_water_top_temp`, `brine_in`, `brine_out`. Kinds are `switch` (on/off), `contact` (open/close), and `number` (a command such as `setTemperature`, sent only when the value moves by `min_change`).
+`poller/hubitat.py` can push changed readings to Hubitat virtual devices through the Maker API. Set `hubitat_push.enabled` to true in `config.json` (never in git) with `base_url`, the token (`token_file` pointing at a file outside the repo, which the poller reads in memory and never logs; or `H66_HUBITAT_TOKEN`; or `access_token`), and a `devices` list of `{"source", "device_id", "kind"}`. Sources are `compressor`, `immersion`, `add_step1`, `add_step2`, `valve_hot_water`, `alarm`, `alarm_code`, `flow_temp`, `return_temp`, `outdoor_temp`, `hot_water_top_temp`, `rad_return`, `brine_in`, `brine_out`. Kinds are `switch` (on/off), `contact` (open/close), `variable` (an integer, for example `setVariable/15`), and `number` (a command such as `setTemperature`, sent only when the value moves by `min_change`).
+
+Every mapped value is pushed once at start-up (to replace a virtual device's placeholder), then only changes.
 
 It sends only changes, at most one update per device per `min_interval_seconds`, from a background thread with a short timeout, so Hubitat being slow or away cannot hold up the poll. It never talks to the heat pump.
