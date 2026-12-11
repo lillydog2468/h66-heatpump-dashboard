@@ -250,6 +250,44 @@ function boostBlock(latest) {
 
 const state = { live: false, intervalMs: 60000, alarms: null, events: null, ticks: 0, lastUpdated: null, timer: null, range: "24h" };
 
+function readingById(latest, id) {
+  return (latest.readings || []).find((r) => r.id === id) || null;
+}
+
+function readingText(latest, id) {
+  const r = readingById(latest, id);
+  return r && r.display ? r.display : "—";
+}
+
+function renderTempCards(latest) {
+  const temps = el("div", { class: "cards" });
+  const delta = latest.heat_carrier_delta != null ? Number(latest.heat_carrier_delta).toFixed(1) + " K gap" : "";
+  const wideGap = latest.heat_carrier_delta != null && Number(latest.heat_carrier_delta) >= 15;
+  temps.append(
+    el("article", { class: "card" + (wideGap ? " hot" : "") }, [
+      el("p", { class: "kicker", text: "Flow temp" }),
+      el("p", { class: "value", text: readingText(latest, "0004") }),
+      el("p", { class: "detail", text: delta || "Heat carrier forward" }),
+    ]),
+    el("article", { class: "card" }, [
+      el("p", { class: "kicker", text: "Return temp" }),
+      el("p", { class: "value", text: readingText(latest, "0003") }),
+      el("p", { class: "detail", text: "Radiator return " + readingText(latest, "0001") }),
+    ]),
+    el("article", { class: "card hot" }, [
+      el("p", { class: "kicker", text: "Hot water tank" }),
+      el("p", { class: "value", text: readingText(latest, "0009") }),
+      el("p", { class: "detail", text: "Setpoint " + readingText(latest, "0111") }),
+    ]),
+    el("article", { class: "card" }, [
+      el("p", { class: "kicker", text: "Outdoor" }),
+      el("p", { class: "value", text: readingText(latest, "0007") }),
+      el("p", { class: "detail", text: "Brine " + readingText(latest, "0005") + " / " + readingText(latest, "0006") }),
+    ])
+  );
+  return temps;
+}
+
 function renderTop(latest, alarms) {
   const top = document.getElementById("live-top");
   top.replaceChildren();
@@ -329,6 +367,7 @@ function renderTop(latest, alarms) {
   }
   cards.append(updated);
   top.append(cards);
+  top.append(renderTempCards(latest));
 
   const lead = el("p", { class: "lead", text: describe(latest) });
   top.append(lead);
@@ -525,8 +564,8 @@ function render(latest, alarms, events, runs) {
   state.events = events;
   app.append(
     el("div", { id: "live-top" }),
-    el("section", { class: "section", id: "runs-section" }),
-    el("section", { class: "section", id: "readings-section" })
+    el("section", { class: "section", id: "readings-section" }),
+    el("section", { class: "section", id: "runs-section" })
   );
   renderTop(latest, alarms);
   renderRuns(runs);
