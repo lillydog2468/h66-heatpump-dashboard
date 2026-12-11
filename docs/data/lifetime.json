@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-11T01:09:59Z",
+  "updated": "2026-12-11T01:20:49Z",
   "commissioned_year": 2004,
   "age_years": 22,
   "age_label": "approx., ~22 years",
@@ -39,7 +39,7 @@
   "power_configured": false,
   "since_start": {
     "from": "2026-12-09T15:51:38Z",
-    "to": "2026-12-11T01:09:59Z",
+    "to": "2026-12-11T01:20:49Z",
     "compressor_heating_h": 0,
     "compressor_hot_water_h": 0,
     "aux_heating_h": 0,
@@ -89,7 +89,7 @@
       "aux_hot_water_h": 0
     },
     {
-      "t": "2026-12-11T01:09:59Z",
+      "t": "2026-12-11T01:20:49Z",
       "compressor_heating_h": 0,
       "compressor_hot_water_h": 0,
       "aux_heating_h": 0,
