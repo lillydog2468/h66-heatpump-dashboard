@@ -1,0 +1,350 @@
+{
+  "schema": 1,
+  "sample": false,
+  "updated": "2026-12-11T16:49:35Z",
+  "timezone": "Europe/Prague",
+  "status": {
+    "compressor": {
+      "running": true,
+      "since": "2026-12-11T16:42:54Z",
+      "detail": "mixed",
+      "since_seen": true,
+      "valve": "hot water"
+    },
+    "immersion": {
+      "running": false,
+      "since": null,
+      "detail": null,
+      "since_seen": null,
+      "step1": false,
+      "step2": false
+    }
+  },
+  "summary": {
+    "last_24h": {
+      "compressor_h": 6.12,
+      "compressor_heating_h": 3.27,
+      "compressor_hot_water_h": 2.85,
+      "immersion_h": 0,
+      "combined_h": 6.12
+    },
+    "last_7d": {
+      "compressor_h": 8.97,
+      "compressor_heating_h": 4.63,
+      "compressor_hot_water_h": 4.34,
+      "immersion_h": 1.06,
+      "combined_h": 10.03
+    }
+  },
+  "lifetime_h": {
+    "compressor": 23076,
+    "immersion": 2452,
+    "source": "Rego run-hour counters"
+  },
+  "runs": [
+    {
+      "unit": "compressor",
+      "detail": "mixed",
+      "start": "2026-12-11T16:42:54Z",
+      "stop": null,
+      "running": true,
+      "duration_seconds": 401,
+      "start_seen": true,
+      "stop_estimated": false
+    },
+    {
+      "unit": "compressor",
+      "detail": "mixed",
+      "start": "2026-12-11T15:55:39Z",
+      "stop": "2026-12-11T16:21:35Z",
+      "running": false,
+      "duration_seconds": 1556,
+      "start_seen": true,
+      "stop_estimated": false
+    },
+    {
+      "unit": "compressor",
+      "detail": "mixed",
+      "start": "2026-12-11T15:16:08Z",
+      "stop": "2026-12-11T15:26:48Z",
+      "running": false,
+      "duration_seconds": 640,
+      "start_seen": true,
+      "stop_estimated": false
+    },
+    {
+      "unit": "compressor",
+      "detail": "mixed",
+      "start": "2026-12-11T14:33:31Z",
+      "stop": "2026-12-11T14:45:40Z",
+      "running": false,
+      "duration_seconds": 729,
+      "start_seen": true,
+      "stop_estimated": false
+    },
+    {
+      "unit": "compressor",
+      "detail": "mixed",
+      "start": "2026-12-11T13:55:27Z",
+      "stop": "2026-12-11T14:07:36Z",
+      "running": false,
+      "duration_seconds": 729,
+      "start_seen": true,
+      "stop_estimated": false
+    },
+    {
+      "unit": "compressor",
+      "detail": "mixed",
+      "start": "2026-12-11T13:14:21Z",
+      "stop": "2026-12-11T13:26:32Z",
+      "running": false,
+      "duration_seconds": 731,
+      "start_seen": true,
+      "stop_estimated": false
+    },
+    {
+      "unit": "compressor",
+      "detail": "mixed",
+      "start": "2026-12-11T12:18:06Z",
+      "stop": "2026-12-11T12:30:16Z",
+      "running": false,
+      "duration_seconds": 730,
+      "start_seen": true,
+      "stop_estimated": false
+    },
+    {
+      "unit": "compressor",
+      "detail": "mixed",
+      "start": "2026-12-11T11:30:59Z",
+      "stop": "2026-12-11T11:44:39Z",
+      "running": false,
+      "duration_seconds": 820,
+      "start_seen": true,
+      "stop_estimated": false
+    },
+    {
+      "unit": "compressor",
+      "detail": "mixed",
+      "start": "2026-12-11T10:36:10Z",
+      "stop": "2026-12-11T10:48:24Z",
+      "running": false,
+      "duration_seconds": 734,
+      "start_seen": true,
+      "stop_estimated": false
+    },
+    {
+      "unit": "compressor",
+      "detail": "mixed",
+      "start": "2026-12-11T09:21:34Z",
+      "stop": "2026-12-11T09:33:46Z",
+      "running": false,
+      "duration_seconds": 732,
+      "start_seen": true,
+      "stop_estimated": false
+    },
+    {
+      "unit": "compressor",
+      "detail": "heating",
+      "start": "2026-12-11T08:49:34Z",
+      "stop": "2026-12-11T08:57:11Z",
+      "running": false,
+      "duration_seconds": 457,
+      "start_seen": true,
+      "stop_estimated": false
+    },
+    {
+      "unit": "compressor",
+      "detail": "mixed",
+      "start": "2026-12-11T08:22:15Z",
+      "stop": "2026-12-11T08:35:55Z",
+      "running": false,
+      "duration_seconds": 820,
+      "start_seen": true,
+      "stop_estimated": false
+    },
+    {
+      "unit": "compressor",
+      "detail": "mixed",
+      "start": "2026-12-11T07:54:49Z",
+      "stop": "2026-12-11T08:08:35Z",
+      "running": false,
+      "duration_seconds": 826,
+      "start_seen": true,
+      "stop_estimated": false
+    },
+    {
+      "unit": "compressor",
+      "detail": "mixed",
+      "start": "2026-12-11T07:24:26Z",
+      "stop": "2026-12-11T07:39:40Z",
+      "running": false,
+      "duration_seconds": 914,
+      "start_seen": true,
+      "stop_estimated": false
+    },
+    {
+      "unit": "compressor",
+      "detail": "mixed",
+      "start": "2026-12-11T06:50:58Z",
+      "stop": "2026-12-11T07:09:14Z",
+      "running": false,
+      "duration_seconds": 1096,
+      "start_seen": true,
+      "stop_estimated": false
+    },
+    {
+      "unit": "compressor",
+      "detail": "mixed",
+      "start": "2026-12-11T05:22:44Z",
+      "stop": "2026-12-11T06:35:48Z",
+      "running": false,
+      "duration_seconds": 4384,
+      "start_seen": true,
+      "stop_estimated": false
+    },
+    {
+      "unit": "compressor",
+      "detail": "mixed",
+      "start": "2026-12-10T20:22:23Z",
+      "stop": "2026-12-10T20:36:07Z",
+      "running": false,
+      "duration_seconds": 824,
+      "start_seen": true,
+      "stop_estimated": false
+    },
+    {
+      "unit": "compressor",
+      "detail": "hot water",
+      "start": "2026-12-10T19:23:12Z",
+      "stop": "2026-12-10T19:29:14Z",
+      "running": false,
+      "duration_seconds": 362,
+      "start_seen": true,
+      "stop_estimated": false
+    },
+    {
+      "unit": "compressor",
+      "detail": "mixed",
+      "start": "2026-12-10T18:19:26Z",
+      "stop": "2026-12-10T18:48:16Z",
+      "running": false,
+      "duration_seconds": 1730,
+      "start_seen": true,
+      "stop_estimated": false
+    },
+    {
+      "unit": "compressor",
+      "detail": "mixed",
+      "start": "2026-12-10T16:58:58Z",
+      "stop": "2026-12-10T17:46:04Z",
+      "running": false,
+      "duration_seconds": 2826,
+      "start_seen": true,
+      "stop_estimated": false
+    },
+    {
+      "unit": "compressor",
+      "detail": "mixed",
+      "start": "2026-12-10T14:51:23Z",
+      "stop": "2026-12-10T16:04:18Z",
+      "running": false,
+      "duration_seconds": 4375,
+      "start_seen": true,
+      "stop_estimated": false
+    },
+    {
+      "unit": "compressor",
+      "detail": "hot water",
+      "start": "2026-12-10T14:28:37Z",
+      "stop": "2026-12-10T14:36:14Z",
+      "running": false,
+      "duration_seconds": 457,
+      "start_seen": true,
+      "stop_estimated": false
+    },
+    {
+      "unit": "compressor",
+      "detail": "hot water",
+      "start": "2026-12-10T13:35:31Z",
+      "stop": "2026-12-10T14:02:50Z",
+      "running": false,
+      "duration_seconds": 1639,
+      "start_seen": true,
+      "stop_estimated": false
+    },
+    {
+      "unit": "compressor",
+      "detail": "hot water",
+      "start": "2026-12-10T08:20:13Z",
+      "stop": "2026-12-10T08:33:53Z",
+      "running": false,
+      "duration_seconds": 820,
+      "start_seen": true,
+      "stop_estimated": false
+    },
+    {
+      "unit": "immersion",
+      "detail": "steps 1 + 2",
+      "start": "2026-12-09T21:07:31Z",
+      "stop": "2026-12-09T21:33:19Z",
+      "running": false,
+      "duration_seconds": 1548,
+      "start_seen": true,
+      "stop_estimated": false
+    },
+    {
+      "unit": "compressor",
+      "detail": "mixed",
+      "start": "2026-12-09T19:45:44Z",
+      "stop": "2026-12-09T19:57:50Z",
+      "running": false,
+      "duration_seconds": 726,
+      "start_seen": true,
+      "stop_estimated": false
+    },
+    {
+      "unit": "compressor",
+      "detail": "mixed",
+      "start": "2026-12-09T19:15:30Z",
+      "stop": "2026-12-09T19:30:39Z",
+      "running": false,
+      "duration_seconds": 909,
+      "start_seen": true,
+      "stop_estimated": false
+    },
+    {
+      "unit": "immersion",
+      "detail": "step 1",
+      "start": "2026-12-09T17:38:39Z",
+      "stop": "2026-12-09T18:16:31Z",
+      "running": false,
+      "duration_seconds": 2272,
+      "start_seen": true,
+      "stop_estimated": false
+    },
+    {
+      "unit": "compressor",
+      "detail": "mixed",
+      "start": "2026-12-09T16:15:27Z",
+      "stop": "2026-12-09T16:27:35Z",
+      "running": false,
+      "duration_seconds": 728,
+      "start_seen": true,
+      "stop_estimated": false
+    },
+    {
+      "unit": "compressor",
+      "detail": "mixed",
+      "start": "2026-12-09T15:51:38Z",
+      "stop": "2026-12-09T16:01:46Z",
+      "running": false,
+      "duration_seconds": 608,
+      "start_seen": false,
+      "stop_estimated": false
+    }
+  ],
+  "notes": [
+    "Start and stop times come from the poller, so they are good to about one poll interval.",
+    "Run hours only. The pump's power and energy counters are not configured, so no energy is shown or estimated."
+  ]
+}

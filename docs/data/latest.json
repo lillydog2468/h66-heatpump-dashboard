@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-11T16:48:56Z",
+  "updated": "2026-12-11T16:49:35Z",
   "status": {
     "version": "360801",
     "controller": "Rego 600",
-    "system_time": "17:48:56",
-    "uptime": "0d, 11h, 35m",
+    "system_time": "17:49:35",
+    "uptime": "0d, 11h, 36m",
     "boot_count": 96,
     "set_count": 4,
     "hd_online": "down",
@@ -16,7 +16,7 @@
     "alarm_description": null
   },
   "compressor": "running",
-  "mode": "heating",
+  "mode": "hot_water",
   "boost_minutes": 0,
   "heat_carrier_delta": 13.6,
   "power_configured": false,
@@ -26,27 +26,27 @@
       "label": "Radiator return",
       "device_name": "Radiator Return",
       "group": "temperature",
-      "value": 27.7,
+      "value": 28,
       "unit": "°C",
-      "display": "27.7 °C"
+      "display": "28.0 °C"
     },
     {
       "id": "0003",
       "label": "Heat carrier return",
       "device_name": "Heat carrier Return",
       "group": "temperature",
-      "value": 27.3,
+      "value": 27.4,
       "unit": "°C",
-      "display": "27.3 °C"
+      "display": "27.4 °C"
     },
     {
       "id": "0004",
       "label": "Heat carrier forward",
       "device_name": "Heat carrier Forwrd",
       "group": "temperature",
-      "value": 40.9,
+      "value": 41,
       "unit": "°C",
-      "display": "40.9 °C"
+      "display": "41.0 °C"
     },
     {
       "id": "0005",
@@ -62,9 +62,9 @@
       "label": "Brine out",
       "device_name": "Brine out/Condenser",
       "group": "temperature",
-      "value": 4.1,
+      "value": 3.9,
       "unit": "°C",
-      "display": "4.1 °C"
+      "display": "3.9 °C"
     },
     {
       "id": "0007",
@@ -80,9 +80,9 @@
       "label": "Hot water, top",
       "device_name": "Warm water 1 / Top",
       "group": "temperature",
-      "value": 43,
+      "value": 42.8,
       "unit": "°C",
-      "display": "43.0 °C"
+      "display": "42.8 °C"
     },
     {
       "id": "000B",
@@ -296,9 +296,9 @@
       "label": "Diverter valve",
       "device_name": "Switch valve 1",
       "group": "operation",
-      "value": 0,
+      "value": 1,
       "unit": "",
-      "display": "Heating"
+      "display": "Hot water"
     },
     {
       "id": "1A20",
