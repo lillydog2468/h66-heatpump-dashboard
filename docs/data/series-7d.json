@@ -1,29 +1,29 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-11T16:49:35Z",
+  "updated": "2026-12-11T16:52:42Z",
   "window": "7d",
-  "from": "2026-12-04T16:49:35Z",
-  "to": "2026-12-11T16:49:35Z",
+  "from": "2026-12-04T16:52:42Z",
+  "to": "2026-12-11T16:52:42Z",
   "binary": "duty",
   "break_gap_seconds": 2700,
   "power_configured": false,
   "points": [
     {
       "t": "2026-12-09T15:58:45Z",
-      "brine_in": 10.043,
+      "brine_in": 10,
       "brine_out": 5.2,
-      "hc_return": 30.129,
-      "hc_forward": 48.957,
-      "hot_gas": 9.886,
-      "ww_top": 42.214,
+      "hc_return": 30.55,
+      "hc_forward": 50.017,
+      "hot_gas": 10,
+      "ww_top": 42.217,
       "ww_mid": null,
-      "outdoor": 1.543,
+      "outdoor": 1.55,
       "indoor": null,
-      "rad_return": 28.714,
+      "rad_return": 28.867,
       "rad_forward": null,
       "compressor": 1,
-      "valve": 0.571,
+      "valve": 0.667,
       "pump_cold": 1,
       "pump_heat": 1,
       "pump_rad": 1,
@@ -32,7 +32,7 @@
       "power_w": 0,
       "alarm": 0,
       "boost_min": 0,
-      "hc_delta": 18.829
+      "hc_delta": 19.467
     },
     {
       "t": "2026-12-09T16:13:56Z",
@@ -4760,20 +4760,20 @@
       "hc_delta": 1.88
     },
     {
-      "t": "2026-12-11T16:49:35Z",
+      "t": "2026-12-11T16:52:42Z",
       "brine_in": 8.6,
-      "brine_out": 4.1,
-      "hc_return": 26.95,
-      "hc_forward": 40.325,
-      "hot_gas": 9,
-      "ww_top": 43.025,
+      "brine_out": 3.947,
+      "hc_return": 29.353,
+      "hc_forward": 45.288,
+      "hot_gas": 9.488,
+      "ww_top": 42.818,
       "ww_mid": null,
       "outdoor": 3.7,
       "indoor": null,
-      "rad_return": 27.05,
+      "rad_return": 27.424,
       "rad_forward": null,
       "compressor": 1,
-      "valve": 0.25,
+      "valve": 0.824,
       "pump_cold": 1,
       "pump_heat": 1,
       "pump_rad": 1,
@@ -4782,7 +4782,7 @@
       "power_w": 0,
       "alarm": 0,
       "boost_min": 0,
-      "hc_delta": 13.375
+      "hc_delta": 15.935
     }
   ]
 }
