@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-11T04:11:07Z",
+  "updated": "2026-12-11T04:21:46Z",
   "window": "30d",
-  "from": "2026-11-11T04:11:08Z",
-  "to": "2026-12-11T04:11:08Z",
+  "from": "2026-11-11T04:21:46Z",
+  "to": "2026-12-11T04:21:46Z",
   "binary": "duty",
   "break_gap_seconds": 10800,
   "power_configured": false,
@@ -910,7 +910,7 @@
       "hc_delta": 0
     },
     {
-      "t": "2026-12-11T04:11:07Z",
+      "t": "2026-12-11T04:21:46Z",
       "brine_in": 0,
       "brine_out": 0,
       "hc_return": 0,
