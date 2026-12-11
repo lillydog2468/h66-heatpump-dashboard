@@ -511,3 +511,48 @@ footer p { margin: 0; }
 @media (prefers-reduced-motion: reduce) { .live-badge.live::before { animation: none; } }
 .cards + .panel, .section > .cards { margin-bottom: 14px; }
 .section > .cards + .panel { margin-top: 14px; }
+
+.temp-strip {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 0.92rem;
+}
+.temp-strip .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  padding: 8px 0;
+}
+.temp-strip .pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+}
+.temp-strip .pill .lbl {
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+.temp-strip .pill .val {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--ink);
+}
+.temp-strip .pill.hot .val { color: var(--copper); }
+.temp-strip .pill.warn .val { color: var(--red); }
+.temp-strip .pill.ok .val { color: var(--green); }
+.temp-strip .pill.meta {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+@media (max-width: 640px) {
+  .temp-strip .wrap { gap: 6px 12px; padding: 6px 0; }
+  .temp-strip .pill .val { font-size: 0.95rem; }
+  .temp-strip .pill.meta { margin-left: 0; }
+}

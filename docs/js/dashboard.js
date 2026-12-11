@@ -259,6 +259,32 @@ function readingText(latest, id) {
   return r && r.display ? r.display : "—";
 }
 
+function renderTempStrip(latest) {
+  const strip = document.getElementById("temp-strip");
+  if (!strip) return;
+  const delta = latest.heat_carrier_delta != null ? Number(latest.heat_carrier_delta).toFixed(1) + " K" : "—";
+  const wideGap = latest.heat_carrier_delta != null && Number(latest.heat_carrier_delta) >= 15;
+  const pill = (lbl, val, cls) =>
+    el("span", { class: "pill" + (cls ? " " + cls : "") }, [
+      el("span", { class: "lbl", text: lbl }),
+      el("span", { class: "val", text: val }),
+    ]);
+  const modeLabel = latest.mode === "hot_water" ? "Hot water" : latest.mode === "heating" ? "Heating" : "—";
+  const compLabel = latest.compressor === "running" ? "Comp ON" : "Comp idle";
+  const wrap = el("div", { class: "wrap" }, [
+    pill("Flow", readingText(latest, "0004"), "hot"),
+    pill("Return", readingText(latest, "0003"), ""),
+    pill("Gap", delta, wideGap ? "warn" : ""),
+    pill("Tank", readingText(latest, "0009"), "hot"),
+    pill("Outdoor", readingText(latest, "0007"), ""),
+    el("span", {
+      class: "pill meta",
+      text: compLabel + " · " + modeLabel + " · " + formatWhen(latest.updated),
+    }),
+  ]);
+  strip.replaceChildren(wrap);
+}
+
 function renderTempCards(latest) {
   const temps = el("div", { class: "cards" });
   const delta = latest.heat_carrier_delta != null ? Number(latest.heat_carrier_delta).toFixed(1) + " K gap" : "";
@@ -368,6 +394,7 @@ function renderTop(latest, alarms) {
   cards.append(updated);
   top.append(cards);
   top.append(renderTempCards(latest));
+  renderTempStrip(latest);
 
   const lead = el("p", { class: "lead", text: describe(latest) });
   top.append(lead);
