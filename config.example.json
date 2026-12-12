@@ -14,6 +14,13 @@
   "local_server_port": 8660,
   "local_server_bind": "0.0.0.0",
   "raw_keep_hours": 36,
+  "hot_water_boost": {
+    "enabled": false,
+    "switch_device_id": 0,
+    "tariff_device_id": 0,
+    "minutes": 120,
+    "grace_polls": 3
+  },
   "hubitat_push": {
     "enabled": false,
     "base_url": "http://HUBITAT-HOST/apps/api/MAKER-APP-ID",

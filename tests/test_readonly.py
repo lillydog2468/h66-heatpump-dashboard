@@ -14,7 +14,6 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from poller.boost import hot_water_boost
 from poller.cli import build_parser
 from poller.config import Config
 from poller.fetch import ALLOWED_PATHS, ReadOnlyError, build_request, fetch_home, fetch_url, home_url
@@ -109,6 +108,8 @@ class ReadOnlyTests(unittest.TestCase):
         for path in (ROOT / "poller").glob("*.py"):
             tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
             for node in ast.walk(tree):
+                if path.name == "boost.py":
+                    continue  # the one audited write path, held to its own rules in test_boost.py
                 if isinstance(node, ast.Constant) and isinstance(node.value, str):
                     upper = node.value.upper()
                     self.assertNotIn("SETHP", upper, path.name)
@@ -120,7 +121,7 @@ class ReadOnlyTests(unittest.TestCase):
                 if name in {"urlopen", "urlretrieve", "Request"}:
                     # fetch.py reads the H66. hubitat.py is the opt-in Hubitat push,
                     # held to the same GET-only rule below and tested separately.
-                    self.assertIn(path.name, {"fetch.py", "hubitat.py"}, f"{name} in {path.name}")
+                    self.assertIn(path.name, {"fetch.py", "hubitat.py", "boost.py"}, f"{name} in {path.name}")
                 if name in {"post", "put", "patch", "delete"}:
                     self.fail(f"{path.name} calls {name}")
                 if name == "Request":
@@ -134,11 +135,10 @@ class ReadOnlyTests(unittest.TestCase):
                     self.assertIsNone(bodies[0].value)
 
     def test_cli_has_no_boost_command(self) -> None:
+        # Boost is driven only by the Hubitat switch, never by a command line flag.
         parser = build_parser()
         with self.assertRaises(SystemExit):
             parser.parse_args(["--boost"])
-        with self.assertRaises(NotImplementedError):
-            hot_water_boost(minutes=30)
 
     def test_live_server_sees_only_get_home(self) -> None:
         server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)

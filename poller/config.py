@@ -9,6 +9,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from poller.fetch import ReadOnlyError, home_url
+from poller.boost import BoostConfig, parse_config as parse_boost
 from poller.hubitat import HubitatConfig, parse_config as parse_hubitat
 
 DEFAULT_POLL_SECONDS = 90
@@ -35,6 +36,7 @@ class Config:
     # Full-resolution samples are kept this long, then thinned to one per 90 s.
     raw_keep_hours: int = 36
     hubitat: HubitatConfig = field(default_factory=HubitatConfig)
+    boost: BoostConfig = field(default_factory=BoostConfig)
 
 
 def _env_int(name: str) -> int | None:
@@ -124,6 +126,7 @@ def load_config(path: str | None = None) -> Config:
     bind = str(data.get("local_server_bind") or "127.0.0.1")
     raw_keep = max(6, int(data.get("raw_keep_hours", 36)))
     hubitat = parse_hubitat(data.get("hubitat_push"))
+    boost = parse_boost(data.get("hot_water_boost"))
 
     return Config(
         h66_url=url,
@@ -142,4 +145,5 @@ def load_config(path: str | None = None) -> Config:
         local_server_bind=bind,
         raw_keep_hours=raw_keep,
         hubitat=hubitat,
+        boost=boost,
     )

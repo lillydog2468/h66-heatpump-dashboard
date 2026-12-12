@@ -58,14 +58,14 @@ Yearly averages divide the totals by the pump’s age. The age is `commissioned_
 
 ## Safety
 
-The poller is strictly read-only.
+The poller reads the gateway with GET only. The single exception is the optional Extra Hot Water boost (below), which can post register 7209 and nothing else, and only when Keith presses the Hubitat switch.
 
 - The only HTTP call is `GET` of the gateway home page, path `/`.
 - `/log` is on the allowlist so a future read could use it. The poller does not request it.
 - A query string is rejected, so a settings link such as `?id=` cannot be fetched.
 - `/config`, `/registers`, `/lcd`, and every other path are rejected.
-- There is no request body and no code path that posts a setting.
-- `poller/boost.py` is a disabled stub. Calling it raises `NotImplementedError`. It does not open a connection.
+- `poller/fetch.py`, the reader, has no request body and cannot post.
+- `poller/boost.py` is the only module that can write, only register `7209`, and only when `hot_water_boost` is enabled in `config.json` (see below).
 
 `tests/test_readonly.py` checks the allowlist, scans the poller source, and runs one poll against a local server, asserting the only request was `GET /`.
 
@@ -247,22 +247,34 @@ Use the home page URL only. The address stays in `config.json` on the Mac. It is
 
 Environment variables override the file if you would rather not edit it: `H66_URL`, `H66_POLL_INTERVAL`, `H66_EXPORT_INTERVAL`, `H66_COMMISSIONED_YEAR`, `H66_REPO`, `H66_DB`, `H66_GIT_PUSH`, `H66_CONFIG`.
 
-## Planned: hot water boost
+## Extra Hot Water boost (Hubitat switch)
 
-Not built. Nothing in this repository can start or cancel a boost, and nothing talks to Hubitat.
+Register `7209` (Extra Warm Water, 0 to 1440 minutes) heats the hot water to 65 C using the compressor plus the immersion heater, and the Rego counts the minutes down itself. A Hubitat virtual switch, **Extra Hot Water**, which is also shown in Apple Home, starts it for 120 minutes.
 
-What is on the site today is display only. Register `7209` (Extra hot water, 0–1440 minutes) is shown as **Boost active, X min left** or **No boost**. When the value leaves 0, or returns to 0, the poller logs a start or end with the time and the duration. The Rego counts the minutes down itself.
+Display of `7209` on the site is unchanged: **Boost active, X min left** or **No boost**, with start and end events from the detector.
 
-The public page must not hold a token. The only control it can offer is a link. Set `boostHref` in `docs/site-config.js` to a Hubitat dashboard URL you are willing to publish, or leave it blank. Do not put the H66 address or a token in that file.
+Config (in `config.json`, which is not committed; it reuses the `hubitat_push` Maker API address and token file):
 
-A future design, which needs an explicit go-ahead before any of it is written:
+    "hot_water_boost": {"enabled": true, "switch_device_id": <virtual switch>, "tariff_device_id": <HDO low tariff switch>, "minutes": 120, "grace_polls": 3}
 
-- A Hubitat virtual switch, exposed to HomeKit, is watched by the Mac poller.
-- The poller would post `SETHP:7209=<minutes>` as a form body to the H66 page `.`, read `7209` back to confirm, and refuse if alarm `1A20` is active or a boost is already running.
-- The Rego counts down. The poller would send 0 to cancel early, and turn the Hubitat switch off when the timer reaches 0.
-- Every step would be logged.
+The write is the same form the gateway's own settings page uses: a url-encoded POST to the home page with one field named `SETHP:7209`, for example `SETHP%3A7209=120.0`. Redirects are not followed. Nothing else is ever written; the tests check that.
 
-Until that is approved, `poller/boost.py` only raises an error. There is no HTTP client for it, and the tests fail if a POST or a settings write appears in `poller/`.
+Behaviour, once per poll (state is kept in the SQLite `meta` table, so a restart keeps a queued or running boost):
+
+| State | What happens |
+| --- | --- |
+| idle, switch pressed, alarm `1A20` active | Refused, switch turned back off |
+| idle, switch pressed, `7209` already above 0 | Adopted as running, nothing posted |
+| idle, switch pressed, tariff switch **on** (cheap rate) | Post `7209 = 120`, running |
+| idle, switch pressed, tariff switch **off** (expensive rate) | Switch stays on, state `queued_for_cheap_rate` |
+| queued, switch turned off | Queue cancelled |
+| queued, alarm active | Queue cancelled, switch turned off |
+| queued, tariff switch turns on | Post `7209 = 120`, running |
+| running, switch turned off early | Post `7209 = 0`, idle |
+| running, alarm active | Post `7209 = 0`, switch turned off, idle |
+| running, `7209` back to 0 | Finished, switch turned off, idle |
+
+After posting, the poller allows `grace_polls` (3) reads for `7209` to show above 0. If it never does, it logs an error and turns the switch off. A Hubitat outage is logged and retried on the next poll, never fatal; if a finished boost's switch cannot be turned off, it keeps retrying and will not start a second boost. Every step is stored as a `boost_control` event. The token is read in memory only and is never logged.
 
 ## Tests
 

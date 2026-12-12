@@ -10,7 +10,8 @@ from datetime import datetime, timedelta, timezone
 from poller.config import Config
 from poller.export import _point, build_all, build_events, build_alarms, build_latest, build_runs_doc, write_docs
 from poller.fetch import ReadOnlyError, fetch_home
-from poller.hubitat import HubitatPusher, values_from_sample
+from poller.boost import BoostController, H66Writer
+from poller.hubitat import HubitatPusher, MakerClient, make_getter, values_from_sample
 from poller.model import Sample, iso, utc_now
 from poller.parse import parse_html
 from poller.publish import PublishError, publish
@@ -104,6 +105,24 @@ def run(cfg: Config, *, once: bool, push: bool) -> int:
     if not once and cfg.hubitat.enabled:
         pusher = HubitatPusher(cfg.hubitat)
         pusher.start()
+    boost: BoostController | None = None
+    if not once and cfg.boost.enabled:
+        if not cfg.hubitat.enabled:
+            log.error("hot_water_boost needs hubitat_push to be enabled (Maker API and token). Boost control is off.")
+        else:
+            boost = BoostController(
+                cfg.boost,
+                store,
+                MakerClient(make_getter(cfg.hubitat), cfg.hubitat.timeout_seconds),
+                H66Writer(cfg.h66_url, cfg.boost.write_timeout_seconds),
+            )
+            log.info(
+                "Extra Hot Water boost control is on (switch %s, tariff switch %s, %s min, state %s)",
+                cfg.boost.switch_device_id,
+                cfg.boost.tariff_device_id,
+                cfg.boost.minutes,
+                boost.st.state,
+            )
 
     next_poll = time.monotonic()
     next_export = time.monotonic()
@@ -137,6 +156,8 @@ def run(cfg: Config, *, once: bool, push: bool) -> int:
                         log.error("live update failed: %s", exc)
                 if pusher is not None:
                     pusher.submit(values_from_sample(sample))
+                if boost is not None:
+                    boost.step(sample)  # never raises; logs its own errors
             except ReadOnlyError as exc:
                 log.error("read-only check failed: %s", exc)
                 if once:

@@ -20,6 +20,7 @@ Example mapping entry:
 
 from __future__ import annotations
 
+import json
 import logging
 import os
 import re
@@ -249,6 +250,64 @@ def make_sender(cfg: HubitatConfig) -> Sender:
             return response.status
 
     return send
+
+
+def make_getter(cfg: HubitatConfig) -> Callable[[str, float], tuple]:
+    """GET a Maker API path and return (status, body text). Never logs the token."""
+
+    def get(path: str, timeout: float) -> tuple:
+        query = urllib.parse.urlencode({"access_token": cfg.token})
+        request = urllib.request.Request(
+            f"{cfg.base_url}{path}?{query}",
+            data=None,
+            method="GET",
+            headers={"User-Agent": "h66-poller-hubitat/1.0"},
+        )
+        with urllib.request.urlopen(request, timeout=timeout) as response:  # noqa: S310
+            return response.status, response.read(65536).decode("utf-8", errors="replace")
+
+    return get
+
+
+class MakerClient:
+    """Read a switch and turn it on or off through the Maker API (GET only).
+
+    Every failure is swallowed into None / False with only the exception type
+    logged, so a Hubitat hiccup can never raise into the poll loop.
+    """
+
+    def __init__(self, getter: Callable[[str, float], tuple], timeout: float = 3.0) -> None:
+        self._get = getter
+        self._timeout = timeout
+
+    def switch_state(self, device_id: int) -> Optional[str]:
+        try:
+            status, body = self._get(f"/devices/{int(device_id)}", self._timeout)
+            if status != 200:
+                return None
+            data = json.loads(body)
+        except Exception as exc:  # noqa: BLE001
+            log.warning("Hubitat read of device %s failed: %s", device_id, type(exc).__name__)
+            return None
+        attributes = data.get("attributes") if isinstance(data, dict) else None
+        value = None
+        if isinstance(attributes, list):
+            for item in attributes:
+                if isinstance(item, dict) and item.get("name") == "switch":
+                    value = item.get("currentValue")
+        elif isinstance(attributes, dict):
+            value = attributes.get("switch")
+        if value is None and isinstance(data, dict):
+            value = data.get("switch")
+        return value if value in ("on", "off") else None
+
+    def set_switch(self, device_id: int, on: bool) -> bool:
+        try:
+            status, _body = self._get(f"/devices/{int(device_id)}/{'on' if on else 'off'}", self._timeout)
+            return status == 200
+        except Exception as exc:  # noqa: BLE001
+            log.warning("Hubitat command to device %s failed: %s", device_id, type(exc).__name__)
+            return False
 
 
 class HubitatPusher:

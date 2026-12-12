@@ -78,6 +78,27 @@ class Store:
         row = self._db.execute("SELECT value FROM meta WHERE key = ?", (key,)).fetchone()
         return None if row is None else row["value"]
 
+    def get_meta(self, key: str) -> str | None:
+        return self._meta(key)
+
+    def set_meta(self, key: str, value: str) -> None:
+        with self._db:
+            self._db.execute("INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)", (key, value))
+
+    def add_event(self, event: Event) -> Event:
+        """Store an event that did not come from the sample detector."""
+        with self._db:
+            cursor = self._db.execute(
+                "INSERT INTO events (ts, kind, payload) VALUES (?, ?, ?)",
+                (
+                    as_utc(event.ts).strftime(_TS_FORMAT),
+                    event.kind,
+                    json.dumps(event.payload, separators=(",", ":")),
+                ),
+            )
+        event.id = int(cursor.lastrowid)
+        return event
+
     def _backfill_runs(self) -> None:
         """Build the runs table once from the samples already stored."""
         if self._meta("runs_backfilled") == "1":
