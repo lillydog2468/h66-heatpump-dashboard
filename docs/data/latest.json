@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-12T04:19:28Z",
+  "updated": "2026-12-12T04:29:43Z",
   "status": {
     "version": "360801",
     "controller": "Rego 600",
-    "system_time": "05:19:27",
-    "uptime": "0d, 23h, 6m",
+    "system_time": "05:29:42",
+    "uptime": "0d, 23h, 16m",
     "boot_count": 96,
     "set_count": 4,
     "hd_online": "down",
@@ -15,10 +15,10 @@
     "alarm_code": null,
     "alarm_description": null
   },
-  "compressor": "running",
+  "compressor": "idle",
   "mode": "heating",
   "boost_minutes": 0,
-  "heat_carrier_delta": 10.2,
+  "heat_carrier_delta": 21.4,
   "power_configured": false,
   "readings": [
     {
@@ -26,45 +26,45 @@
       "label": "Radiator return",
       "device_name": "Radiator Return",
       "group": "temperature",
-      "value": 23.5,
+      "value": 25.8,
       "unit": "°C",
-      "display": "23.5 °C"
+      "display": "25.8 °C"
     },
     {
       "id": "0003",
       "label": "Heat carrier return",
       "device_name": "Heat carrier Return",
       "group": "temperature",
-      "value": 23.6,
+      "value": 30.9,
       "unit": "°C",
-      "display": "23.6 °C"
+      "display": "30.9 °C"
     },
     {
       "id": "0004",
       "label": "Heat carrier forward",
       "device_name": "Heat carrier Forwrd",
       "group": "temperature",
-      "value": 33.8,
+      "value": 52.3,
       "unit": "°C",
-      "display": "33.8 °C"
+      "display": "52.3 °C"
     },
     {
       "id": "0005",
       "label": "Brine in",
       "device_name": "Brine in/Evaporator",
       "group": "temperature",
-      "value": 9.4,
+      "value": 9.2,
       "unit": "°C",
-      "display": "9.4 °C"
+      "display": "9.2 °C"
     },
     {
       "id": "0006",
       "label": "Brine out",
       "device_name": "Brine out/Condenser",
       "group": "temperature",
-      "value": 5.1,
+      "value": 5.4,
       "unit": "°C",
-      "display": "5.1 °C"
+      "display": "5.4 °C"
     },
     {
       "id": "0007",
@@ -80,18 +80,18 @@
       "label": "Hot water, top",
       "device_name": "Warm water 1 / Top",
       "group": "temperature",
-      "value": 46.2,
+      "value": 47.7,
       "unit": "°C",
-      "display": "46.2 °C"
+      "display": "47.7 °C"
     },
     {
       "id": "000B",
       "label": "Hot gas",
       "device_name": "Hot gas",
       "group": "temperature",
-      "value": 10.6,
+      "value": 16.8,
       "unit": "°C",
-      "display": "10.6 °C"
+      "display": "16.8 °C"
     },
     {
       "id": "3104",
@@ -242,9 +242,9 @@
       "label": "Compressor",
       "device_name": "Compressor",
       "group": "operation",
-      "value": 1,
+      "value": 0,
       "unit": "",
-      "display": "Running"
+      "display": "Idle"
     },
     {
       "id": "1A02",
@@ -269,9 +269,9 @@
       "label": "Ground-source pump",
       "device_name": "Pump Cold circuit",
       "group": "operation",
-      "value": 1,
+      "value": 0,
       "unit": "",
-      "display": "On"
+      "display": "Off"
     },
     {
       "id": "1A05",
