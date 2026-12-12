@@ -11,6 +11,7 @@ from zoneinfo import ZoneInfo
 from poller.fetch import ReadOnlyError, home_url
 from poller.boost import BoostConfig, parse_config as parse_boost
 from poller.hubitat import HubitatConfig, parse_config as parse_hubitat
+from poller.grid import GridConfig, parse_config as parse_grid
 
 DEFAULT_POLL_SECONDS = 90
 DEFAULT_EXPORT_SECONDS = 600
@@ -37,6 +38,7 @@ class Config:
     raw_keep_hours: int = 36
     hubitat: HubitatConfig = field(default_factory=HubitatConfig)
     boost: BoostConfig = field(default_factory=BoostConfig)
+    grid: GridConfig = field(default_factory=GridConfig)
 
 
 def _env_int(name: str) -> int | None:
@@ -127,6 +129,7 @@ def load_config(path: str | None = None) -> Config:
     raw_keep = max(6, int(data.get("raw_keep_hours", 36)))
     hubitat = parse_hubitat(data.get("hubitat_push"))
     boost = parse_boost(data.get("hot_water_boost"))
+    grid = parse_grid(data.get("grid_power"))
 
     return Config(
         h66_url=url,
@@ -146,4 +149,5 @@ def load_config(path: str | None = None) -> Config:
         raw_keep_hours=raw_keep,
         hubitat=hubitat,
         boost=boost,
+        grid=grid,
     )

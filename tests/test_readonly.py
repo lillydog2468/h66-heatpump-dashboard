@@ -119,9 +119,9 @@ class ReadOnlyTests(unittest.TestCase):
                 func = node.func
                 name = func.id if isinstance(func, ast.Name) else func.attr if isinstance(func, ast.Attribute) else ""
                 if name in {"urlopen", "urlretrieve", "Request"}:
-                    # fetch.py reads the H66. hubitat.py is the opt-in Hubitat push,
+                    # fetch.py reads the H66. grid.py is one GET to the Smappee. hubitat.py is the opt-in Hubitat push,
                     # held to the same GET-only rule below and tested separately.
-                    self.assertIn(path.name, {"fetch.py", "hubitat.py", "boost.py"}, f"{name} in {path.name}")
+                    self.assertIn(path.name, {"fetch.py", "hubitat.py", "boost.py", "grid.py"}, f"{name} in {path.name}")
                 if name in {"post", "put", "patch", "delete"}:
                     self.fail(f"{path.name} calls {name}")
                 if name == "Request":

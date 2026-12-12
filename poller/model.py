@@ -4,6 +4,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:  # pragma: no cover
+    from poller.grid import GridReading
 
 
 def utc_now() -> datetime:
@@ -116,6 +120,8 @@ class Sample:
     ts: datetime
     status: Status
     registers: dict[str, Register] = field(default_factory=dict)
+    # Live grid draw from the Smappee, when it answered. Not an H66 register.
+    grid: "GridReading | None" = None
 
     def value(self, idx: str) -> float | None:
         reg = self.registers.get(idx)

@@ -556,3 +556,16 @@ footer p { margin: 0; }
   .temp-strip .pill .val { font-size: 0.95rem; }
   .temp-strip .pill.meta { margin-left: 0; }
 }
+
+/* Live grid draw: a full-width lead card above the other status cards. */
+.card.grid-card {
+  grid-column: 1 / -1;
+  border-left: 6px solid var(--copper);
+}
+.card.grid-card .value {
+  font-size: 2.6rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--copper);
+}
+.card.grid-card.stale .value { color: var(--muted); }
+.chart[hidden] { display: none; }

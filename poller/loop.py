@@ -11,6 +11,7 @@ from poller.config import Config
 from poller.export import _point, build_all, build_events, build_alarms, build_latest, build_runs_doc, write_docs
 from poller.fetch import ReadOnlyError, fetch_home
 from poller.boost import BoostController, H66Writer
+from poller.grid import GridSource
 from poller.hubitat import HubitatPusher, MakerClient, make_getter, values_from_sample
 from poller.model import Sample, iso, utc_now
 from poller.parse import parse_html
@@ -124,12 +125,16 @@ def run(cfg: Config, *, once: bool, push: bool) -> int:
                 boost.st.state,
             )
 
+    grid_source = GridSource(cfg.grid)
+    if cfg.grid.enabled:
+        log.info("live grid draw is on (Smappee %s, timeout %s s)", cfg.grid.url, cfg.grid.timeout_seconds)
     next_poll = time.monotonic()
     next_export = time.monotonic()
     next_thin = time.monotonic()
     try:
         while True:
             stored = False
+            grid_source.begin()  # runs beside the H66 read; failures only leave the value empty
             try:
                 html = fetch_home(cfg.h66_url, cfg.timeout_seconds)
                 parsed = parse_html(html)
@@ -139,13 +144,15 @@ def run(cfg: Config, *, once: bool, push: bool) -> int:
                     status=parsed.status,
                     registers=parsed.registers,
                 )
+                sample.grid = grid_source.collect()
                 events = store.add_sample(sample, preceding=cfg.preceding_samples)
                 stored = True
                 log.info(
-                    "read %s registers, %s, alarm %s",
+                    "read %s registers, %s, alarm %s, grid %s",
                     len(sample.registers),
                     "running" if (sample.raw("1A01") or 0) >= 0.5 else "idle",
                     sample.status.alarm_code if sample.status.alarm_active else "clear",
+                    "%d W / %.1f A" % (sample.grid.watts, sample.grid.amps) if sample.grid else "n/a",
                 )
                 for event in events:
                     log.info("event %s: %s", event.kind, event.payload.get("summary", ""))
@@ -199,6 +206,7 @@ def run(cfg: Config, *, once: bool, push: bool) -> int:
                 delay = 1
             time.sleep(delay)
     finally:
+        grid_source.close()
         if server is not None:
             server.shutdown()
             server.server_close()

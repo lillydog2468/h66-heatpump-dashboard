@@ -26,6 +26,23 @@ function el(tag, attrs, children) {
   return node;
 }
 
+// Whole watts with a narrow no-break space between thousands: 2450 -> "2 450 W".
+function formatWatts(watts) {
+  if (watts == null || isNaN(Number(watts))) return "—";
+  const n = Math.round(Number(watts));
+  return String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f").replace(/^/, n < 0 ? "-" : "") + " W";
+}
+
+function formatKw(watts) {
+  if (watts == null || isNaN(Number(watts))) return "—";
+  return (Number(watts) / 1000).toFixed(2) + " kW";
+}
+
+function formatAmps(amps) {
+  if (amps == null || isNaN(Number(amps))) return "—";
+  return Number(amps).toFixed(1) + " A";
+}
+
 function formatWhen(iso) {
   if (!iso) return "";
   return new Intl.DateTimeFormat("en-GB", {

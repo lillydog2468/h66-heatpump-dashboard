@@ -164,6 +164,31 @@ function renderCharts(doc) {
     options: timeOptions(duty, true),
   });
 
+  destroyChart("c-grid");
+  const gridPanel = document.getElementById("grid-panel");
+  gridPanel.replaceChildren();
+  gridPanel.hidden = !seriesHas(points, "grid_w");
+  if (!gridPanel.hidden) {
+    gridPanel.append(
+      el("figcaption", { text: "Grid draw (whole house)" }),
+      el("div", { class: "chart-box" }, [el("canvas", { id: "c-grid" })]),
+      el("p", { class: "caption", text: "Live watts at the mains from the Smappee, with the 3-phase current on the right. Kept on this Mac only; it is not published." })
+    );
+    const gridScales = baseScales(false);
+    gridScales.y.title = { display: true, text: "W" };
+    gridScales.y1 = { position: "right", title: { display: true, text: "A (3 phases)" }, grid: { drawOnChartArea: false } };
+    mountChart("c-grid", {
+      type: "line",
+      data: {
+        datasets: [
+          dataset(points, "grid_w", "Grid draw (W)", "#8a3b12"),
+          dataset(points, "grid_a", "Current (A)", "#8a8fa0", { yAxisID: "y1", borderDash: [4, 3] }),
+        ],
+      },
+      options: { responsive: true, maintainAspectRatio: false, interaction: { mode: "index", intersect: false }, scales: gridScales },
+    });
+  }
+
   destroyChart("c-power");
   const power = document.getElementById("power-panel");
   power.replaceChildren();
@@ -277,6 +302,7 @@ function renderTempStrip(latest) {
     pill("Gap", delta, wideGap ? "warn" : ""),
     pill("Tank", readingText(latest, "0009"), "hot"),
     pill("Outdoor", readingText(latest, "0007"), ""),
+    ...(latest.grid ? [pill("Grid", formatWatts(latest.grid.watts), "")] : []),
     el("span", {
       class: "pill meta",
       text: compLabel + " · " + modeLabel + " · " + formatWhen(latest.updated),
@@ -314,6 +340,34 @@ function renderTempCards(latest) {
   return temps;
 }
 
+// Live grid draw from the Smappee at the mains. Only the local live server sends it;
+// the published copy of the page has no "grid" key, so no card is drawn there.
+function renderGridCard(latest) {
+  if (!state.live && !latest.grid) return null;
+  const grid = latest.grid;
+  const card = el("article", { class: "card grid-card" + (grid ? "" : " stale"), id: "grid-draw" });
+  card.append(el("p", { class: "kicker", text: "Grid draw" }));
+  if (!grid) {
+    card.append(
+      el("p", { class: "value", id: "grid-draw-value", text: "—" }),
+      el("p", { class: "detail", text: "The Smappee did not answer on the last poll." })
+    );
+    return card;
+  }
+  card.append(
+    el("p", { class: "value", id: "grid-draw-value", text: formatWatts(grid.watts) }),
+    el("p", { class: "detail", text: formatKw(grid.watts) + " · " + formatAmps(grid.amps) + " total across 3 phases" + (grid.volts != null ? " · " + Math.round(grid.volts) + " V" : "") })
+  );
+  const phases = grid.phases || [];
+  if (phases.length) {
+    card.append(
+      el("p", { class: "detail", text: phases.map((ph, i) => "L" + (i + 1) + " " + formatAmps(ph.amps) + " / " + formatWatts(ph.watts)).join("  ·  ") }),
+      el("p", { class: "detail", text: "Whole house, measured by the Smappee at the mains, so the heat pump is part of this." })
+    );
+  }
+  return card;
+}
+
 function renderTop(latest, alarms) {
   const top = document.getElementById("live-top");
   top.replaceChildren();
@@ -336,6 +390,8 @@ function renderTop(latest, alarms) {
   const trip = lastHighPressure(alarms);
   const alarmOn = latest.status && latest.status.alarm_active;
   const cards = el("div", { class: "cards" });
+  const gridCard = renderGridCard(latest);
+  if (gridCard) cards.append(gridCard);
   cards.append(
     el("article", { class: "card " + (latest.compressor === "running" ? "ok" : "") }, [
       el("p", { class: "kicker", text: "Compressor" }),
@@ -635,6 +691,7 @@ function render(latest, alarms, events, runs) {
     figure("Compressor", "c-comp", true, "", true),
     figure("Diverter valve", "c-valve", true, "Heating is the low line. Hot water is the high line.", true),
     figure("Pumps", "c-pumps", true, "Ground-source pump, heat-circuit pump, and radiator pump.", true),
+    el("figure", { class: "chart wide", id: "grid-panel", hidden: "" }),
     el("figure", { class: "chart wide", id: "power-panel" })
   );
   graphs.append(grid);

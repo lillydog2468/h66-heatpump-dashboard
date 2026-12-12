@@ -53,5 +53,10 @@
         "decimals": 1
       }
     ]
+  },
+  "grid_power": {
+    "enabled": false,
+    "url": "http://SMAPPEE-HOST",
+    "timeout_seconds": 3
   }
 }

@@ -8,10 +8,20 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 from poller.detect import diff_events
+from poller.grid import GridReading
 from poller.model import Event, Register, Sample, Status, as_utc, parse_iso
 from poller.runs import DEFAULT_MAX_GAP_SECONDS, Run, RunTracker, runs_from_samples
 
 _HISTORY_LIMIT = 800
+
+# Added later than the first schema, so they are migrated in with ALTER TABLE.
+_GRID_COLUMNS = (
+    ("grid_w", "REAL"),
+    ("grid_a", "REAL"),
+    ("grid_v", "REAL"),
+    ("grid_phases", "TEXT"),
+)
+_SAMPLE_COLS = "ts, payload, grid_w, grid_a, grid_v, grid_phases"
 _TS_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 
 _SCHEMA = """
@@ -50,12 +60,33 @@ def _sample_payload(sample: Sample) -> dict:
     }
 
 
-def _sample_from_row(ts: str, payload: str) -> Sample:
+def _grid_values(sample: Sample) -> tuple:
+    grid = sample.grid
+    if grid is None:
+        return (None, None, None, None)
+    phases = json.dumps([[round(w, 1), round(a, 3)] for w, a in grid.phases], separators=(",", ":"))
+    return (round(grid.watts, 1), round(grid.amps, 3), grid.volts, phases)
+
+
+def _sample_from_row(ts: str, payload: str, grid_w=None, grid_a=None, grid_v=None, grid_phases=None) -> Sample:
     data = json.loads(payload)
     registers = {
         idx: Register.from_dict(idx, body) for idx, body in data.get("registers", {}).items()
     }
-    return Sample(ts=parse_iso(ts), status=Status.from_dict(data.get("status") or {}), registers=registers)
+    sample = Sample(ts=parse_iso(ts), status=Status.from_dict(data.get("status") or {}), registers=registers)
+    if grid_w is not None and grid_a is not None:
+        try:
+            phases = [(float(w), float(a)) for w, a in json.loads(grid_phases)] if grid_phases else []
+        except (ValueError, TypeError):
+            phases = []
+        sample.grid = GridReading(watts=float(grid_w), amps=float(grid_a), volts=grid_v, phases=phases)
+    return sample
+
+
+def _row_sample(row) -> Sample:
+    return _sample_from_row(
+        row["ts"], row["payload"], row["grid_w"], row["grid_a"], row["grid_v"], row["grid_phases"]
+    )
 
 
 class Store:
@@ -65,12 +96,21 @@ class Store:
         self._db = sqlite3.connect(self.path)
         self._db.row_factory = sqlite3.Row
         self._db.executescript(_SCHEMA)
+        self._migrate()
         self._recent: list[Sample] = []
         self._latest_cache: Sample | None = None
         self._tracker = RunTracker(max_gap_seconds)
         self._max_gap_seconds = max_gap_seconds
         self._backfill_runs()
         self._restore_tracker()
+
+    def _migrate(self) -> None:
+        """Add the grid draw columns if they are missing. Safe to run every start."""
+        have = {row["name"] for row in self._db.execute("PRAGMA table_info(samples)").fetchall()}
+        with self._db:
+            for name, kind in _GRID_COLUMNS:
+                if name not in have:
+                    self._db.execute(f"ALTER TABLE samples ADD COLUMN {name} {kind}")
 
     # ---- runs ----------------------------------------------------------
 
@@ -103,8 +143,8 @@ class Store:
         """Build the runs table once from the samples already stored."""
         if self._meta("runs_backfilled") == "1":
             return
-        rows = self._db.execute("SELECT ts, payload FROM samples ORDER BY ts").fetchall()
-        samples = [_sample_from_row(row["ts"], row["payload"]) for row in rows]
+        rows = self._db.execute("SELECT " + _SAMPLE_COLS + " FROM samples ORDER BY ts").fetchall()
+        samples = [_row_sample(row) for row in rows]
         runs = runs_from_samples(samples, self._max_gap_seconds)
         with self._db:
             self._db.execute("DELETE FROM runs")
@@ -200,8 +240,8 @@ class Store:
         payload = json.dumps(_sample_payload(sample), separators=(",", ":"))
         with self._db:
             self._db.execute(
-                "INSERT INTO samples (ts, payload) VALUES (?, ?)",
-                (sample.ts.strftime("%Y-%m-%dT%H:%M:%SZ"), payload),
+                "INSERT INTO samples (ts, payload, grid_w, grid_a, grid_v, grid_phases) VALUES (?, ?, ?, ?, ?, ?)",
+                (sample.ts.strftime("%Y-%m-%dT%H:%M:%SZ"), payload, *_grid_values(sample)),
             )
             for event in events:
                 cursor = self._db.execute(
@@ -223,32 +263,32 @@ class Store:
         if self._latest_cache is not None:
             return self._latest_cache
         row = self._db.execute(
-            "SELECT ts, payload FROM samples ORDER BY ts DESC LIMIT 1"
+            "SELECT " + _SAMPLE_COLS + " FROM samples ORDER BY ts DESC LIMIT 1"
         ).fetchone()
         if row is None:
             return None
-        return _sample_from_row(row["ts"], row["payload"])
+        return _row_sample(row)
 
     def samples_between(self, start: datetime, end: datetime) -> list[Sample]:
         rows = self._db.execute(
-            "SELECT ts, payload FROM samples WHERE ts >= ? AND ts <= ? ORDER BY ts",
+            "SELECT " + _SAMPLE_COLS + " FROM samples WHERE ts >= ? AND ts <= ? ORDER BY ts",
             (
                 start.strftime("%Y-%m-%dT%H:%M:%SZ"),
                 end.strftime("%Y-%m-%dT%H:%M:%SZ"),
             ),
         ).fetchall()
-        return [_sample_from_row(row["ts"], row["payload"]) for row in rows]
+        return [_row_sample(row) for row in rows]
 
     def samples_before(self, ts: datetime, *, limit: int) -> list[Sample]:
         rows = self._db.execute(
-            "SELECT ts, payload FROM samples WHERE ts < ? ORDER BY ts DESC LIMIT ?",
+            "SELECT " + _SAMPLE_COLS + " FROM samples WHERE ts < ? ORDER BY ts DESC LIMIT ?",
             (ts.strftime("%Y-%m-%dT%H:%M:%SZ"), limit),
         ).fetchall()
-        return [_sample_from_row(row["ts"], row["payload"]) for row in reversed(rows)]
+        return [_row_sample(row) for row in reversed(rows)]
 
     def all_samples(self) -> list[Sample]:
-        rows = self._db.execute("SELECT ts, payload FROM samples ORDER BY ts").fetchall()
-        return [_sample_from_row(row["ts"], row["payload"]) for row in rows]
+        rows = self._db.execute("SELECT " + _SAMPLE_COLS + " FROM samples ORDER BY ts").fetchall()
+        return [_row_sample(row) for row in rows]
 
     def events_between(self, start: datetime | None, end: datetime | None) -> list[Event]:
         clauses = []
@@ -298,6 +338,7 @@ class Store:
                 (
                     sample.ts.strftime("%Y-%m-%dT%H:%M:%SZ"),
                     json.dumps(_sample_payload(sample), separators=(",", ":")),
+                    *_grid_values(sample),
                 )
             )
             for event in events:
@@ -309,7 +350,10 @@ class Store:
                     )
                 )
         with self._db:
-            self._db.executemany("INSERT INTO samples (ts, payload) VALUES (?, ?)", sample_rows)
+            self._db.executemany(
+                "INSERT INTO samples (ts, payload, grid_w, grid_a, grid_v, grid_phases) VALUES (?, ?, ?, ?, ?, ?)",
+                sample_rows,
+            )
             self._db.executemany(
                 "INSERT INTO events (ts, kind, payload) VALUES (?, ?, ?)",
                 event_rows,

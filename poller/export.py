@@ -131,6 +131,8 @@ def build_latest(sample: Sample, *, sample_data: bool) -> dict:
         "power_configured": bool(power and power > 0) or bool(energy and energy > 0),
         "readings": _ordered_readings(sample),
         "counters": _counters(sample),
+        # Live only: write_docs() leaves this out of the files that get published.
+        "grid": sample.grid.as_dict() if sample.grid is not None else None,
     }
 
 
@@ -176,6 +178,17 @@ def _point(group: list[Sample], *, duty: bool) -> dict:
     back = [sample.value("0003") for sample in group]
     deltas = [f - b for f, b in zip(forward, back) if f is not None and b is not None]
     point["hc_delta"] = num(sum(deltas) / len(deltas)) if deltas else None
+    grid_w = [s.grid.watts for s in group if s.grid is not None]
+    grid_a = [s.grid.amps for s in group if s.grid is not None]
+    if grid_w and duty:
+        point["grid_w"] = num(round(sum(grid_w) / len(grid_w)))
+        point["grid_a"] = num(round(sum(grid_a) / len(grid_a), 1))
+    elif grid_w:
+        point["grid_w"] = num(round(grid_w[-1]))
+        point["grid_a"] = num(round(grid_a[-1], 1))
+    else:
+        point["grid_w"] = None
+        point["grid_a"] = None
     return point
 
 
@@ -545,6 +558,23 @@ def export_all(
     write_docs(docs, dest)
 
 
+_LIVE_ONLY_POINT_KEYS = ("grid_w", "grid_a")
+
+
+def public_doc(payload: dict) -> dict:
+    """Copy of a document without the grid draw, which is for the local dashboard only.
+
+    The files in docs/data are committed and pushed, so the household's
+    electricity use stays out of them.
+    """
+    clean = {key: value for key, value in payload.items() if key != "grid"}
+    if isinstance(clean.get("points"), list):
+        clean["points"] = [
+            {k: v for k, v in point.items() if k not in _LIVE_ONLY_POINT_KEYS} for point in clean["points"]
+        ]
+    return clean
+
+
 def write_docs(docs: dict[str, dict], dest: Path) -> None:
     for name, payload in docs.items():
-        _dump(dest / name, payload)
+        _dump(dest / name, public_doc(payload))

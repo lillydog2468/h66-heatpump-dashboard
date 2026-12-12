@@ -285,6 +285,17 @@ python3 -m unittest discover -s tests
 The fixture under `tests/fixtures/` is a captured home page with the address and MAC replaced by documentation values.
 
 
+## Live grid draw (Smappee, local dashboard only)
+
+The H66 'Power consumption' register (CFAA) only adds up watt figures typed into the gateway by hand, and they are all 0 W, so it measures nothing. The live grid draw comes from the Smappee at the mains instead:
+
+- Source: one read-only `GET http://<smappee>/gateway/apipublic/reportInstantaneousValues` (no logon, nothing written to the Smappee). See `poller/grid.py`.
+- Config (in `config.json`, see `config.example.json`): `"grid_power": {"enabled": true, "url": "http://10.23.1.22", "timeout_seconds": 3}`. Off unless enabled.
+- It is read on a worker thread at the start of each poll, beside the H66 read. If the Smappee is slow or down the value is simply empty (null, shown as a dash) and the H66 reading is stored as normal.
+- Stored in the `samples` table as nullable columns `grid_w` (total watts), `grid_a` (sum of the three phase currents), `grid_v` and `grid_phases` (JSON `[[W, A], ...]` for L1 to L3). They are added by `ALTER TABLE` at start-up if missing.
+- Shown as the full-width 'Grid draw' card on the local dashboard, in the top strip, and as a 'Grid draw' graph. The live JSON is `/data/latest.json` (`grid.watts`, `grid.amps`, `grid.volts`, `grid.phases`) and the `grid_w` / `grid_a` fields in the live series points.
+- Privacy: the household's electricity use is stripped from every file written under `docs/data`, so it is never committed or pushed. It exists only in the local SQLite database and the local live server.
+
 ## Compressor and immersion runs
 
 `docs/data/runs.json` (and the "Compressor & immersion runs" section of the page) comes from the stored samples:
