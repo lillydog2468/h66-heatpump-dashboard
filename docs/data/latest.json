@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-12T07:44:27Z",
+  "updated": "2026-12-12T07:54:43Z",
   "status": {
     "version": "360801",
     "controller": "Rego 600",
-    "system_time": "08:44:27",
-    "uptime": "1d, 2h, 31m",
+    "system_time": "08:54:42",
+    "uptime": "1d, 2h, 41m",
     "boot_count": 96,
     "set_count": 4,
     "hd_online": "down",
@@ -15,10 +15,10 @@
     "alarm_code": null,
     "alarm_description": null
   },
-  "compressor": "idle",
-  "mode": "heating",
+  "compressor": "running",
+  "mode": "hot_water",
   "boost_minutes": 0,
-  "heat_carrier_delta": 0.8,
+  "heat_carrier_delta": 14.9,
   "power_configured": false,
   "readings": [
     {
@@ -26,45 +26,45 @@
       "label": "Radiator return",
       "device_name": "Radiator Return",
       "group": "temperature",
-      "value": 23.6,
+      "value": 28.5,
       "unit": "°C",
-      "display": "23.6 °C"
+      "display": "28.5 °C"
     },
     {
       "id": "0003",
       "label": "Heat carrier return",
       "device_name": "Heat carrier Return",
       "group": "temperature",
-      "value": 22.4,
+      "value": 28.1,
       "unit": "°C",
-      "display": "22.4 °C"
+      "display": "28.1 °C"
     },
     {
       "id": "0004",
       "label": "Heat carrier forward",
       "device_name": "Heat carrier Forwrd",
       "group": "temperature",
-      "value": 23.2,
+      "value": 43,
       "unit": "°C",
-      "display": "23.2 °C"
+      "display": "43.0 °C"
     },
     {
       "id": "0005",
       "label": "Brine in",
       "device_name": "Brine in/Evaporator",
       "group": "temperature",
-      "value": 9.6,
+      "value": 9.2,
       "unit": "°C",
-      "display": "9.6 °C"
+      "display": "9.2 °C"
     },
     {
       "id": "0006",
       "label": "Brine out",
       "device_name": "Brine out/Condenser",
       "group": "temperature",
-      "value": 9.9,
+      "value": 4.3,
       "unit": "°C",
-      "display": "9.9 °C"
+      "display": "4.3 °C"
     },
     {
       "id": "0007",
@@ -80,18 +80,18 @@
       "label": "Hot water, top",
       "device_name": "Warm water 1 / Top",
       "group": "temperature",
-      "value": 46.6,
+      "value": 45.7,
       "unit": "°C",
-      "display": "46.6 °C"
+      "display": "45.7 °C"
     },
     {
       "id": "000B",
       "label": "Hot gas",
       "device_name": "Hot gas",
       "group": "temperature",
-      "value": 11.1,
+      "value": 13.9,
       "unit": "°C",
-      "display": "11.1 °C"
+      "display": "13.9 °C"
     },
     {
       "id": "3104",
@@ -242,9 +242,9 @@
       "label": "Compressor",
       "device_name": "Compressor",
       "group": "operation",
-      "value": 0,
+      "value": 1,
       "unit": "",
-      "display": "Idle"
+      "display": "Running"
     },
     {
       "id": "1A02",
@@ -269,9 +269,9 @@
       "label": "Ground-source pump",
       "device_name": "Pump Cold circuit",
       "group": "operation",
-      "value": 0,
+      "value": 1,
       "unit": "",
-      "display": "Off"
+      "display": "On"
     },
     {
       "id": "1A05",
@@ -296,9 +296,9 @@
       "label": "Diverter valve",
       "device_name": "Switch valve 1",
       "group": "operation",
-      "value": 0,
+      "value": 1,
       "unit": "",
-      "display": "Heating"
+      "display": "Hot water"
     },
     {
       "id": "1A20",
@@ -323,18 +323,18 @@
       "label": "Compressor hours, heating",
       "device_name": "Compr. cons. heating",
       "group": "hours",
-      "value": 10042,
+      "value": 10043,
       "unit": "h",
-      "display": "10,042 h"
+      "display": "10,043 h"
     },
     {
       "id": "6C56",
       "label": "Compressor hours, hot water",
       "device_name": "Compr. cons. hotwat",
       "group": "hours",
-      "value": 13038,
+      "value": 13039,
       "unit": "h",
-      "display": "13,038 h"
+      "display": "13,039 h"
     },
     {
       "id": "6C58",
@@ -356,8 +356,8 @@
     }
   ],
   "counters": {
-    "compressor_heating_h": 10042,
-    "compressor_hot_water_h": 13038,
+    "compressor_heating_h": 10043,
+    "compressor_hot_water_h": 13039,
     "aux_heating_h": 1019,
     "aux_hot_water_h": 1433
   }
