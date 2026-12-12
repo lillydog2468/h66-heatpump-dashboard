@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-12T23:01:39Z",
+  "updated": "2026-12-12T23:11:54Z",
   "status": {
     "version": "360801",
     "controller": "Rego 600",
-    "system_time": "00:01:39",
-    "uptime": "0d, 9h, 26m",
+    "system_time": "00:11:54",
+    "uptime": "0d, 9h, 36m",
     "boot_count": 97,
     "set_count": 8,
-    "hd_online": "Up",
+    "hd_online": "down",
     "alarm_active": false,
     "alarm_text": null,
     "alarm_code": null,
@@ -18,7 +18,7 @@
   "compressor": "idle",
   "mode": "heating",
   "boost_minutes": 0,
-  "heat_carrier_delta": 0.8,
+  "heat_carrier_delta": 0.7,
   "power_configured": false,
   "readings": [
     {
@@ -44,9 +44,9 @@
       "label": "Heat carrier forward",
       "device_name": "Heat carrier Forwrd",
       "group": "temperature",
-      "value": 22.6,
+      "value": 22.5,
       "unit": "°C",
-      "display": "22.6 °C"
+      "display": "22.5 °C"
     },
     {
       "id": "0005",
@@ -62,9 +62,9 @@
       "label": "Brine out",
       "device_name": "Brine out/Condenser",
       "group": "temperature",
-      "value": 10.8,
+      "value": 11,
       "unit": "°C",
-      "display": "10.8 °C"
+      "display": "11.0 °C"
     },
     {
       "id": "0007",
@@ -80,18 +80,18 @@
       "label": "Hot water, top",
       "device_name": "Warm water 1 / Top",
       "group": "temperature",
-      "value": 44.8,
+      "value": 44.4,
       "unit": "°C",
-      "display": "44.8 °C"
+      "display": "44.4 °C"
     },
     {
       "id": "000B",
       "label": "Hot gas",
       "device_name": "Hot gas",
       "group": "temperature",
-      "value": 10.4,
+      "value": 10.3,
       "unit": "°C",
-      "display": "10.4 °C"
+      "display": "10.3 °C"
     },
     {
       "id": "3104",
