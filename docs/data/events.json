@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-12T13:25:05Z",
+  "updated": "2026-12-12T13:35:39Z",
   "events": [
     {
       "t": "2026-12-09T15:54:12Z",
@@ -2347,6 +2347,56 @@
       "from": 1,
       "to": 0,
       "mode": "heating"
+    },
+    {
+      "t": "2026-12-12T13:35:39Z",
+      "kind": "setpoint_change",
+      "summary": "Heat curve offset changed from 1.1 to 0 °C",
+      "label": "Heat curve offset",
+      "from": 1.1,
+      "to": 0,
+      "unit": "°C",
+      "id": "0207"
+    },
+    {
+      "t": "2026-12-12T13:35:39Z",
+      "kind": "setpoint_change",
+      "summary": "Hot water stop temperature changed from 43.9 to 0 °C",
+      "label": "Hot water stop temperature",
+      "from": 43.9,
+      "to": 0,
+      "unit": "°C",
+      "id": "0208"
+    },
+    {
+      "t": "2026-12-12T13:35:39Z",
+      "kind": "setpoint_change",
+      "summary": "Hot water difference changed from 5 to 0 °C",
+      "label": "Hot water difference",
+      "from": 5,
+      "to": 0,
+      "unit": "°C",
+      "id": "020B"
+    },
+    {
+      "t": "2026-12-12T13:35:39Z",
+      "kind": "setpoint_change",
+      "summary": "Electric heater limit changed from 1 to 0",
+      "label": "Electric heater limit",
+      "from": 1,
+      "to": 0,
+      "unit": "",
+      "id": "B21B"
+    },
+    {
+      "t": "2026-12-12T13:35:39Z",
+      "kind": "setpoint_change",
+      "summary": "Summer mode changed from 18 to 0 °C",
+      "label": "Summer mode",
+      "from": 18,
+      "to": 0,
+      "unit": "°C",
+      "id": "020A"
     }
   ]
 }
