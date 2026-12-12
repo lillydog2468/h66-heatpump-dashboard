@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-12T15:07:48Z",
+  "updated": "2026-12-12T15:18:03Z",
   "status": {
     "version": "360801",
     "controller": "Rego 600",
-    "system_time": "16:07:47",
-    "uptime": "0d, 1h, 32m",
+    "system_time": "16:18:02",
+    "uptime": "0d, 1h, 43m",
     "boot_count": 97,
     "set_count": 6,
     "hd_online": "down",
@@ -16,9 +16,9 @@
     "alarm_description": null
   },
   "compressor": "running",
-  "mode": "heating",
+  "mode": "hot_water",
   "boost_minutes": 0,
-  "heat_carrier_delta": 12.8,
+  "heat_carrier_delta": 17.6,
   "power_configured": false,
   "readings": [
     {
@@ -26,72 +26,72 @@
       "label": "Radiator return",
       "device_name": "Radiator Return",
       "group": "temperature",
-      "value": 24.9,
+      "value": 24.5,
       "unit": "°C",
-      "display": "24.9 °C"
+      "display": "24.5 °C"
     },
     {
       "id": "0003",
       "label": "Heat carrier return",
       "device_name": "Heat carrier Return",
       "group": "temperature",
-      "value": 25.3,
+      "value": 37.7,
       "unit": "°C",
-      "display": "25.3 °C"
+      "display": "37.7 °C"
     },
     {
       "id": "0004",
       "label": "Heat carrier forward",
       "device_name": "Heat carrier Forwrd",
       "group": "temperature",
-      "value": 38.1,
+      "value": 55.3,
       "unit": "°C",
-      "display": "38.1 °C"
+      "display": "55.3 °C"
     },
     {
       "id": "0005",
       "label": "Brine in",
       "device_name": "Brine in/Evaporator",
       "group": "temperature",
-      "value": 9.2,
+      "value": 8.8,
       "unit": "°C",
-      "display": "9.2 °C"
+      "display": "8.8 °C"
     },
     {
       "id": "0006",
       "label": "Brine out",
       "device_name": "Brine out/Condenser",
       "group": "temperature",
-      "value": 4.9,
+      "value": 4.4,
       "unit": "°C",
-      "display": "4.9 °C"
+      "display": "4.4 °C"
     },
     {
       "id": "0007",
       "label": "Outdoor",
       "device_name": "Outdoor",
       "group": "temperature",
-      "value": 3.5,
+      "value": 3.4,
       "unit": "°C",
-      "display": "3.5 °C"
+      "display": "3.4 °C"
     },
     {
       "id": "0009",
       "label": "Hot water, top",
       "device_name": "Warm water 1 / Top",
       "group": "temperature",
-      "value": 42.8,
+      "value": 45.4,
       "unit": "°C",
-      "display": "42.8 °C"
+      "display": "45.4 °C"
     },
     {
       "id": "000B",
       "label": "Hot gas",
       "device_name": "Hot gas",
       "group": "temperature",
-      "value": 11.5,
+      "value": 16,
       "unit": "°C",
-      "display": "11.5 °C"
+      "display": "16.0 °C"
     },
     {
       "id": "3104",
@@ -296,9 +296,9 @@
       "label": "Diverter valve",
       "device_name": "Switch valve 1",
       "group": "operation",
-      "value": 0,
+      "value": 1,
       "unit": "",
-      "display": "Heating"
+      "display": "Hot water"
     },
     {
       "id": "1A20",
@@ -323,9 +323,9 @@
       "label": "Compressor hours, heating",
       "device_name": "Compr. cons. heating",
       "group": "hours",
-      "value": 10043,
+      "value": 10044,
       "unit": "h",
-      "display": "10,043 h"
+      "display": "10,044 h"
     },
     {
       "id": "6C56",
@@ -356,7 +356,7 @@
     }
   ],
   "counters": {
-    "compressor_heating_h": 10043,
+    "compressor_heating_h": 10044,
     "compressor_hot_water_h": 13039,
     "aux_heating_h": 1019,
     "aux_hot_water_h": 1433
