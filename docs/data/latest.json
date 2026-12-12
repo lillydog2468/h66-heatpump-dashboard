@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-12T11:52:50Z",
+  "updated": "2026-12-12T12:03:05Z",
   "status": {
     "version": "360801",
     "controller": "Rego 600",
-    "system_time": "12:52:50",
-    "uptime": "1d, 6h, 39m",
+    "system_time": "13:03:05",
+    "uptime": "1d, 6h, 50m",
     "boot_count": 96,
     "set_count": 6,
     "hd_online": "down",
@@ -15,10 +15,10 @@
     "alarm_code": null,
     "alarm_description": null
   },
-  "compressor": "idle",
+  "compressor": "running",
   "mode": "heating",
   "boost_minutes": 0,
-  "heat_carrier_delta": 0.8,
+  "heat_carrier_delta": 9.8,
   "power_configured": false,
   "readings": [
     {
@@ -35,18 +35,18 @@
       "label": "Heat carrier return",
       "device_name": "Heat carrier Return",
       "group": "temperature",
-      "value": 21.9,
+      "value": 23.2,
       "unit": "°C",
-      "display": "21.9 °C"
+      "display": "23.2 °C"
     },
     {
       "id": "0004",
       "label": "Heat carrier forward",
       "device_name": "Heat carrier Forwrd",
       "group": "temperature",
-      "value": 22.7,
+      "value": 33,
       "unit": "°C",
-      "display": "22.7 °C"
+      "display": "33.0 °C"
     },
     {
       "id": "0005",
@@ -62,9 +62,9 @@
       "label": "Brine out",
       "device_name": "Brine out/Condenser",
       "group": "temperature",
-      "value": 9.9,
+      "value": 5.2,
       "unit": "°C",
-      "display": "9.9 °C"
+      "display": "5.2 °C"
     },
     {
       "id": "0007",
@@ -80,18 +80,18 @@
       "label": "Hot water, top",
       "device_name": "Warm water 1 / Top",
       "group": "temperature",
-      "value": 43.4,
+      "value": 42.7,
       "unit": "°C",
-      "display": "43.4 °C"
+      "display": "42.7 °C"
     },
     {
       "id": "000B",
       "label": "Hot gas",
       "device_name": "Hot gas",
       "group": "temperature",
-      "value": 10.2,
+      "value": 10.4,
       "unit": "°C",
-      "display": "10.2 °C"
+      "display": "10.4 °C"
     },
     {
       "id": "3104",
@@ -242,9 +242,9 @@
       "label": "Compressor",
       "device_name": "Compressor",
       "group": "operation",
-      "value": 0,
+      "value": 1,
       "unit": "",
-      "display": "Idle"
+      "display": "Running"
     },
     {
       "id": "1A02",
@@ -269,9 +269,9 @@
       "label": "Ground-source pump",
       "device_name": "Pump Cold circuit",
       "group": "operation",
-      "value": 0,
+      "value": 1,
       "unit": "",
-      "display": "Off"
+      "display": "On"
     },
     {
       "id": "1A05",

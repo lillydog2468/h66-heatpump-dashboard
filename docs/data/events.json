@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-12T11:52:50Z",
+  "updated": "2026-12-12T12:03:05Z",
   "events": [
     {
       "t": "2026-12-09T15:54:12Z",
@@ -2295,6 +2295,11 @@
       "t": "2026-12-12T11:13:05Z",
       "kind": "compressor_stop",
       "summary": "Compressor stopped"
+    },
+    {
+      "t": "2026-12-12T12:01:20Z",
+      "kind": "compressor_start",
+      "summary": "Compressor started"
     }
   ]
 }
