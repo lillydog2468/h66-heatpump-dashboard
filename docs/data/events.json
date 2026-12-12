@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-12T09:08:50Z",
+  "updated": "2026-12-12T09:19:05Z",
   "events": [
     {
       "t": "2026-12-09T15:54:12Z",
@@ -2176,6 +2176,73 @@
       "t": "2026-12-12T09:01:50Z",
       "kind": "compressor_start",
       "summary": "Compressor started"
+    },
+    {
+      "t": "2026-12-12T09:09:05Z",
+      "kind": "valve_change",
+      "summary": "Diverter valve moved to hot water",
+      "from": 0,
+      "to": 1,
+      "mode": "hot_water"
+    },
+    {
+      "t": "2026-12-12T09:11:35Z",
+      "kind": "boost_control",
+      "summary": "Extra Hot Water started for 120 min",
+      "minutes": 120
+    },
+    {
+      "t": "2026-12-12T09:11:50Z",
+      "kind": "boost_start",
+      "summary": "Hot water boost started (120 min)",
+      "minutes": 120
+    },
+    {
+      "t": "2026-12-12T09:11:50Z",
+      "kind": "setpoint_change",
+      "summary": "Extra hot water changed from 0 to 120 min",
+      "label": "Extra hot water",
+      "from": 0,
+      "to": 120,
+      "unit": "min",
+      "id": "7209"
+    },
+    {
+      "t": "2026-12-12T09:14:20Z",
+      "kind": "boost_control",
+      "summary": "Extra Hot Water cancelled early (switch turned off), boost set to 0",
+      "minutes": 120
+    },
+    {
+      "t": "2026-12-12T09:14:35Z",
+      "kind": "compressor_stop",
+      "summary": "Compressor stopped"
+    },
+    {
+      "t": "2026-12-12T09:14:50Z",
+      "kind": "valve_change",
+      "summary": "Diverter valve moved to heating",
+      "from": 1,
+      "to": 0,
+      "mode": "heating"
+    },
+    {
+      "t": "2026-12-12T09:14:50Z",
+      "kind": "boost_end",
+      "summary": "Hot water boost ended after 3 min",
+      "minutes": 117,
+      "duration_seconds": 180,
+      "start_seen": true
+    },
+    {
+      "t": "2026-12-12T09:14:50Z",
+      "kind": "setpoint_change",
+      "summary": "Extra hot water changed from 117 to 0 min",
+      "label": "Extra hot water",
+      "from": 117,
+      "to": 0,
+      "unit": "min",
+      "id": "7209"
     }
   ]
 }
