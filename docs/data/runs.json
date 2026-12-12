@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-12T13:35:39Z",
+  "updated": "2026-12-12T13:45:48Z",
   "timezone": "Europe/Prague",
   "status": {
     "compressor": {
@@ -37,8 +37,8 @@
     }
   },
   "lifetime_h": {
-    "compressor": 0,
-    "immersion": 0,
+    "compressor": 23082,
+    "immersion": 2452,
     "source": "Rego run-hour counters"
   },
   "runs": [
