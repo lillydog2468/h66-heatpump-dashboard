@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-13T14:24:10Z",
+  "updated": "2026-12-13T14:34:25Z",
   "timezone": "Europe/Prague",
   "status": {
     "compressor": {
-      "running": false,
-      "since": null,
-      "detail": null,
-      "since_seen": null,
-      "valve": "heating"
+      "running": true,
+      "since": "2026-12-13T14:31:10Z",
+      "detail": "hot water",
+      "since_seen": true,
+      "valve": "hot water"
     },
     "immersion": {
       "running": false,
@@ -22,18 +22,18 @@
   },
   "summary": {
     "last_24h": {
-      "compressor_h": 3.71,
-      "compressor_heating_h": 2.26,
-      "compressor_hot_water_h": 1.45,
+      "compressor_h": 3.67,
+      "compressor_heating_h": 2.2,
+      "compressor_hot_water_h": 1.47,
       "immersion_h": 0.96,
-      "combined_h": 4.67
+      "combined_h": 4.63
     },
     "last_7d": {
-      "compressor_h": 18.79,
+      "compressor_h": 18.85,
       "compressor_heating_h": 10.93,
-      "compressor_hot_water_h": 7.86,
+      "compressor_hot_water_h": 7.91,
       "immersion_h": 2.08,
-      "combined_h": 20.87
+      "combined_h": 20.92
     }
   },
   "lifetime_h": {
@@ -42,6 +42,16 @@
     "source": "Rego run-hour counters"
   },
   "runs": [
+    {
+      "unit": "compressor",
+      "detail": "hot water",
+      "start": "2026-12-13T14:31:10Z",
+      "stop": null,
+      "running": true,
+      "duration_seconds": 195,
+      "start_seen": true,
+      "stop_estimated": false
+    },
     {
       "unit": "compressor",
       "detail": "hot water",
@@ -527,16 +537,6 @@
       "detail": "mixed",
       "start": "2026-12-11T22:08:12Z",
       "stop": "2026-12-11T22:19:27Z",
-      "running": false,
-      "duration_seconds": 675,
-      "start_seen": true,
-      "stop_estimated": false
-    },
-    {
-      "unit": "compressor",
-      "detail": "mixed",
-      "start": "2026-12-11T21:27:27Z",
-      "stop": "2026-12-11T21:38:42Z",
       "running": false,
       "duration_seconds": 675,
       "start_seen": true,
