@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-13T17:08:10Z",
+  "updated": "2026-12-13T17:18:25Z",
   "status": {
     "version": "360801",
     "controller": "Rego 600",
-    "system_time": "18:08:10",
-    "uptime": "1d, 3h, 33m",
+    "system_time": "18:18:25",
+    "uptime": "1d, 3h, 43m",
     "boot_count": 97,
     "set_count": 8,
     "hd_online": "down",
@@ -35,18 +35,18 @@
       "label": "Heat carrier return",
       "device_name": "Heat carrier Return",
       "group": "temperature",
-      "value": 21.7,
+      "value": 21.6,
       "unit": "°C",
-      "display": "21.7 °C"
+      "display": "21.6 °C"
     },
     {
       "id": "0004",
       "label": "Heat carrier forward",
       "device_name": "Heat carrier Forwrd",
       "group": "temperature",
-      "value": 22.5,
+      "value": 22.4,
       "unit": "°C",
-      "display": "22.5 °C"
+      "display": "22.4 °C"
     },
     {
       "id": "0005",
@@ -62,9 +62,9 @@
       "label": "Brine out",
       "device_name": "Brine out/Condenser",
       "group": "temperature",
-      "value": 10.8,
+      "value": 11,
       "unit": "°C",
-      "display": "10.8 °C"
+      "display": "11.0 °C"
     },
     {
       "id": "0007",
@@ -80,18 +80,18 @@
       "label": "Hot water, top",
       "device_name": "Warm water 1 / Top",
       "group": "temperature",
-      "value": 42,
+      "value": 41.4,
       "unit": "°C",
-      "display": "42.0 °C"
+      "display": "41.4 °C"
     },
     {
       "id": "000B",
       "label": "Hot gas",
       "device_name": "Hot gas",
       "group": "temperature",
-      "value": 10.7,
+      "value": 10.5,
       "unit": "°C",
-      "display": "10.7 °C"
+      "display": "10.5 °C"
     },
     {
       "id": "3104",
