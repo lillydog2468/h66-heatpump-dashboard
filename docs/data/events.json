@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-14T12:16:46Z",
+  "updated": "2026-12-14T12:27:01Z",
   "events": [
     {
       "t": "2026-12-09T18:16:31Z",
@@ -342,20 +342,6 @@
       "to": 18,
       "unit": "°C",
       "id": "020A"
-    },
-    {
-      "t": "2026-12-10T14:36:14Z",
-      "kind": "alarm_raised",
-      "summary": "High return (GT9) tripped (code 16)",
-      "code": 16,
-      "description": "High return (GT9)"
-    },
-    {
-      "t": "2026-12-10T14:37:44Z",
-      "kind": "alarm_cleared",
-      "summary": "High return (GT9) cleared",
-      "code": 16,
-      "description": "High return (GT9)"
     },
     {
       "t": "2026-12-10T14:51:23Z",
@@ -3415,6 +3401,19 @@
       "from": 0,
       "to": 1,
       "mode": "hot_water"
+    },
+    {
+      "t": "2026-12-14T12:19:01Z",
+      "kind": "compressor_stop",
+      "summary": "Compressor stopped"
+    },
+    {
+      "t": "2026-12-14T12:19:01Z",
+      "kind": "valve_change",
+      "summary": "Diverter valve moved to heating",
+      "from": 1,
+      "to": 0,
+      "mode": "heating"
     }
   ]
 }
