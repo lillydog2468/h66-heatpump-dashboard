@@ -1,30 +1,30 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-14T20:08:35Z",
+  "updated": "2026-12-14T20:18:50Z",
   "commissioned_year": 2004,
   "age_years": 22,
   "age_label": "approx., ~22 years",
   "timezone": "Europe/Prague",
   "counters": {
     "compressor_heating_h": 10048,
-    "compressor_hot_water_h": 13044,
+    "compressor_hot_water_h": 13045,
     "aux_heating_h": 1019,
     "aux_hot_water_h": 1434
   },
   "totals": {
-    "compressor_h": 23092,
+    "compressor_h": 23093,
     "aux_h": 2453,
     "heating_h": 11067,
-    "hot_water_h": 14478
+    "hot_water_h": 14479
   },
   "per_year": {
-    "compressor_h": 1049.6,
+    "compressor_h": 1049.7,
     "aux_h": 111.5,
     "heating_h": 503,
     "hot_water_h": 658.1,
     "compressor_heating_h": 456.7,
-    "compressor_hot_water_h": 592.9,
+    "compressor_hot_water_h": 593,
     "aux_heating_h": 46.3,
     "aux_hot_water_h": 65.2
   },
@@ -39,9 +39,9 @@
   "power_configured": false,
   "since_start": {
     "from": "2026-12-09T15:51:38Z",
-    "to": "2026-12-14T20:08:35Z",
+    "to": "2026-12-14T20:18:50Z",
     "compressor_heating_h": 13,
-    "compressor_hot_water_h": 11,
+    "compressor_hot_water_h": 12,
     "aux_heating_h": 0,
     "aux_hot_water_h": 1
   },
@@ -194,9 +194,9 @@
       "aux_hot_water_h": 1434
     },
     {
-      "t": "2026-12-14T20:08:35Z",
+      "t": "2026-12-14T20:18:50Z",
       "compressor_heating_h": 10048,
-      "compressor_hot_water_h": 13044,
+      "compressor_hot_water_h": 13045,
       "aux_heating_h": 1019,
       "aux_hot_water_h": 1434
     }
@@ -246,7 +246,7 @@
       "date": "2026-12-14",
       "partial": false,
       "compressor_heating_h": 2,
-      "compressor_hot_water_h": 2,
+      "compressor_hot_water_h": 3,
       "aux_heating_h": 0,
       "aux_hot_water_h": 0
     }
@@ -262,7 +262,7 @@
     {
       "week": "2026-W51",
       "compressor_heating_h": 2,
-      "compressor_hot_water_h": 2,
+      "compressor_hot_water_h": 3,
       "aux_heating_h": 0,
       "aux_hot_water_h": 0
     }
