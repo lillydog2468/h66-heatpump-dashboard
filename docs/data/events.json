@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-14T20:59:50Z",
+  "updated": "2026-12-14T21:10:07Z",
   "events": [
     {
       "t": "2026-12-09T18:16:31Z",
@@ -662,45 +662,6 @@
       "to": 18,
       "unit": "°C",
       "id": "020A"
-    },
-    {
-      "t": "2026-12-11T06:35:48Z",
-      "kind": "compressor_stop",
-      "summary": "Compressor stopped"
-    },
-    {
-      "t": "2026-12-11T06:35:48Z",
-      "kind": "valve_change",
-      "summary": "Diverter valve moved to heating",
-      "from": 1,
-      "to": 0,
-      "mode": "heating"
-    },
-    {
-      "t": "2026-12-11T06:50:58Z",
-      "kind": "compressor_start",
-      "summary": "Compressor started"
-    },
-    {
-      "t": "2026-12-11T07:04:42Z",
-      "kind": "valve_change",
-      "summary": "Diverter valve moved to hot water",
-      "from": 0,
-      "to": 1,
-      "mode": "hot_water"
-    },
-    {
-      "t": "2026-12-11T07:09:14Z",
-      "kind": "compressor_stop",
-      "summary": "Compressor stopped"
-    },
-    {
-      "t": "2026-12-11T07:09:14Z",
-      "kind": "valve_change",
-      "summary": "Diverter valve moved to heating",
-      "from": 1,
-      "to": 0,
-      "mode": "heating"
     },
     {
       "t": "2026-12-11T07:24:26Z",
@@ -3425,6 +3386,58 @@
       "t": "2026-12-14T20:20:50Z",
       "kind": "compressor_stop",
       "summary": "Compressor stopped"
+    },
+    {
+      "t": "2026-12-14T21:01:10Z",
+      "kind": "boost_control",
+      "summary": "Extra Hot Water started for 120 min",
+      "minutes": 120
+    },
+    {
+      "t": "2026-12-14T21:01:22Z",
+      "kind": "compressor_start",
+      "summary": "Compressor started"
+    },
+    {
+      "t": "2026-12-14T21:01:22Z",
+      "kind": "valve_change",
+      "summary": "Diverter valve moved to hot water",
+      "from": 0,
+      "to": 1,
+      "mode": "hot_water"
+    },
+    {
+      "t": "2026-12-14T21:01:22Z",
+      "kind": "boost_start",
+      "summary": "Hot water boost started (120 min)",
+      "minutes": 120
+    },
+    {
+      "t": "2026-12-14T21:01:22Z",
+      "kind": "setpoint_change",
+      "summary": "Extra hot water changed from 0 to 120 min",
+      "label": "Extra hot water",
+      "from": 0,
+      "to": 120,
+      "unit": "min",
+      "id": "7209"
+    },
+    {
+      "t": "2026-12-14T21:06:07Z",
+      "kind": "compressor_stop",
+      "summary": "Compressor stopped"
+    },
+    {
+      "t": "2026-12-14T21:06:07Z",
+      "kind": "boost_control",
+      "summary": "Extra Hot Water cancelled early (switch turned off), boost set to 0",
+      "minutes": 120
+    },
+    {
+      "t": "2026-12-14T21:06:52Z",
+      "kind": "boost_control",
+      "summary": "Extra Hot Water cancel was not confirmed: the heat pump still shows a boost running",
+      "minutes": 120
     }
   ]
 }
