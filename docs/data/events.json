@@ -1,13 +1,8 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-14T05:47:04Z",
+  "updated": "2026-12-14T05:57:20Z",
   "events": [
-    {
-      "t": "2026-12-09T16:27:35Z",
-      "kind": "compressor_stop",
-      "summary": "Compressor stopped"
-    },
     {
       "t": "2026-12-09T16:27:35Z",
       "kind": "alarm_raised",
@@ -3425,6 +3420,11 @@
       "t": "2026-12-14T05:30:34Z",
       "kind": "compressor_stop",
       "summary": "Compressor stopped"
+    },
+    {
+      "t": "2026-12-14T05:55:36Z",
+      "kind": "compressor_start",
+      "summary": "Compressor started"
     }
   ]
 }
