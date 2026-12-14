@@ -1,39 +1,39 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-14T15:52:07Z",
+  "updated": "2026-12-14T16:02:22Z",
   "timezone": "Europe/Prague",
   "status": {
     "compressor": {
-      "running": true,
-      "since": "2026-12-14T15:51:07Z",
-      "detail": "hot water",
-      "since_seen": true,
-      "valve": "hot water"
+      "running": false,
+      "since": null,
+      "detail": null,
+      "since_seen": null,
+      "valve": "heating"
     },
     "immersion": {
-      "running": true,
-      "since": "2026-12-14T15:51:07Z",
-      "detail": "step 2",
-      "since_seen": true,
+      "running": false,
+      "since": null,
+      "detail": null,
+      "since_seen": null,
       "step1": false,
-      "step2": true
+      "step2": false
     }
   },
   "summary": {
     "last_24h": {
-      "compressor_h": 4.53,
+      "compressor_h": 4.59,
       "compressor_heating_h": 1.95,
-      "compressor_hot_water_h": 2.59,
-      "immersion_h": 0.02,
-      "combined_h": 4.55
+      "compressor_hot_water_h": 2.64,
+      "immersion_h": 0.08,
+      "combined_h": 4.67
     },
     "last_7d": {
-      "compressor_h": 23.78,
+      "compressor_h": 23.84,
       "compressor_heating_h": 12.88,
-      "compressor_hot_water_h": 10.9,
-      "immersion_h": 2.09,
-      "combined_h": 25.88
+      "compressor_hot_water_h": 10.96,
+      "immersion_h": 2.15,
+      "combined_h": 26
     }
   },
   "lifetime_h": {
@@ -46,9 +46,9 @@
       "unit": "immersion",
       "detail": "step 2",
       "start": "2026-12-14T15:51:07Z",
-      "stop": null,
-      "running": true,
-      "duration_seconds": 60,
+      "stop": "2026-12-14T15:55:52Z",
+      "running": false,
+      "duration_seconds": 285,
       "start_seen": true,
       "stop_estimated": false
     },
@@ -56,9 +56,9 @@
       "unit": "compressor",
       "detail": "hot water",
       "start": "2026-12-14T15:51:07Z",
-      "stop": null,
-      "running": true,
-      "duration_seconds": 60,
+      "stop": "2026-12-14T15:55:37Z",
+      "running": false,
+      "duration_seconds": 270,
       "start_seen": true,
       "stop_estimated": false
     },
