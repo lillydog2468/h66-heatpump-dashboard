@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-14T22:58:46Z",
+  "updated": "2026-12-14T23:09:02Z",
   "events": [
     {
       "t": "2026-12-09T18:16:31Z",
@@ -3438,6 +3438,24 @@
       "t": "2026-12-14T22:54:46Z",
       "kind": "compressor_stop",
       "summary": "Compressor stopped"
+    },
+    {
+      "t": "2026-12-14T23:01:17Z",
+      "kind": "boost_end",
+      "summary": "Hot water boost ended after 2 hours",
+      "minutes": 1,
+      "duration_seconds": 7195,
+      "start_seen": true
+    },
+    {
+      "t": "2026-12-14T23:01:17Z",
+      "kind": "setpoint_change",
+      "summary": "Extra hot water changed from 1 to 0 min",
+      "label": "Extra hot water",
+      "from": 1,
+      "to": 0,
+      "unit": "min",
+      "id": "7209"
     }
   ]
 }
