@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-15T15:35:24Z",
+  "updated": "2026-12-15T15:45:33Z",
   "status": {
     "version": "360801",
     "controller": "Rego 600",
-    "system_time": "16:35:24",
-    "uptime": "1d, 1h, 49m",
+    "system_time": "16:45:33",
+    "uptime": "1d, 1h, 59m",
     "boot_count": 98,
     "set_count": 12,
     "hd_online": "down",
@@ -80,18 +80,18 @@
       "label": "Hot water, top",
       "device_name": "Warm water 1 / Top",
       "group": "temperature",
-      "value": 44.5,
+      "value": 43.5,
       "unit": "°C",
-      "display": "44.5 °C"
+      "display": "43.5 °C"
     },
     {
       "id": "000B",
       "label": "Hot gas",
       "device_name": "Hot gas",
       "group": "temperature",
-      "value": 11.1,
+      "value": 10.6,
       "unit": "°C",
-      "display": "11.1 °C"
+      "display": "10.6 °C"
     },
     {
       "id": "3104",
