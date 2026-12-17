@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-17T17:21:31Z",
+  "updated": "2026-12-17T17:31:51Z",
   "timezone": "Europe/Prague",
   "status": {
     "compressor": {
-      "running": false,
-      "since": null,
-      "detail": null,
-      "since_seen": null,
+      "running": true,
+      "since": "2026-12-17T17:26:36Z",
+      "detail": "heating",
+      "since_seen": true,
       "valve": "heating"
     },
     "immersion": {
@@ -22,26 +22,36 @@
   },
   "summary": {
     "last_24h": {
-      "compressor_h": 4.51,
-      "compressor_heating_h": 2.26,
-      "compressor_hot_water_h": 2.25,
+      "compressor_h": 4.56,
+      "compressor_heating_h": 2.33,
+      "compressor_hot_water_h": 2.22,
       "immersion_h": 0,
-      "combined_h": 4.51
+      "combined_h": 4.56
     },
     "last_7d": {
-      "compressor_h": 31.1,
-      "compressor_heating_h": 15.45,
-      "compressor_hot_water_h": 15.65,
+      "compressor_h": 31.02,
+      "compressor_heating_h": 15.47,
+      "compressor_hot_water_h": 15.54,
       "immersion_h": 2.89,
-      "combined_h": 33.99
+      "combined_h": 33.91
     }
   },
   "lifetime_h": {
-    "compressor": 23101,
+    "compressor": 23102,
     "immersion": 2455,
     "source": "Rego run-hour counters"
   },
   "runs": [
+    {
+      "unit": "compressor",
+      "detail": "heating",
+      "start": "2026-12-17T17:26:36Z",
+      "stop": null,
+      "running": true,
+      "duration_seconds": 315,
+      "start_seen": true,
+      "stop_estimated": false
+    },
     {
       "unit": "compressor",
       "detail": "mixed",
@@ -529,16 +539,6 @@
       "stop": "2026-12-15T13:55:45Z",
       "running": false,
       "duration_seconds": 409,
-      "start_seen": true,
-      "stop_estimated": false
-    },
-    {
-      "unit": "compressor",
-      "detail": "mixed",
-      "start": "2026-12-15T13:02:07Z",
-      "stop": "2026-12-15T13:09:06Z",
-      "running": false,
-      "duration_seconds": 419,
       "start_seen": true,
       "stop_estimated": false
     }
