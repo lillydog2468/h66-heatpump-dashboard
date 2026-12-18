@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-18T09:40:26Z",
+  "updated": "2026-12-18T09:50:47Z",
   "status": {
     "version": "360801",
     "controller": "Rego 600",
-    "system_time": "10:40:26",
-    "uptime": "3d, 19h, 54m",
+    "system_time": "10:50:47",
+    "uptime": "3d, 20h, 4m",
     "boot_count": 98,
     "set_count": 12,
     "hd_online": "down",
@@ -16,9 +16,9 @@
     "alarm_description": "High pressure switch (HP)"
   },
   "compressor": "idle",
-  "mode": "heating",
+  "mode": "hot_water",
   "boost_minutes": 0,
-  "heat_carrier_delta": 9.5,
+  "heat_carrier_delta": 14,
   "power_configured": false,
   "readings": [
     {
@@ -26,27 +26,27 @@
       "label": "Radiator return",
       "device_name": "Radiator Return",
       "group": "temperature",
-      "value": 28.2,
+      "value": 26.4,
       "unit": "°C",
-      "display": "28.2 °C"
+      "display": "26.4 °C"
     },
     {
       "id": "0003",
       "label": "Heat carrier return",
       "device_name": "Heat carrier Return",
       "group": "temperature",
-      "value": 27.5,
+      "value": 34.8,
       "unit": "°C",
-      "display": "27.5 °C"
+      "display": "34.8 °C"
     },
     {
       "id": "0004",
       "label": "Heat carrier forward",
       "device_name": "Heat carrier Forwrd",
       "group": "temperature",
-      "value": 37,
+      "value": 48.8,
       "unit": "°C",
-      "display": "37.0 °C"
+      "display": "48.8 °C"
     },
     {
       "id": "0005",
@@ -80,9 +80,9 @@
       "label": "Hot water, top",
       "device_name": "Warm water 1 / Top",
       "group": "temperature",
-      "value": 41.6,
+      "value": 43.5,
       "unit": "°C",
-      "display": "41.6 °C"
+      "display": "43.5 °C"
     },
     {
       "id": "000B",
@@ -296,9 +296,9 @@
       "label": "Diverter valve",
       "device_name": "Switch valve 1",
       "group": "operation",
-      "value": 0,
+      "value": 1,
       "unit": "",
-      "display": "Heating"
+      "display": "Hot water"
     },
     {
       "id": "1A20",
