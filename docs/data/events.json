@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-18T19:57:23Z",
+  "updated": "2026-12-18T20:07:46Z",
   "events": [
     {
       "t": "2026-12-09T18:16:31Z",
@@ -830,14 +830,6 @@
       "to": 0,
       "unit": "min",
       "id": "7209"
-    },
-    {
-      "t": "2026-12-14T03:26:25Z",
-      "kind": "valve_change",
-      "summary": "Diverter valve moved to heating",
-      "from": 1,
-      "to": 0,
-      "mode": "heating"
     },
     {
       "t": "2026-12-14T04:16:58Z",
@@ -3528,6 +3520,11 @@
       "summary": "High pressure switch (HP) cleared",
       "code": 15,
       "description": "High pressure switch (HP)"
+    },
+    {
+      "t": "2026-12-18T20:02:16Z",
+      "kind": "compressor_start",
+      "summary": "Compressor started"
     }
   ]
 }
