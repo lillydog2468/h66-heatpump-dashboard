@@ -1,30 +1,30 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-18T10:32:29Z",
+  "updated": "2026-12-18T10:42:50Z",
   "window": "7d",
-  "from": "2026-12-11T10:32:32Z",
-  "to": "2026-12-18T10:32:32Z",
+  "from": "2026-12-11T10:42:54Z",
+  "to": "2026-12-18T10:42:54Z",
   "binary": "duty",
   "break_gap_seconds": 2700,
   "power_configured": false,
   "points": [
     {
       "t": "2026-12-11T10:43:47Z",
-      "brine_in": 9.425,
-      "brine_out": 6.4,
-      "hc_return": 24.488,
-      "hc_forward": 32.788,
-      "hot_gas": 7.775,
-      "ww_top": 43.25,
+      "brine_in": 9.5,
+      "brine_out": 4.6,
+      "hc_return": 28.3,
+      "hc_forward": 42.2,
+      "hot_gas": 8.9,
+      "ww_top": 43,
       "ww_mid": null,
       "outdoor": 4.5,
       "indoor": null,
-      "rad_return": 24.962,
+      "rad_return": 27.9,
       "rad_forward": null,
-      "compressor": 0.75,
-      "valve": 0.125,
-      "pump_cold": 0.75,
+      "compressor": 1,
+      "valve": 1,
+      "pump_cold": 1,
       "pump_heat": 1,
       "pump_rad": 1,
       "add1": 0,
@@ -32,7 +32,7 @@
       "power_w": 0,
       "alarm": 0,
       "boost_min": 0,
-      "hc_delta": 8.3
+      "hc_delta": 13.9
     },
     {
       "t": "2026-12-11T10:59:03Z",
@@ -16810,17 +16810,17 @@
       "hc_delta": 0.862
     },
     {
-      "t": "2026-12-18T10:32:29Z",
+      "t": "2026-12-18T10:42:50Z",
       "brine_in": 24.8,
       "brine_out": 24.8,
-      "hc_return": 24,
-      "hc_forward": 24.8,
-      "hot_gas": 12.49,
-      "ww_top": 42.66,
+      "hc_return": 23.927,
+      "hc_forward": 24.684,
+      "hot_gas": 12.373,
+      "ww_top": 42.335,
       "ww_mid": null,
       "outdoor": 3.1,
       "indoor": null,
-      "rad_return": 25.32,
+      "rad_return": 25.222,
       "rad_forward": null,
       "compressor": 0,
       "valve": 0,
@@ -16830,9 +16830,9 @@
       "add1": 0,
       "add2": 0,
       "power_w": 0,
-      "alarm": 1,
+      "alarm": 0.451,
       "boost_min": 0,
-      "hc_delta": 0.8
+      "hc_delta": 0.757
     }
   ]
 }
