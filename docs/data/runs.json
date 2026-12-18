@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-18T16:25:40Z",
+  "updated": "2026-12-18T16:36:09Z",
   "timezone": "Europe/Prague",
   "status": {
     "compressor": {
-      "running": true,
-      "since": "2026-12-18T16:21:10Z",
-      "detail": "hot water",
-      "since_seen": true,
-      "valve": "hot water"
+      "running": false,
+      "since": null,
+      "detail": null,
+      "since_seen": null,
+      "valve": "heating"
     },
     "immersion": {
       "running": false,
@@ -22,18 +22,18 @@
   },
   "summary": {
     "last_24h": {
-      "compressor_h": 2.1,
+      "compressor_h": 2.13,
       "compressor_heating_h": 0.41,
-      "compressor_hot_water_h": 1.69,
+      "compressor_hot_water_h": 1.72,
       "immersion_h": 9.52,
-      "combined_h": 11.61
+      "combined_h": 11.64
     },
     "last_7d": {
-      "compressor_h": 27.56,
+      "compressor_h": 27.6,
       "compressor_heating_h": 12.84,
-      "compressor_hot_water_h": 14.73,
+      "compressor_hot_water_h": 14.76,
       "immersion_h": 12.41,
-      "combined_h": 39.97
+      "combined_h": 40
     }
   },
   "lifetime_h": {
@@ -46,9 +46,9 @@
       "unit": "compressor",
       "detail": "hot water",
       "start": "2026-12-18T16:21:10Z",
-      "stop": null,
-      "running": true,
-      "duration_seconds": 270,
+      "stop": "2026-12-18T16:27:39Z",
+      "running": false,
+      "duration_seconds": 389,
       "start_seen": true,
       "stop_estimated": false
     },
