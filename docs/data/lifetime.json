@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-18T05:50:32Z",
+  "updated": "2026-12-18T06:00:57Z",
   "commissioned_year": 2004,
   "age_years": 22,
   "age_label": "approx., ~22 years",
@@ -9,13 +9,13 @@
   "counters": {
     "compressor_heating_h": 10052,
     "compressor_hot_water_h": 13052,
-    "aux_heating_h": 1024,
+    "aux_heating_h": 1025,
     "aux_hot_water_h": 1437
   },
   "totals": {
     "compressor_h": 23104,
-    "aux_h": 2461,
-    "heating_h": 11076,
+    "aux_h": 2462,
+    "heating_h": 11077,
     "hot_water_h": 14489
   },
   "per_year": {
@@ -25,7 +25,7 @@
     "hot_water_h": 658.6,
     "compressor_heating_h": 456.9,
     "compressor_hot_water_h": 593.3,
-    "aux_heating_h": 46.5,
+    "aux_heating_h": 46.6,
     "aux_hot_water_h": 65.3
   },
   "splits": {
@@ -39,10 +39,10 @@
   "power_configured": false,
   "since_start": {
     "from": "2026-12-09T15:51:38Z",
-    "to": "2026-12-18T05:50:32Z",
+    "to": "2026-12-18T06:00:57Z",
     "compressor_heating_h": 17,
     "compressor_hot_water_h": 19,
-    "aux_heating_h": 5,
+    "aux_heating_h": 6,
     "aux_hot_water_h": 4
   },
   "series": [
@@ -285,10 +285,17 @@
       "aux_hot_water_h": 1436
     },
     {
-      "t": "2026-12-18T05:50:32Z",
+      "t": "2026-12-18T05:59:58Z",
       "compressor_heating_h": 10052,
       "compressor_hot_water_h": 13052,
-      "aux_heating_h": 1024,
+      "aux_heating_h": 1025,
+      "aux_hot_water_h": 1437
+    },
+    {
+      "t": "2026-12-18T06:00:57Z",
+      "compressor_heating_h": 10052,
+      "compressor_hot_water_h": 13052,
+      "aux_heating_h": 1025,
       "aux_hot_water_h": 1437
     }
   ],
@@ -370,7 +377,7 @@
       "partial": false,
       "compressor_heating_h": 0,
       "compressor_hot_water_h": 0,
-      "aux_heating_h": 5,
+      "aux_heating_h": 6,
       "aux_hot_water_h": 1
     }
   ],
@@ -386,7 +393,7 @@
       "week": "2026-W51",
       "compressor_heating_h": 6,
       "compressor_hot_water_h": 10,
-      "aux_heating_h": 5,
+      "aux_heating_h": 6,
       "aux_hot_water_h": 3
     }
   ]

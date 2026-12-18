@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-18T05:50:32Z",
+  "updated": "2026-12-18T06:00:57Z",
   "status": {
     "version": "360801",
     "controller": "Rego 600",
-    "system_time": "06:50:32",
-    "uptime": "3d, 16h, 4m",
+    "system_time": "07:00:57",
+    "uptime": "3d, 16h, 14m",
     "boot_count": 98,
     "set_count": 12,
     "hd_online": "down",
@@ -80,18 +80,18 @@
       "label": "Hot water, top",
       "device_name": "Warm water 1 / Top",
       "group": "temperature",
-      "value": 42.5,
+      "value": 42.3,
       "unit": "°C",
-      "display": "42.5 °C"
+      "display": "42.3 °C"
     },
     {
       "id": "000B",
       "label": "Hot gas",
       "device_name": "Hot gas",
       "group": "temperature",
-      "value": 12.2,
+      "value": 12.1,
       "unit": "°C",
-      "display": "12.2 °C"
+      "display": "12.1 °C"
     },
     {
       "id": "3104",
@@ -341,9 +341,9 @@
       "label": "Auxiliary hours, heating",
       "device_name": "Aux cons. heating",
       "group": "hours",
-      "value": 1024,
+      "value": 1025,
       "unit": "h",
-      "display": "1,024 h"
+      "display": "1,025 h"
     },
     {
       "id": "6C59",
@@ -358,7 +358,7 @@
   "counters": {
     "compressor_heating_h": 10052,
     "compressor_hot_water_h": 13052,
-    "aux_heating_h": 1024,
+    "aux_heating_h": 1025,
     "aux_hot_water_h": 1437
   }
 }
