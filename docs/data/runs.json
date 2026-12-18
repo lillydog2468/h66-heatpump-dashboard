@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-18T07:14:03Z",
+  "updated": "2026-12-18T07:24:29Z",
   "timezone": "Europe/Prague",
   "status": {
     "compressor": {
@@ -9,7 +9,7 @@
       "since": null,
       "detail": null,
       "since_seen": null,
-      "valve": "heating"
+      "valve": "hot water"
     },
     "immersion": {
       "running": false,
