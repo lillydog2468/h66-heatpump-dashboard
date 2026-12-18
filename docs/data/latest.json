@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-18T18:40:34Z",
+  "updated": "2026-12-18T18:50:59Z",
   "status": {
     "version": "360801",
     "controller": "Rego 600",
-    "system_time": "19:40:34",
-    "uptime": "4d, 4h, 54m",
+    "system_time": "19:50:59",
+    "uptime": "4d, 5h, 4m",
     "boot_count": 98,
     "set_count": 13,
     "hd_online": "down",
@@ -17,8 +17,8 @@
   },
   "compressor": "idle",
   "mode": "hot_water",
-  "boost_minutes": 93,
-  "heat_carrier_delta": 15.4,
+  "boost_minutes": 82,
+  "heat_carrier_delta": 15.8,
   "power_configured": false,
   "readings": [
     {
@@ -35,36 +35,36 @@
       "label": "Heat carrier return",
       "device_name": "Heat carrier Return",
       "group": "temperature",
-      "value": 48.9,
+      "value": 49.8,
       "unit": "°C",
-      "display": "48.9 °C"
+      "display": "49.8 °C"
     },
     {
       "id": "0004",
       "label": "Heat carrier forward",
       "device_name": "Heat carrier Forwrd",
       "group": "temperature",
-      "value": 64.3,
+      "value": 65.6,
       "unit": "°C",
-      "display": "64.3 °C"
+      "display": "65.6 °C"
     },
     {
       "id": "0005",
       "label": "Brine in",
       "device_name": "Brine in/Evaporator",
       "group": "temperature",
-      "value": 12.1,
+      "value": 12.4,
       "unit": "°C",
-      "display": "12.1 °C"
+      "display": "12.4 °C"
     },
     {
       "id": "0006",
       "label": "Brine out",
       "device_name": "Brine out/Condenser",
       "group": "temperature",
-      "value": 12.5,
+      "value": 13.2,
       "unit": "°C",
-      "display": "12.5 °C"
+      "display": "13.2 °C"
     },
     {
       "id": "0007",
@@ -80,9 +80,9 @@
       "label": "Hot water, top",
       "device_name": "Warm water 1 / Top",
       "group": "temperature",
-      "value": 55.9,
+      "value": 57.2,
       "unit": "°C",
-      "display": "55.9 °C"
+      "display": "57.2 °C"
     },
     {
       "id": "000B",
@@ -179,9 +179,9 @@
       "label": "Extra hot water",
       "device_name": "Extra Warm Water",
       "group": "setting",
-      "value": 93,
+      "value": 82,
       "unit": "min",
-      "display": "93 min left"
+      "display": "82 min left"
     },
     {
       "id": "1215",
