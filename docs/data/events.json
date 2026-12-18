@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-18T19:36:37Z",
+  "updated": "2026-12-18T19:47:01Z",
   "events": [
     {
       "t": "2026-12-09T18:16:31Z",
@@ -830,14 +830,6 @@
       "to": 0,
       "unit": "min",
       "id": "7209"
-    },
-    {
-      "t": "2026-12-14T01:56:08Z",
-      "kind": "valve_change",
-      "summary": "Diverter valve moved to hot water",
-      "from": 0,
-      "to": 1,
-      "mode": "hot_water"
     },
     {
       "t": "2026-12-14T02:01:23Z",
@@ -3511,6 +3503,12 @@
       "t": "2026-12-18T18:18:36Z",
       "kind": "compressor_stop",
       "summary": "Compressor stopped"
+    },
+    {
+      "t": "2026-12-18T19:46:50Z",
+      "kind": "boost_control",
+      "summary": "Extra Hot Water cancelled early (switch turned off), boost set to 0",
+      "minutes": 120
     }
   ]
 }
