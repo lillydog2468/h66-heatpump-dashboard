@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-19T19:45:17Z",
+  "updated": "2026-12-19T19:55:36Z",
   "timezone": "Europe/Prague",
   "status": {
     "compressor": {
-      "running": false,
-      "since": null,
-      "detail": null,
-      "since_seen": null,
-      "valve": "heating"
+      "running": true,
+      "since": "2026-12-19T19:49:36Z",
+      "detail": "mixed",
+      "since_seen": true,
+      "valve": "hot water"
     },
     "immersion": {
       "running": false,
@@ -22,18 +22,18 @@
   },
   "summary": {
     "last_24h": {
-      "compressor_h": 4.67,
+      "compressor_h": 4.76,
       "compressor_heating_h": 2.39,
-      "compressor_hot_water_h": 2.28,
-      "immersion_h": 0.04,
-      "combined_h": 4.7
+      "compressor_hot_water_h": 2.38,
+      "immersion_h": 0,
+      "combined_h": 4.76
     },
     "last_7d": {
-      "compressor_h": 25.61,
-      "compressor_heating_h": 10.65,
-      "compressor_hot_water_h": 14.96,
+      "compressor_h": 25.71,
+      "compressor_heating_h": 10.66,
+      "compressor_hot_water_h": 15.05,
       "immersion_h": 12.96,
-      "combined_h": 38.57
+      "combined_h": 38.67
     }
   },
   "lifetime_h": {
@@ -42,6 +42,16 @@
     "source": "Rego run-hour counters"
   },
   "runs": [
+    {
+      "unit": "compressor",
+      "detail": "mixed",
+      "start": "2026-12-19T19:49:36Z",
+      "stop": null,
+      "running": true,
+      "duration_seconds": 360,
+      "start_seen": true,
+      "stop_estimated": false
+    },
     {
       "unit": "compressor",
       "detail": "mixed",
@@ -529,16 +539,6 @@
       "stop": "2026-12-17T14:01:52Z",
       "running": false,
       "duration_seconds": 390,
-      "start_seen": true,
-      "stop_estimated": false
-    },
-    {
-      "unit": "compressor",
-      "detail": "hot water",
-      "start": "2026-12-17T12:58:36Z",
-      "stop": "2026-12-17T13:05:02Z",
-      "running": false,
-      "duration_seconds": 386,
       "start_seen": true,
       "stop_estimated": false
     }
