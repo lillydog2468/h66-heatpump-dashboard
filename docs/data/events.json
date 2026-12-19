@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-19T10:45:59Z",
+  "updated": "2026-12-19T10:56:23Z",
   "events": [
     {
       "t": "2026-12-09T18:16:31Z",
@@ -846,12 +846,6 @@
       "to": 120,
       "unit": "min",
       "id": "7209"
-    },
-    {
-      "t": "2026-12-14T15:55:25Z",
-      "kind": "boost_control",
-      "summary": "Extra Hot Water cancelled early (switch turned off), boost set to 0",
-      "minutes": 120
     },
     {
       "t": "2026-12-14T15:55:37Z",
@@ -3525,6 +3519,11 @@
       "from": 1,
       "to": 0,
       "mode": "heating"
+    },
+    {
+      "t": "2026-12-19T10:55:53Z",
+      "kind": "compressor_start",
+      "summary": "Compressor started"
     }
   ]
 }
