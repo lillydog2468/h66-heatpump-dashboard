@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-18T23:56:48Z",
+  "updated": "2026-12-19T00:07:21Z",
   "timezone": "Europe/Prague",
   "status": {
     "compressor": {
-      "running": false,
-      "since": null,
-      "detail": null,
-      "since_seen": null,
-      "valve": "heating"
+      "running": true,
+      "since": "2026-12-19T00:03:36Z",
+      "detail": "mixed",
+      "since_seen": true,
+      "valve": "hot water"
     },
     "immersion": {
       "running": false,
@@ -22,18 +22,18 @@
   },
   "summary": {
     "last_24h": {
-      "compressor_h": 1.57,
-      "compressor_heating_h": 0.35,
-      "compressor_hot_water_h": 1.21,
-      "immersion_h": 10.43,
-      "combined_h": 11.99
+      "compressor_h": 1.63,
+      "compressor_heating_h": 0.4,
+      "compressor_hot_water_h": 1.23,
+      "immersion_h": 10.25,
+      "combined_h": 11.88
     },
     "last_7d": {
-      "compressor_h": 26.26,
-      "compressor_heating_h": 11.73,
-      "compressor_hot_water_h": 14.53,
+      "compressor_h": 26.21,
+      "compressor_heating_h": 11.66,
+      "compressor_hot_water_h": 14.55,
       "immersion_h": 13.97,
-      "combined_h": 40.23
+      "combined_h": 40.18
     }
   },
   "lifetime_h": {
@@ -42,6 +42,16 @@
     "source": "Rego run-hour counters"
   },
   "runs": [
+    {
+      "unit": "compressor",
+      "detail": "mixed",
+      "start": "2026-12-19T00:03:36Z",
+      "stop": null,
+      "running": true,
+      "duration_seconds": 225,
+      "start_seen": true,
+      "stop_estimated": false
+    },
     {
       "unit": "compressor",
       "detail": "mixed",
@@ -529,16 +539,6 @@
       "stop": "2026-12-16T17:55:33Z",
       "running": false,
       "duration_seconds": 379,
-      "start_seen": true,
-      "stop_estimated": false
-    },
-    {
-      "unit": "compressor",
-      "detail": "mixed",
-      "start": "2026-12-16T17:11:20Z",
-      "stop": "2026-12-16T17:23:59Z",
-      "running": false,
-      "duration_seconds": 759,
       "start_seen": true,
       "stop_estimated": false
     }
