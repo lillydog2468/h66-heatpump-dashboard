@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-19T16:18:07Z",
+  "updated": "2026-12-19T16:28:30Z",
   "events": [
     {
       "t": "2026-12-09T18:16:31Z",
@@ -880,12 +880,6 @@
       "to": 120,
       "unit": "min",
       "id": "7209"
-    },
-    {
-      "t": "2026-12-14T21:06:52Z",
-      "kind": "boost_control",
-      "summary": "Extra Hot Water cancel was not confirmed: the heat pump still shows a boost running",
-      "minutes": 120
     },
     {
       "t": "2026-12-14T22:49:01Z",
@@ -3532,6 +3526,11 @@
       "from": 1,
       "to": 0,
       "mode": "heating"
+    },
+    {
+      "t": "2026-12-19T16:26:45Z",
+      "kind": "compressor_start",
+      "summary": "Compressor started"
     }
   ]
 }
