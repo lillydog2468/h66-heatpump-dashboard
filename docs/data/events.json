@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-19T19:03:58Z",
+  "updated": "2026-12-19T19:14:17Z",
   "events": [
     {
       "t": "2026-12-09T18:16:31Z",
@@ -898,14 +898,6 @@
       "to": 0,
       "unit": "min",
       "id": "7209"
-    },
-    {
-      "t": "2026-12-15T00:07:35Z",
-      "kind": "valve_change",
-      "summary": "Diverter valve moved to heating",
-      "from": 1,
-      "to": 0,
-      "mode": "heating"
     },
     {
       "t": "2026-12-15T00:12:50Z",
@@ -3534,6 +3526,14 @@
       "from": 0,
       "to": 1,
       "mode": "hot_water"
+    },
+    {
+      "t": "2026-12-19T19:08:47Z",
+      "kind": "valve_change",
+      "summary": "Diverter valve moved to heating",
+      "from": 1,
+      "to": 0,
+      "mode": "heating"
     }
   ]
 }
