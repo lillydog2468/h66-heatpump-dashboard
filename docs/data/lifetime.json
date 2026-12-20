@@ -1,25 +1,25 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-20T13:44:32Z",
+  "updated": "2026-12-20T13:54:58Z",
   "commissioned_year": 2004,
   "age_years": 22,
   "age_label": "approx., ~22 years",
   "timezone": "Europe/Prague",
   "counters": {
-    "compressor_heating_h": 10056,
-    "compressor_hot_water_h": 13056,
+    "compressor_heating_h": 10057,
+    "compressor_hot_water_h": 13057,
     "aux_heating_h": 1027,
     "aux_hot_water_h": 1439
   },
   "totals": {
-    "compressor_h": 23112,
+    "compressor_h": 23114,
     "aux_h": 2466,
-    "heating_h": 11083,
-    "hot_water_h": 14495
+    "heating_h": 11084,
+    "hot_water_h": 14496
   },
   "per_year": {
-    "compressor_h": 1050.5,
+    "compressor_h": 1050.6,
     "aux_h": 112.1,
     "heating_h": 503.8,
     "hot_water_h": 658.9,
@@ -39,9 +39,9 @@
   "power_configured": false,
   "since_start": {
     "from": "2026-12-09T15:51:38Z",
-    "to": "2026-12-20T13:44:32Z",
-    "compressor_heating_h": 21,
-    "compressor_hot_water_h": 23,
+    "to": "2026-12-20T13:54:58Z",
+    "compressor_heating_h": 22,
+    "compressor_hot_water_h": 24,
     "aux_heating_h": 8,
     "aux_hot_water_h": 6
   },
@@ -355,9 +355,9 @@
       "aux_hot_water_h": 1439
     },
     {
-      "t": "2026-12-20T13:44:32Z",
-      "compressor_heating_h": 10056,
-      "compressor_hot_water_h": 13056,
+      "t": "2026-12-20T13:54:58Z",
+      "compressor_heating_h": 10057,
+      "compressor_hot_water_h": 13057,
       "aux_heating_h": 1027,
       "aux_hot_water_h": 1439
     }
@@ -454,8 +454,8 @@
     {
       "date": "2026-12-20",
       "partial": false,
-      "compressor_heating_h": 2,
-      "compressor_hot_water_h": 1,
+      "compressor_heating_h": 3,
+      "compressor_hot_water_h": 2,
       "aux_heating_h": 0,
       "aux_hot_water_h": 0
     }
@@ -470,8 +470,8 @@
     },
     {
       "week": "2026-W51",
-      "compressor_heating_h": 10,
-      "compressor_hot_water_h": 14,
+      "compressor_heating_h": 11,
+      "compressor_hot_water_h": 15,
       "aux_heating_h": 8,
       "aux_hot_water_h": 5
     }
