@@ -1,26 +1,26 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-20T18:46:29Z",
+  "updated": "2026-12-20T18:56:51Z",
   "window": "7d",
-  "from": "2026-12-13T18:46:33Z",
-  "to": "2026-12-20T18:46:33Z",
+  "from": "2026-12-13T18:57:00Z",
+  "to": "2026-12-20T18:57:00Z",
   "binary": "duty",
   "break_gap_seconds": 2700,
   "power_configured": false,
   "points": [
     {
       "t": "2026-12-13T18:58:42Z",
-      "brine_in": 10.133,
-      "brine_out": 10.2,
-      "hc_return": 21.811,
-      "hc_forward": 22.678,
-      "hot_gas": 12.122,
-      "ww_top": 45.7,
+      "brine_in": 10.2,
+      "brine_out": 10.45,
+      "hc_return": 21.75,
+      "hc_forward": 22.5,
+      "hot_gas": 11.25,
+      "ww_top": 44.85,
       "ww_mid": null,
       "outdoor": 5.1,
       "indoor": null,
-      "rad_return": 23.156,
+      "rad_return": 23.05,
       "rad_forward": null,
       "compressor": 0,
       "valve": 0,
@@ -32,7 +32,7 @@
       "power_w": 0,
       "alarm": 0,
       "boost_min": 0,
-      "hc_delta": 0.867
+      "hc_delta": 0.75
     },
     {
       "t": "2026-12-13T19:13:43Z",
@@ -16810,21 +16810,21 @@
       "hc_delta": 0.737
     },
     {
-      "t": "2026-12-20T18:46:29Z",
-      "brine_in": 10.367,
-      "brine_out": 10.683,
-      "hc_return": 21.7,
-      "hc_forward": 22.433,
-      "hot_gas": 10.4,
-      "ww_top": 41.35,
+      "t": "2026-12-20T18:56:51Z",
+      "brine_in": 10.017,
+      "brine_out": 6.351,
+      "hc_return": 28.583,
+      "hc_forward": 44.643,
+      "hot_gas": 14.198,
+      "ww_top": 44.37,
       "ww_mid": null,
       "outdoor": 4.6,
       "indoor": null,
-      "rad_return": 22.9,
+      "rad_return": 23.491,
       "rad_forward": null,
-      "compressor": 0.5,
-      "valve": 0.667,
-      "pump_cold": 0.5,
+      "compressor": 0.936,
+      "valve": 0.574,
+      "pump_cold": 0.936,
       "pump_heat": 1,
       "pump_rad": 1,
       "add1": 0,
@@ -16832,7 +16832,7 @@
       "power_w": 0,
       "alarm": 0,
       "boost_min": 0,
-      "hc_delta": 0.733
+      "hc_delta": 16.06
     }
   ]
 }
