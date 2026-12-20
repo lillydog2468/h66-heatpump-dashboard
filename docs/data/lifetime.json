@@ -1,30 +1,30 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-20T03:04:35Z",
+  "updated": "2026-12-20T03:15:09Z",
   "commissioned_year": 2004,
   "age_years": 22,
   "age_label": "approx., ~22 years",
   "timezone": "Europe/Prague",
   "counters": {
     "compressor_heating_h": 10055,
-    "compressor_hot_water_h": 13055,
+    "compressor_hot_water_h": 13056,
     "aux_heating_h": 1027,
     "aux_hot_water_h": 1439
   },
   "totals": {
-    "compressor_h": 23110,
+    "compressor_h": 23111,
     "aux_h": 2466,
     "heating_h": 11082,
-    "hot_water_h": 14494
+    "hot_water_h": 14495
   },
   "per_year": {
     "compressor_h": 1050.5,
     "aux_h": 112.1,
     "heating_h": 503.7,
-    "hot_water_h": 658.8,
+    "hot_water_h": 658.9,
     "compressor_heating_h": 457,
-    "compressor_hot_water_h": 593.4,
+    "compressor_hot_water_h": 593.5,
     "aux_heating_h": 46.7,
     "aux_hot_water_h": 65.4
   },
@@ -39,9 +39,9 @@
   "power_configured": false,
   "since_start": {
     "from": "2026-12-09T15:51:38Z",
-    "to": "2026-12-20T03:04:35Z",
+    "to": "2026-12-20T03:15:09Z",
     "compressor_heating_h": 20,
-    "compressor_hot_water_h": 22,
+    "compressor_hot_water_h": 23,
     "aux_heating_h": 8,
     "aux_hot_water_h": 6
   },
@@ -341,9 +341,9 @@
       "aux_hot_water_h": 1439
     },
     {
-      "t": "2026-12-20T03:04:35Z",
+      "t": "2026-12-20T03:15:09Z",
       "compressor_heating_h": 10055,
-      "compressor_hot_water_h": 13055,
+      "compressor_hot_water_h": 13056,
       "aux_heating_h": 1027,
       "aux_hot_water_h": 1439
     }
@@ -441,7 +441,7 @@
       "date": "2026-12-20",
       "partial": false,
       "compressor_heating_h": 1,
-      "compressor_hot_water_h": 0,
+      "compressor_hot_water_h": 1,
       "aux_heating_h": 0,
       "aux_hot_water_h": 0
     }
@@ -457,7 +457,7 @@
     {
       "week": "2026-W51",
       "compressor_heating_h": 9,
-      "compressor_hot_water_h": 13,
+      "compressor_hot_water_h": 14,
       "aux_heating_h": 8,
       "aux_hot_water_h": 5
     }
