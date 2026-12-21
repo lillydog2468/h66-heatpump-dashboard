@@ -1,26 +1,26 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-21T19:02:14Z",
+  "updated": "2026-12-21T19:12:40Z",
   "window": "7d",
-  "from": "2026-12-14T19:02:18Z",
-  "to": "2026-12-21T19:02:18Z",
+  "from": "2026-12-14T19:12:49Z",
+  "to": "2026-12-21T19:12:49Z",
   "binary": "duty",
   "break_gap_seconds": 2700,
   "power_configured": false,
   "points": [
     {
       "t": "2026-12-14T19:13:33Z",
-      "brine_in": 9.863,
-      "brine_out": 10.263,
+      "brine_in": 9.9,
+      "brine_out": 10.4,
       "hc_return": 21.8,
-      "hc_forward": 22.55,
-      "hot_gas": 10.575,
-      "ww_top": 42.287,
+      "hc_forward": 22.5,
+      "hot_gas": 10.4,
+      "ww_top": 41.9,
       "ww_mid": null,
       "outdoor": 4.9,
       "indoor": null,
-      "rad_return": 23.125,
+      "rad_return": 23.1,
       "rad_forward": null,
       "compressor": 0,
       "valve": 0,
@@ -32,7 +32,7 @@
       "power_w": 0,
       "alarm": 0,
       "boost_min": 0,
-      "hc_delta": 0.75
+      "hc_delta": 0.7
     },
     {
       "t": "2026-12-14T19:28:33Z",
@@ -16810,21 +16810,21 @@
       "hc_delta": 0.853
     },
     {
-      "t": "2026-12-21T19:02:14Z",
-      "brine_in": 9.9,
-      "brine_out": 10.2,
-      "hc_return": 21.967,
-      "hc_forward": 22.8,
-      "hot_gas": 10.689,
-      "ww_top": 42.167,
+      "t": "2026-12-21T19:12:40Z",
+      "brine_in": 9.762,
+      "brine_out": 8.29,
+      "hc_return": 25.5,
+      "hc_forward": 33.966,
+      "hot_gas": 11.896,
+      "ww_top": 41.89,
       "ww_mid": null,
-      "outdoor": 3.8,
+      "outdoor": 3.668,
       "indoor": null,
-      "rad_return": 23.2,
+      "rad_return": 23.154,
       "rad_forward": null,
-      "compressor": 0,
-      "valve": 0,
-      "pump_cold": 0,
+      "compressor": 0.52,
+      "valve": 0.52,
+      "pump_cold": 0.52,
       "pump_heat": 1,
       "pump_rad": 1,
       "add1": 0,
@@ -16832,7 +16832,7 @@
       "power_w": 0,
       "alarm": 0,
       "boost_min": 0,
-      "hc_delta": 0.833
+      "hc_delta": 8.466
     }
   ]
 }
