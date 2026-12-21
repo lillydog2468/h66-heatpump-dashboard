@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-21T12:25:54Z",
+  "updated": "2026-12-21T12:36:17Z",
   "timezone": "Europe/Prague",
   "status": {
     "compressor": {
-      "running": false,
-      "since": null,
-      "detail": null,
-      "since_seen": null,
+      "running": true,
+      "since": "2026-12-21T12:27:32Z",
+      "detail": "mixed",
+      "since_seen": true,
       "valve": "heating"
     },
     "immersion": {
@@ -22,26 +22,36 @@
   },
   "summary": {
     "last_24h": {
-      "compressor_h": 4.64,
-      "compressor_heating_h": 2.5,
-      "compressor_hot_water_h": 2.14,
+      "compressor_h": 4.79,
+      "compressor_heating_h": 2.51,
+      "compressor_hot_water_h": 2.28,
       "immersion_h": 0,
-      "combined_h": 4.64
+      "combined_h": 4.79
     },
     "last_7d": {
-      "compressor_h": 26.7,
-      "compressor_heating_h": 12.06,
-      "compressor_hot_water_h": 14.64,
+      "compressor_h": 26.85,
+      "compressor_heating_h": 12.07,
+      "compressor_hot_water_h": 14.78,
       "immersion_h": 12.96,
-      "combined_h": 39.66
+      "combined_h": 39.81
     }
   },
   "lifetime_h": {
-    "compressor": 23117,
+    "compressor": 23118,
     "immersion": 2466,
     "source": "Rego run-hour counters"
   },
   "runs": [
+    {
+      "unit": "compressor",
+      "detail": "mixed",
+      "start": "2026-12-21T12:27:32Z",
+      "stop": null,
+      "running": true,
+      "duration_seconds": 525,
+      "start_seen": true,
+      "stop_estimated": false
+    },
     {
       "unit": "compressor",
       "detail": "mixed",
@@ -529,16 +539,6 @@
       "stop": "2026-12-19T18:04:13Z",
       "running": false,
       "duration_seconds": 746,
-      "start_seen": true,
-      "stop_estimated": false
-    },
-    {
-      "unit": "compressor",
-      "detail": "mixed",
-      "start": "2026-12-19T16:26:45Z",
-      "stop": "2026-12-19T16:40:24Z",
-      "running": false,
-      "duration_seconds": 819,
       "start_seen": true,
       "stop_estimated": false
     }
