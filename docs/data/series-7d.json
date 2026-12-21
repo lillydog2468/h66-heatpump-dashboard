@@ -1,26 +1,26 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-21T08:46:09Z",
+  "updated": "2026-12-21T08:56:35Z",
   "window": "7d",
-  "from": "2026-12-14T08:46:18Z",
-  "to": "2026-12-21T08:46:18Z",
+  "from": "2026-12-14T08:56:41Z",
+  "to": "2026-12-21T08:56:41Z",
   "binary": "duty",
   "break_gap_seconds": 2700,
   "power_configured": false,
   "points": [
     {
       "t": "2026-12-14T08:58:31Z",
-      "brine_in": 9.822,
-      "brine_out": 9.167,
-      "hc_return": 22.8,
-      "hc_forward": 24.456,
-      "hot_gas": 15.533,
-      "ww_top": 48.589,
+      "brine_in": 10,
+      "brine_out": 9.95,
+      "hc_return": 22.1,
+      "hc_forward": 23.05,
+      "hot_gas": 12.35,
+      "ww_top": 47.55,
       "ww_mid": null,
       "outdoor": 3.7,
       "indoor": null,
-      "rad_return": 24.067,
+      "rad_return": 23.4,
       "rad_forward": null,
       "compressor": 0,
       "valve": 0,
@@ -32,7 +32,7 @@
       "power_w": 0,
       "alarm": 0,
       "boost_min": 0,
-      "hc_delta": 1.656
+      "hc_delta": 0.95
     },
     {
       "t": "2026-12-14T09:13:31Z",
@@ -16810,21 +16810,21 @@
       "hc_delta": 1.252
     },
     {
-      "t": "2026-12-21T08:46:09Z",
-      "brine_in": 9.4,
-      "brine_out": 9.5,
-      "hc_return": 22.6,
-      "hc_forward": 23.5,
-      "hot_gas": 11.14,
-      "ww_top": 45.24,
+      "t": "2026-12-21T08:56:35Z",
+      "brine_in": 9.435,
+      "brine_out": 9.291,
+      "hc_return": 22.583,
+      "hc_forward": 24.163,
+      "hot_gas": 10.667,
+      "ww_top": 44.552,
       "ww_mid": null,
-      "outdoor": 1.2,
+      "outdoor": 1.322,
       "indoor": null,
-      "rad_return": 23.9,
+      "rad_return": 23.82,
       "rad_forward": null,
-      "compressor": 0,
+      "compressor": 0.174,
       "valve": 0,
-      "pump_cold": 0,
+      "pump_cold": 0.174,
       "pump_heat": 1,
       "pump_rad": 1,
       "add1": 0,
@@ -16832,7 +16832,7 @@
       "power_w": 0,
       "alarm": 0,
       "boost_min": 0,
-      "hc_delta": 0.9
+      "hc_delta": 1.58
     }
   ]
 }
