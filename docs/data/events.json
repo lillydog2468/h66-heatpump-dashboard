@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-22T15:56:33Z",
+  "updated": "2026-12-22T16:07:06Z",
   "events": [
     {
       "t": "2026-12-09T18:16:31Z",
@@ -898,12 +898,6 @@
       "to": 0,
       "unit": "min",
       "id": "7209"
-    },
-    {
-      "t": "2026-12-18T18:12:40Z",
-      "kind": "boost_control",
-      "summary": "Extra Hot Water started for 120 min",
-      "minutes": 120
     },
     {
       "t": "2026-12-18T18:13:21Z",
@@ -3492,6 +3486,11 @@
       "from": 1,
       "to": 0,
       "mode": "heating"
+    },
+    {
+      "t": "2026-12-22T16:05:51Z",
+      "kind": "compressor_start",
+      "summary": "Compressor started"
     }
   ]
 }
