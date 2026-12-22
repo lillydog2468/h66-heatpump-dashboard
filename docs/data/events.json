@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-22T16:17:39Z",
+  "updated": "2026-12-22T16:28:13Z",
   "events": [
     {
       "t": "2026-12-09T18:16:31Z",
@@ -901,14 +901,6 @@
     },
     {
       "t": "2026-12-18T18:13:21Z",
-      "kind": "valve_change",
-      "summary": "Diverter valve moved to hot water",
-      "from": 0,
-      "to": 1,
-      "mode": "hot_water"
-    },
-    {
-      "t": "2026-12-18T18:13:21Z",
       "kind": "boost_start",
       "summary": "Hot water boost started (120 min)",
       "minutes": 120
@@ -922,11 +914,6 @@
       "to": 120,
       "unit": "min",
       "id": "7209"
-    },
-    {
-      "t": "2026-12-18T18:18:36Z",
-      "kind": "compressor_stop",
-      "summary": "Compressor stopped"
     },
     {
       "t": "2026-12-18T19:46:50Z",
@@ -3494,6 +3481,19 @@
       "from": 0,
       "to": 1,
       "mode": "hot_water"
+    },
+    {
+      "t": "2026-12-22T16:18:36Z",
+      "kind": "valve_change",
+      "summary": "Diverter valve moved to heating",
+      "from": 1,
+      "to": 0,
+      "mode": "heating"
+    },
+    {
+      "t": "2026-12-22T16:18:51Z",
+      "kind": "compressor_stop",
+      "summary": "Compressor stopped"
     }
   ]
 }
