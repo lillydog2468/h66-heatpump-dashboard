@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-23T17:44:10Z",
+  "updated": "2026-12-23T17:54:39Z",
   "timezone": "Europe/Prague",
   "status": {
     "compressor": {
-      "running": false,
-      "since": null,
-      "detail": null,
-      "since_seen": null,
-      "valve": "heating"
+      "running": true,
+      "since": "2026-12-23T17:46:54Z",
+      "detail": "mixed",
+      "since_seen": true,
+      "valve": "hot water"
     },
     "immersion": {
       "running": false,
@@ -22,18 +22,18 @@
   },
   "summary": {
     "last_24h": {
-      "compressor_h": 4.66,
-      "compressor_heating_h": 2.66,
-      "compressor_hot_water_h": 2,
+      "compressor_h": 4.79,
+      "compressor_heating_h": 2.78,
+      "compressor_hot_water_h": 2.01,
       "immersion_h": 0,
-      "combined_h": 4.66
+      "combined_h": 4.79
     },
     "last_7d": {
-      "compressor_h": 31.58,
-      "compressor_heating_h": 16.46,
-      "compressor_hot_water_h": 15.12,
+      "compressor_h": 31.62,
+      "compressor_heating_h": 16.58,
+      "compressor_hot_water_h": 15.04,
       "immersion_h": 11.08,
-      "combined_h": 42.67
+      "combined_h": 42.7
     }
   },
   "lifetime_h": {
@@ -42,6 +42,16 @@
     "source": "Rego run-hour counters"
   },
   "runs": [
+    {
+      "unit": "compressor",
+      "detail": "mixed",
+      "start": "2026-12-23T17:46:54Z",
+      "stop": null,
+      "running": true,
+      "duration_seconds": 465,
+      "start_seen": true,
+      "stop_estimated": false
+    },
     {
       "unit": "compressor",
       "detail": "hot water",
@@ -529,16 +539,6 @@
       "stop": "2026-12-21T20:53:51Z",
       "running": false,
       "duration_seconds": 1015,
-      "start_seen": true,
-      "stop_estimated": false
-    },
-    {
-      "unit": "compressor",
-      "detail": "mixed",
-      "start": "2026-12-21T19:49:11Z",
-      "stop": "2026-12-21T20:02:06Z",
-      "running": false,
-      "duration_seconds": 775,
       "start_seen": true,
       "stop_estimated": false
     }
