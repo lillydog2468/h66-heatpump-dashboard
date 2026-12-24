@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-24T23:09:06Z",
+  "updated": "2026-12-24T23:19:32Z",
   "timezone": "Europe/Prague",
   "status": {
     "compressor": {
@@ -22,18 +22,18 @@
   },
   "summary": {
     "last_24h": {
-      "compressor_h": 2.98,
-      "compressor_heating_h": 1.22,
-      "compressor_hot_water_h": 1.76,
+      "compressor_h": 2.9,
+      "compressor_heating_h": 1.17,
+      "compressor_hot_water_h": 1.73,
       "immersion_h": 5.12,
-      "combined_h": 8.1
+      "combined_h": 8.02
     },
     "last_7d": {
       "compressor_h": 29.69,
       "compressor_heating_h": 15.5,
       "compressor_hot_water_h": 14.19,
-      "immersion_h": 16.2,
-      "combined_h": 45.89
+      "immersion_h": 16.17,
+      "combined_h": 45.85
     }
   },
   "lifetime_h": {
