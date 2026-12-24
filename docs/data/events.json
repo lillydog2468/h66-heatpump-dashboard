@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-24T16:18:04Z",
+  "updated": "2026-12-24T16:28:35Z",
   "events": [
     {
       "t": "2026-12-09T18:16:31Z",
@@ -932,37 +932,6 @@
       "to": 0,
       "unit": "min",
       "id": "7209"
-    },
-    {
-      "t": "2026-12-20T16:55:25Z",
-      "kind": "compressor_start",
-      "summary": "Compressor started"
-    },
-    {
-      "t": "2026-12-20T16:55:25Z",
-      "kind": "valve_change",
-      "summary": "Diverter valve moved to hot water",
-      "from": 0,
-      "to": 1,
-      "mode": "hot_water"
-    },
-    {
-      "t": "2026-12-20T17:03:20Z",
-      "kind": "compressor_stop",
-      "summary": "Compressor stopped"
-    },
-    {
-      "t": "2026-12-20T17:03:20Z",
-      "kind": "valve_change",
-      "summary": "Diverter valve moved to heating",
-      "from": 1,
-      "to": 0,
-      "mode": "heating"
-    },
-    {
-      "t": "2026-12-20T17:32:25Z",
-      "kind": "compressor_start",
-      "summary": "Compressor started"
     },
     {
       "t": "2026-12-20T17:32:25Z",
@@ -3516,6 +3485,55 @@
       "from": 0,
       "to": 1,
       "mode": "hot_water"
+    },
+    {
+      "t": "2026-12-24T16:18:50Z",
+      "kind": "compressor_start",
+      "summary": "Compressor started"
+    },
+    {
+      "t": "2026-12-24T16:18:50Z",
+      "kind": "valve_change",
+      "summary": "Diverter valve moved to heating",
+      "from": 1,
+      "to": 0,
+      "mode": "heating"
+    },
+    {
+      "t": "2026-12-24T16:19:05Z",
+      "kind": "compressor_stop",
+      "summary": "Compressor stopped"
+    },
+    {
+      "t": "2026-12-24T16:19:05Z",
+      "kind": "alarm_raised",
+      "summary": "High pressure switch (HP) tripped (code 15)",
+      "code": 15,
+      "description": "High pressure switch (HP)"
+    },
+    {
+      "t": "2026-12-24T16:19:05Z",
+      "kind": "boost_end",
+      "summary": "Hot water boost ended after 2 hours",
+      "minutes": 1,
+      "duration_seconds": 7188,
+      "start_seen": true
+    },
+    {
+      "t": "2026-12-24T16:19:05Z",
+      "kind": "setpoint_change",
+      "summary": "Extra hot water changed from 1 to 0 min",
+      "label": "Extra hot water",
+      "from": 1,
+      "to": 0,
+      "unit": "min",
+      "id": "7209"
+    },
+    {
+      "t": "2026-12-24T16:19:11Z",
+      "kind": "boost_control",
+      "summary": "Extra Hot Water aborted: the heat pump alarm came on, boost set to 0",
+      "minutes": 120
     }
   ]
 }
