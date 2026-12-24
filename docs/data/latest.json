@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-24T17:31:59Z",
+  "updated": "2026-12-24T17:42:32Z",
   "status": {
     "version": "360801",
     "controller": "Rego 600",
-    "system_time": "18:31:59",
-    "uptime": "10d, 3h, 45m",
+    "system_time": "18:42:32",
+    "uptime": "10d, 3h, 56m",
     "boot_count": 98,
     "set_count": 15,
     "hd_online": "down",
@@ -18,7 +18,7 @@
   "compressor": "idle",
   "mode": "heating",
   "boost_minutes": 0,
-  "heat_carrier_delta": 4.8,
+  "heat_carrier_delta": 9.2,
   "power_configured": false,
   "readings": [
     {
@@ -26,45 +26,45 @@
       "label": "Radiator return",
       "device_name": "Radiator Return",
       "group": "temperature",
-      "value": 22.3,
+      "value": 24.2,
       "unit": "°C",
-      "display": "22.3 °C"
+      "display": "24.2 °C"
     },
     {
       "id": "0003",
       "label": "Heat carrier return",
       "device_name": "Heat carrier Return",
       "group": "temperature",
-      "value": 21.4,
+      "value": 23.5,
       "unit": "°C",
-      "display": "21.4 °C"
+      "display": "23.5 °C"
     },
     {
       "id": "0004",
       "label": "Heat carrier forward",
       "device_name": "Heat carrier Forwrd",
       "group": "temperature",
-      "value": 26.2,
+      "value": 32.7,
       "unit": "°C",
-      "display": "26.2 °C"
+      "display": "32.7 °C"
     },
     {
       "id": "0005",
       "label": "Brine in",
       "device_name": "Brine in/Evaporator",
       "group": "temperature",
-      "value": 11.3,
+      "value": 11.5,
       "unit": "°C",
-      "display": "11.3 °C"
+      "display": "11.5 °C"
     },
     {
       "id": "0006",
       "label": "Brine out",
       "device_name": "Brine out/Condenser",
       "group": "temperature",
-      "value": 11.8,
+      "value": 12,
       "unit": "°C",
-      "display": "11.8 °C"
+      "display": "12.0 °C"
     },
     {
       "id": "0007",
@@ -98,9 +98,9 @@
       "label": "Additional heat",
       "device_name": "Add heat status",
       "group": "operation",
-      "value": 34,
+      "value": 66,
       "unit": "%",
-      "display": "34%"
+      "display": "66%"
     },
     {
       "id": "0107",
@@ -251,18 +251,18 @@
       "label": "Additional heat, step 1",
       "device_name": "Add heat step 1",
       "group": "operation",
-      "value": 1,
+      "value": 0,
       "unit": "",
-      "display": "On"
+      "display": "Off"
     },
     {
       "id": "1A03",
       "label": "Additional heat, step 2",
       "device_name": "Add heat step 2",
       "group": "operation",
-      "value": 0,
+      "value": 1,
       "unit": "",
-      "display": "Off"
+      "display": "On"
     },
     {
       "id": "1A04",
