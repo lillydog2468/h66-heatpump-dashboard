@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-24T14:11:49Z",
+  "updated": "2026-12-24T14:22:17Z",
   "events": [
     {
       "t": "2026-12-09T18:16:31Z",
@@ -932,24 +932,6 @@
       "to": 0,
       "unit": "min",
       "id": "7209"
-    },
-    {
-      "t": "2026-12-20T14:54:22Z",
-      "kind": "compressor_start",
-      "summary": "Compressor started"
-    },
-    {
-      "t": "2026-12-20T15:01:45Z",
-      "kind": "valve_change",
-      "summary": "Diverter valve moved to hot water",
-      "from": 0,
-      "to": 1,
-      "mode": "hot_water"
-    },
-    {
-      "t": "2026-12-20T15:08:08Z",
-      "kind": "compressor_stop",
-      "summary": "Compressor stopped"
     },
     {
       "t": "2026-12-20T15:08:08Z",
@@ -3502,6 +3484,41 @@
       "from": 1,
       "to": 0,
       "mode": "heating"
+    },
+    {
+      "t": "2026-12-24T14:18:52Z",
+      "kind": "boost_control",
+      "summary": "Extra Hot Water started for 120 min",
+      "minutes": 120
+    },
+    {
+      "t": "2026-12-24T14:19:17Z",
+      "kind": "compressor_start",
+      "summary": "Compressor started"
+    },
+    {
+      "t": "2026-12-24T14:19:17Z",
+      "kind": "valve_change",
+      "summary": "Diverter valve moved to hot water",
+      "from": 0,
+      "to": 1,
+      "mode": "hot_water"
+    },
+    {
+      "t": "2026-12-24T14:19:17Z",
+      "kind": "boost_start",
+      "summary": "Hot water boost started (120 min)",
+      "minutes": 120
+    },
+    {
+      "t": "2026-12-24T14:19:17Z",
+      "kind": "setpoint_change",
+      "summary": "Extra hot water changed from 0 to 120 min",
+      "label": "Extra hot water",
+      "from": 0,
+      "to": 120,
+      "unit": "min",
+      "id": "7209"
     }
   ]
 }
