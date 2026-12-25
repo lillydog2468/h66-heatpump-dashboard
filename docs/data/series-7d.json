@@ -1,30 +1,30 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-25T14:00:00Z",
+  "updated": "2026-12-25T14:10:30Z",
   "window": "7d",
-  "from": "2026-12-18T14:00:06Z",
-  "to": "2026-12-25T14:00:06Z",
+  "from": "2026-12-18T14:10:35Z",
+  "to": "2026-12-25T14:10:35Z",
   "binary": "duty",
   "break_gap_seconds": 2700,
   "power_configured": false,
   "points": [
     {
       "t": "2026-12-18T14:13:38Z",
-      "brine_in": 10.611,
-      "brine_out": 8.567,
-      "hc_return": 26.833,
-      "hc_forward": 37.244,
-      "hot_gas": 13.389,
-      "ww_top": 43.078,
+      "brine_in": 10.6,
+      "brine_out": 7.55,
+      "hc_return": 29.15,
+      "hc_forward": 45.55,
+      "hot_gas": 17.85,
+      "ww_top": 47.85,
       "ww_mid": null,
-      "outdoor": 3.578,
+      "outdoor": 3.6,
       "indoor": null,
-      "rad_return": 23.767,
+      "rad_return": 23.85,
       "rad_forward": null,
-      "compressor": 0.444,
-      "valve": 0.444,
-      "pump_cold": 0.444,
+      "compressor": 0,
+      "valve": 0,
+      "pump_cold": 0,
       "pump_heat": 1,
       "pump_rad": 1,
       "add1": 0,
@@ -32,7 +32,7 @@
       "power_w": 0,
       "alarm": 0,
       "boost_min": 0,
-      "hc_delta": 10.411
+      "hc_delta": 16.4
     },
     {
       "t": "2026-12-18T14:28:30Z",
@@ -16810,17 +16810,17 @@
       "hc_delta": 10.336
     },
     {
-      "t": "2026-12-25T14:00:00Z",
-      "brine_in": 10.4,
-      "brine_out": 10,
-      "hc_return": 21.1,
-      "hc_forward": 22.2,
-      "hot_gas": 15.2,
-      "ww_top": 47.6,
+      "t": "2026-12-25T14:10:30Z",
+      "brine_in": 10.414,
+      "brine_out": 10.402,
+      "hc_return": 21.06,
+      "hc_forward": 21.96,
+      "hot_gas": 12.738,
+      "ww_top": 46.24,
       "ww_mid": null,
       "outdoor": 8.7,
       "indoor": null,
-      "rad_return": 22.5,
+      "rad_return": 22.357,
       "rad_forward": null,
       "compressor": 0,
       "valve": 0,
@@ -16832,7 +16832,7 @@
       "power_w": 0,
       "alarm": 0,
       "boost_min": 0,
-      "hc_delta": 1.1
+      "hc_delta": 0.9
     }
   ]
 }
