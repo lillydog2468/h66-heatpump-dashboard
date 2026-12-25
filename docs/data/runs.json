@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-25T18:02:18Z",
+  "updated": "2026-12-25T18:12:49Z",
   "timezone": "Europe/Prague",
   "status": {
     "compressor": {
@@ -25,8 +25,8 @@
       "compressor_h": 2.77,
       "compressor_heating_h": 0.62,
       "compressor_hot_water_h": 2.16,
-      "immersion_h": 2.75,
-      "combined_h": 5.53
+      "immersion_h": 2.58,
+      "combined_h": 5.35
     },
     "last_7d": {
       "compressor_h": 31.5,
