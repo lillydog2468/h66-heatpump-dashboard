@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-26T04:07:09Z",
+  "updated": "2026-12-26T04:17:53Z",
   "status": {
     "version": "360801",
     "controller": "Rego 600",
-    "system_time": "05:07:08",
-    "uptime": "11d, 14h, 21m",
+    "system_time": "05:17:53",
+    "uptime": "11d, 14h, 31m",
     "boot_count": 98,
     "set_count": 15,
     "hd_online": "down",
@@ -53,18 +53,18 @@
       "label": "Brine in",
       "device_name": "Brine in/Evaporator",
       "group": "temperature",
-      "value": 10.9,
+      "value": 11,
       "unit": "°C",
-      "display": "10.9 °C"
+      "display": "11.0 °C"
     },
     {
       "id": "0006",
       "label": "Brine out",
       "device_name": "Brine out/Condenser",
       "group": "temperature",
-      "value": 11.3,
+      "value": 11.5,
       "unit": "°C",
-      "display": "11.3 °C"
+      "display": "11.5 °C"
     },
     {
       "id": "0007",
@@ -80,9 +80,9 @@
       "label": "Hot water, top",
       "device_name": "Warm water 1 / Top",
       "group": "temperature",
-      "value": 45.9,
+      "value": 45.5,
       "unit": "°C",
-      "display": "45.9 °C"
+      "display": "45.5 °C"
     },
     {
       "id": "000B",
