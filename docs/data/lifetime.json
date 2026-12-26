@@ -1,25 +1,25 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-26T09:49:07Z",
+  "updated": "2026-12-26T20:46:49Z",
   "commissioned_year": 2004,
   "age_years": 22,
   "age_label": "approx., ~22 years",
   "timezone": "Europe/Prague",
   "counters": {
     "compressor_heating_h": 10068,
-    "compressor_hot_water_h": 13070,
+    "compressor_hot_water_h": 13071,
     "aux_heating_h": 1030,
     "aux_hot_water_h": 1441
   },
   "totals": {
-    "compressor_h": 23138,
+    "compressor_h": 23139,
     "aux_h": 2471,
     "heating_h": 11098,
-    "hot_water_h": 14511
+    "hot_water_h": 14512
   },
   "per_year": {
-    "compressor_h": 1051.7,
+    "compressor_h": 1051.8,
     "aux_h": 112.3,
     "heating_h": 504.5,
     "hot_water_h": 659.6,
@@ -39,9 +39,9 @@
   "power_configured": false,
   "since_start": {
     "from": "2026-12-09T15:51:38Z",
-    "to": "2026-12-26T09:49:07Z",
+    "to": "2026-12-26T20:46:49Z",
     "compressor_heating_h": 33,
-    "compressor_hot_water_h": 37,
+    "compressor_hot_water_h": 38,
     "aux_heating_h": 11,
     "aux_hot_water_h": 8
   },
@@ -474,14 +474,14 @@
       "aux_hot_water_h": 1441
     },
     {
-      "t": "2026-12-24T23:59:56Z",
+      "t": "2026-12-24T23:58:41Z",
       "compressor_heating_h": 10067,
       "compressor_hot_water_h": 13066,
       "aux_heating_h": 1030,
       "aux_hot_water_h": 1441
     },
     {
-      "t": "2026-12-25T05:59:47Z",
+      "t": "2026-12-25T05:58:32Z",
       "compressor_heating_h": 10067,
       "compressor_hot_water_h": 13067,
       "aux_heating_h": 1030,
@@ -516,9 +516,16 @@
       "aux_hot_water_h": 1441
     },
     {
-      "t": "2026-12-26T09:49:07Z",
+      "t": "2026-12-26T09:59:03Z",
       "compressor_heating_h": 10068,
       "compressor_hot_water_h": 13070,
+      "aux_heating_h": 1030,
+      "aux_hot_water_h": 1441
+    },
+    {
+      "t": "2026-12-26T20:46:49Z",
+      "compressor_heating_h": 10068,
+      "compressor_hot_water_h": 13071,
       "aux_heating_h": 1030,
       "aux_hot_water_h": 1441
     }
@@ -664,7 +671,7 @@
       "date": "2026-12-26",
       "partial": false,
       "compressor_heating_h": 0,
-      "compressor_hot_water_h": 1,
+      "compressor_hot_water_h": 2,
       "aux_heating_h": 0,
       "aux_hot_water_h": 0
     }
@@ -687,7 +694,7 @@
     {
       "week": "2026-W52",
       "compressor_heating_h": 11,
-      "compressor_hot_water_h": 13,
+      "compressor_hot_water_h": 14,
       "aux_heating_h": 3,
       "aux_hot_water_h": 2
     }
