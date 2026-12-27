@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-27T07:43:31Z",
+  "updated": "2026-12-27T07:54:02Z",
   "timezone": "Europe/Prague",
   "status": {
     "compressor": {
-      "running": false,
-      "since": null,
-      "detail": null,
-      "since_seen": null,
+      "running": true,
+      "since": "2026-12-27T07:46:03Z",
+      "detail": "mixed",
+      "since_seen": true,
       "valve": "heating"
     },
     "immersion": {
@@ -22,26 +22,36 @@
   },
   "summary": {
     "last_24h": {
-      "compressor_h": 1,
-      "compressor_heating_h": 0.24,
-      "compressor_hot_water_h": 0.76,
+      "compressor_h": 1.13,
+      "compressor_heating_h": 0.25,
+      "compressor_hot_water_h": 0.88,
       "immersion_h": 0,
-      "combined_h": 1
+      "combined_h": 1.13
     },
     "last_7d": {
-      "compressor_h": 26.7,
-      "compressor_heating_h": 12.82,
-      "compressor_hot_water_h": 13.88,
+      "compressor_h": 26.69,
+      "compressor_heating_h": 12.74,
+      "compressor_hot_water_h": 13.95,
       "immersion_h": 5.12,
-      "combined_h": 31.82
+      "combined_h": 31.81
     }
   },
   "lifetime_h": {
-    "compressor": 23139,
+    "compressor": 23140,
     "immersion": 2471,
     "source": "Rego run-hour counters"
   },
   "runs": [
+    {
+      "unit": "compressor",
+      "detail": "mixed",
+      "start": "2026-12-27T07:46:03Z",
+      "stop": null,
+      "running": true,
+      "duration_seconds": 479,
+      "start_seen": true,
+      "stop_estimated": false
+    },
     {
       "unit": "compressor",
       "detail": "hot water",
@@ -529,16 +539,6 @@
       "stop": "2026-12-24T11:01:27Z",
       "running": false,
       "duration_seconds": 390,
-      "start_seen": true,
-      "stop_estimated": false
-    },
-    {
-      "unit": "compressor",
-      "detail": "mixed",
-      "start": "2026-12-24T10:17:56Z",
-      "stop": "2026-12-24T10:24:44Z",
-      "running": false,
-      "duration_seconds": 408,
       "start_seen": true,
       "stop_estimated": false
     }
