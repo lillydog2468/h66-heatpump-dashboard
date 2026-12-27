@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-27T03:33:42Z",
+  "updated": "2026-12-27T03:44:04Z",
   "status": {
     "version": "360801",
     "controller": "Rego 600",
-    "system_time": "04:33:42",
-    "uptime": "0d, 17h, 31m",
+    "system_time": "04:44:04",
+    "uptime": "0d, 17h, 42m",
     "boot_count": 99,
     "set_count": 15,
     "hd_online": "down",
@@ -71,27 +71,27 @@
       "label": "Outdoor",
       "device_name": "Outdoor",
       "group": "temperature",
-      "value": 8.2,
+      "value": 8.1,
       "unit": "°C",
-      "display": "8.2 °C"
+      "display": "8.1 °C"
     },
     {
       "id": "0009",
       "label": "Hot water, top",
       "device_name": "Warm water 1 / Top",
       "group": "temperature",
-      "value": 45.9,
+      "value": 45.4,
       "unit": "°C",
-      "display": "45.9 °C"
+      "display": "45.4 °C"
     },
     {
       "id": "000B",
       "label": "Hot gas",
       "device_name": "Hot gas",
       "group": "temperature",
-      "value": 10.4,
+      "value": 10.2,
       "unit": "°C",
-      "display": "10.4 °C"
+      "display": "10.2 °C"
     },
     {
       "id": "3104",
