@@ -59,6 +59,11 @@
     "url": "http://SMAPPEE-HOST",
     "timeout_seconds": 3
   },
+  "electricity": {
+    "enabled": false,
+    "smappee_log_dir": "/Users/keithdudman/smappee_log",
+    "publish_public": true
+  },
   "sewage": {
     "enabled": false,
     "hubitat_url": "http://HUBITAT-HOST",

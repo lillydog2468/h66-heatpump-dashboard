@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f3efe7">
+  <title>Whole house electricity · Heat pump</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to electricity readings</a>
+  <header class="top">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Smappee · whole house</p>
+        <h1>Whole house electricity</h1>
+        <p id="live-badge" class="live-badge static">Loading…</p>
+      </div>
+      <nav aria-label="Pages">
+        <a href="index.html">Dashboard</a>
+        <a href="sewage.html">Sewage</a>
+        <a href="electricity.html" aria-current="page">Whole house electricity</a>
+        <a href="alarms.html">Alarms</a>
+        <a href="lifetime.html">Lifetime</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    <div class="wrap">
+      <div class="explain">
+        <p>This page is a read-only view of the whole-house Smappee logger: total power, the three phases, the ČEZ D56d cheap and expensive windows, and the washing-machine plug.</p>
+        <p>The page cannot switch a load, change a tariff, or write to the logger. It reads the published <span class="id">data/electricity.json</span> file only.</p>
+      </div>
+      <div id="app" class="section">
+        <p class="quiet">Loading electricity readings…</p>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>Read-only. This page cannot change the electricity supply, the heat pump, or the sewage plant.</p>
+    </div>
+  </footer>
+  <noscript><p class="wrap">This page needs JavaScript to load the electricity readings.</p></noscript>
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
+  <script src="js/format.js"></script>
+  <script src="js/electricity.js"></script>
+</body>
+</html>

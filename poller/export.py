@@ -589,4 +589,10 @@ def public_doc(payload: dict) -> dict:
 
 def write_docs(docs: dict[str, dict], dest: Path) -> None:
     for name, payload in docs.items():
-        _dump(dest / name, public_doc(payload))
+        # Household electricity for the dedicated tab is published as its own
+        # file. Heat pump documents still go through public_doc(), which strips
+        # the live Smappee grid draw.
+        if name == "electricity.json":
+            _dump(dest / name, payload)
+        else:
+            _dump(dest / name, public_doc(payload))

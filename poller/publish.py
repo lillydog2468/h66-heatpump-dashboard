@@ -8,6 +8,7 @@ from pathlib import Path
 from poller.export import PUBLISHED_FILES
 
 ALLOWED_PUBLISH = tuple(f"docs/data/{name}" for name in PUBLISHED_FILES)
+ELECTRICITY_PUBLISH = "docs/data/electricity.json"
 
 
 class PublishError(Exception):
@@ -23,8 +24,8 @@ def _run(repo: Path, *args: str) -> subprocess.CompletedProcess[str]:
     )
 
 
-def _ensure_allowlist(paths: list[str]) -> list[str]:
-    allowed = set(ALLOWED_PUBLISH)
+def _ensure_allowlist(paths: list[str], *, extra: tuple[str, ...] = ()) -> list[str]:
+    allowed = set(ALLOWED_PUBLISH) | set(extra)
     cleaned = []
     for path in paths:
         normal = path.replace("\\", "/").lstrip("./")
@@ -34,13 +35,21 @@ def _ensure_allowlist(paths: list[str]) -> list[str]:
     return cleaned
 
 
-def publish(repo: Path, *, remote: str, branch: str, push: bool) -> str:
+def publish(
+    repo: Path,
+    *,
+    remote: str,
+    branch: str,
+    push: bool,
+    include_electricity: bool = False,
+) -> str:
     """Commit docs/data JSON if it changed. Push when asked.
 
     Returns 'unchanged', 'committed', or 'pushed'.
     """
     repo = repo.resolve()
-    paths = _ensure_allowlist(list(ALLOWED_PUBLISH))
+    extra = (ELECTRICITY_PUBLISH,) if include_electricity else ()
+    paths = _ensure_allowlist(list(ALLOWED_PUBLISH) + list(extra), extra=extra)
     probe = _run(repo, "rev-parse", "--is-inside-work-tree")
     if probe.returncode != 0:
         raise PublishError(probe.stderr.strip() or "not a git repository")
