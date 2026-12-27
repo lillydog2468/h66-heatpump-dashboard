@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-27T11:02:17Z",
+  "updated": "2026-12-27T11:12:47Z",
   "status": {
     "version": "360801",
     "controller": "Rego 600",
-    "system_time": "12:02:17",
-    "uptime": "1d, 1h, 0m",
+    "system_time": "12:12:47",
+    "uptime": "1d, 1h, 10m",
     "boot_count": 99,
     "set_count": 15,
     "hd_online": "down",
@@ -18,7 +18,7 @@
   "compressor": "idle",
   "mode": "hot_water",
   "boost_minutes": 0,
-  "heat_carrier_delta": 9.2,
+  "heat_carrier_delta": 13.2,
   "power_configured": false,
   "readings": [
     {
@@ -35,36 +35,36 @@
       "label": "Heat carrier return",
       "device_name": "Heat carrier Return",
       "group": "temperature",
-      "value": 29.3,
+      "value": 34.6,
       "unit": "°C",
-      "display": "29.3 °C"
+      "display": "34.6 °C"
     },
     {
       "id": "0004",
       "label": "Heat carrier forward",
       "device_name": "Heat carrier Forwrd",
       "group": "temperature",
-      "value": 38.5,
+      "value": 47.8,
       "unit": "°C",
-      "display": "38.5 °C"
+      "display": "47.8 °C"
     },
     {
       "id": "0005",
       "label": "Brine in",
       "device_name": "Brine in/Evaporator",
       "group": "temperature",
-      "value": 11.4,
+      "value": 11.6,
       "unit": "°C",
-      "display": "11.4 °C"
+      "display": "11.6 °C"
     },
     {
       "id": "0006",
       "label": "Brine out",
       "device_name": "Brine out/Condenser",
       "group": "temperature",
-      "value": 12,
+      "value": 12.2,
       "unit": "°C",
-      "display": "12.0 °C"
+      "display": "12.2 °C"
     },
     {
       "id": "0007",
@@ -80,27 +80,27 @@
       "label": "Hot water, top",
       "device_name": "Warm water 1 / Top",
       "group": "temperature",
-      "value": 34.3,
+      "value": 40.2,
       "unit": "°C",
-      "display": "34.3 °C"
+      "display": "40.2 °C"
     },
     {
       "id": "000B",
       "label": "Hot gas",
       "device_name": "Hot gas",
       "group": "temperature",
-      "value": 11.6,
+      "value": 12,
       "unit": "°C",
-      "display": "11.6 °C"
+      "display": "12.0 °C"
     },
     {
       "id": "3104",
       "label": "Additional heat",
       "device_name": "Add heat status",
       "group": "operation",
-      "value": 34,
+      "value": 66,
       "unit": "%",
-      "display": "34%"
+      "display": "66%"
     },
     {
       "id": "0107",
@@ -251,18 +251,18 @@
       "label": "Additional heat, step 1",
       "device_name": "Add heat step 1",
       "group": "operation",
-      "value": 1,
+      "value": 0,
       "unit": "",
-      "display": "On"
+      "display": "Off"
     },
     {
       "id": "1A03",
       "label": "Additional heat, step 2",
       "device_name": "Add heat step 2",
       "group": "operation",
-      "value": 0,
+      "value": 1,
       "unit": "",
-      "display": "Off"
+      "display": "On"
     },
     {
       "id": "1A04",
@@ -350,15 +350,15 @@
       "label": "Auxiliary hours, hot water",
       "device_name": "Aux cons. hot water",
       "group": "hours",
-      "value": 1441,
+      "value": 1442,
       "unit": "h",
-      "display": "1,441 h"
+      "display": "1,442 h"
     }
   ],
   "counters": {
     "compressor_heating_h": 10069,
     "compressor_hot_water_h": 13072,
     "aux_heating_h": 1030,
-    "aux_hot_water_h": 1441
+    "aux_hot_water_h": 1442
   }
 }
