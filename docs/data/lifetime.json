@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-27T11:55:02Z",
+  "updated": "2026-12-27T12:05:40Z",
   "commissioned_year": 2004,
   "age_years": 22,
   "age_label": "approx., ~22 years",
@@ -9,13 +9,13 @@
   "counters": {
     "compressor_heating_h": 10069,
     "compressor_hot_water_h": 13072,
-    "aux_heating_h": 1030,
+    "aux_heating_h": 1031,
     "aux_hot_water_h": 1442
   },
   "totals": {
     "compressor_h": 23141,
-    "aux_h": 2472,
-    "heating_h": 11099,
+    "aux_h": 2473,
+    "heating_h": 11100,
     "hot_water_h": 14514
   },
   "per_year": {
@@ -25,7 +25,7 @@
     "hot_water_h": 659.7,
     "compressor_heating_h": 457.7,
     "compressor_hot_water_h": 594.2,
-    "aux_heating_h": 46.8,
+    "aux_heating_h": 46.9,
     "aux_hot_water_h": 65.5
   },
   "splits": {
@@ -39,10 +39,10 @@
   "power_configured": false,
   "since_start": {
     "from": "2026-12-09T15:51:38Z",
-    "to": "2026-12-27T11:55:02Z",
+    "to": "2026-12-27T12:05:40Z",
     "compressor_heating_h": 34,
     "compressor_hot_water_h": 39,
-    "aux_heating_h": 11,
+    "aux_heating_h": 12,
     "aux_hot_water_h": 9
   },
   "series": [
@@ -537,10 +537,17 @@
       "aux_hot_water_h": 1441
     },
     {
-      "t": "2026-12-27T11:55:02Z",
+      "t": "2026-12-27T11:59:55Z",
       "compressor_heating_h": 10069,
       "compressor_hot_water_h": 13072,
       "aux_heating_h": 1030,
+      "aux_hot_water_h": 1442
+    },
+    {
+      "t": "2026-12-27T12:05:40Z",
+      "compressor_heating_h": 10069,
+      "compressor_hot_water_h": 13072,
+      "aux_heating_h": 1031,
       "aux_hot_water_h": 1442
     }
   ],
@@ -694,7 +701,7 @@
       "partial": false,
       "compressor_heating_h": 1,
       "compressor_hot_water_h": 1,
-      "aux_heating_h": 0,
+      "aux_heating_h": 1,
       "aux_hot_water_h": 1
     }
   ],
@@ -717,7 +724,7 @@
       "week": "2026-W52",
       "compressor_heating_h": 12,
       "compressor_hot_water_h": 15,
-      "aux_heating_h": 3,
+      "aux_heating_h": 4,
       "aux_hot_water_h": 3
     }
   ]

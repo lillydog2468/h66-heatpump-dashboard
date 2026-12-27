@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-27T11:55:02Z",
+  "updated": "2026-12-27T12:05:40Z",
   "timezone": "Europe/Prague",
   "status": {
     "compressor": {
@@ -25,20 +25,20 @@
       "compressor_h": 1.18,
       "compressor_heating_h": 0.2,
       "compressor_hot_water_h": 0.98,
-      "immersion_h": 1.01,
-      "combined_h": 2.19
+      "immersion_h": 1.19,
+      "combined_h": 2.37
     },
     "last_7d": {
       "compressor_h": 26.38,
       "compressor_heating_h": 12.4,
       "compressor_hot_water_h": 13.97,
-      "immersion_h": 6.13,
-      "combined_h": 32.51
+      "immersion_h": 6.31,
+      "combined_h": 32.69
     }
   },
   "lifetime_h": {
     "compressor": 23141,
-    "immersion": 2472,
+    "immersion": 2473,
     "source": "Rego run-hour counters"
   },
   "runs": [
@@ -48,7 +48,7 @@
       "start": "2026-12-27T10:54:17Z",
       "stop": null,
       "running": true,
-      "duration_seconds": 3645,
+      "duration_seconds": 4283,
       "start_seen": true,
       "stop_estimated": false
     },
