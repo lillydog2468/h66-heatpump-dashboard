@@ -2,13 +2,13 @@
   "schema": 1,
   "sample": false,
   "available": true,
-  "updated": "2026-12-27T09:48:50Z",
+  "updated": "2026-12-27T09:59:16Z",
   "partial": false,
   "water": {
     "level": "low",
     "switch": "off",
     "since": "2026-12-27T08:59:12Z",
-    "duration_seconds": 2978
+    "duration_seconds": 3604
   },
   "valve": {
     "position": "pumping",
@@ -24,7 +24,7 @@
     "running": true,
     "switch": "on",
     "since": "2026-12-25T15:43:41Z",
-    "run_seconds": 151509,
+    "run_seconds": 152135,
     "long_run": true,
     "long_run_hours": 12.0
   },
@@ -52,19 +52,14 @@
   },
   "timeline": [
     {
-      "t": "2026-12-25T09:55:44Z",
-      "kind": "valve_aeration",
-      "summary": "Valve switched to aeration"
-    },
-    {
       "kind": "compressor_run",
       "t": "2026-12-25T15:43:41Z",
       "start": "2026-12-25T15:43:41Z",
       "stop": null,
-      "duration_seconds": 151509,
+      "duration_seconds": 152135,
       "running": true,
       "start_seen": true,
-      "summary": "Compressor running for 42 h 5 min"
+      "summary": "Compressor running for 42 h 15 min"
     },
     {
       "t": "2026-12-25T15:43:44Z",
@@ -470,17 +465,6 @@
       "source": "rule",
       "devices": [
         461
-      ]
-    },
-    {
-      "t": "2026-12-25T09:55:44Z",
-      "rule_id": 795,
-      "rule_name": "Pump after 8 h float low",
-      "badge": "Rule 795 · Pump after 8 h float low",
-      "summary": "The float had stayed low for 8 hours, so a pumping cycle was started.",
-      "source": "rule",
-      "devices": [
-        421
       ]
     }
   ],
