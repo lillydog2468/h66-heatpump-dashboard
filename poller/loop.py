@@ -16,6 +16,8 @@ from poller.hubitat import HubitatPusher, MakerClient, make_getter, values_from_
 from poller.model import Sample, iso, utc_now
 from poller.parse import parse_html
 from poller.publish import PublishError, publish
+from poller.sewage import SewageSource, events_from_reading, merge_events, snapshot_from_reading
+from poller.sewage_rules import merge_rule_events
 from poller.server import LiveCache, start_server
 from poller.store import Store
 from poller.summary import summarise
@@ -39,6 +41,9 @@ def _export(cfg: Config, store: Store, cache: LiveCache | None, *, push: bool) -
         sample_data=False,
         now=datetime.now(timezone.utc),
     )
+    # Leave the preview sewage.json alone until the first real Hubitat read.
+    if not cfg.sewage.enabled and store.get_sewage_snapshot() is None:
+        docs.pop("sewage.json", None)
     write_docs(docs, dest)
     if cache is not None:
         cache.set_all(docs)
@@ -55,6 +60,53 @@ def _export(cfg: Config, store: Store, cache: LiveCache | None, *, push: bool) -
         log.info("git %s", result)
     except PublishError as exc:
         log.error("git publish failed: %s", exc)
+
+
+def _poll_sewage(cfg: Config, store: Store, cache: LiveCache | None, source: SewageSource) -> None:
+    """Read Hubitat sewage devices, store events, refresh sewage.json in memory.
+
+    Failures never raise into the H66 poll. A failed read leaves the last
+    good snapshot in place.
+    """
+    if not cfg.sewage.enabled:
+        return
+    try:
+        reading = source.collect()
+        if reading is None:
+            return
+        incoming = events_from_reading(reading)
+        if incoming:
+            store.merge_sewage_events(incoming)
+        incoming_rules = []
+        for snap in reading.devices.values():
+            incoming_rules.extend(getattr(snap, "rule_events", None) or [])
+        if incoming_rules:
+            store.merge_sewage_rule_events(incoming_rules)
+        now = datetime.now(timezone.utc)
+        window_start = now - timedelta(hours=max(cfg.sewage.history_hours, 48) + 6)
+        stored = store.sewage_events_since(window_start)
+        events = merge_events(stored, incoming)
+        rule_events = merge_rule_events(store.sewage_rule_events_since(window_start), incoming_rules)
+        previous = store.get_sewage_snapshot()
+        any_ok = any(snap.ok for snap in reading.devices.values())
+        if not any_ok and previous:
+            log.warning("sewage Hubitat read failed; keeping the last snapshot")
+            return
+        doc = snapshot_from_reading(reading, events, cfg.sewage, now=now, sample_data=False, rule_events=rule_events)
+        store.set_sewage_snapshot(doc)
+        store.prune_sewage_events(now - timedelta(hours=72))
+        # Live dashboard reads the in-memory copy; disk is updated on export.
+        if cache is not None:
+            cache.set("sewage.json", doc)
+        log.info(
+            "sewage water %s, valve %s%s, compressor %s",
+            (doc.get("water") or {}).get("level") or "unknown",
+            (doc.get("valve") or {}).get("position") or "unknown",
+            " (moving)" if (doc.get("valve") or {}).get("moving") else "",
+            "running" if (doc.get("compressor") or {}).get("running") else "off",
+        )
+    except Exception as exc:  # noqa: BLE001
+        log.error("sewage poll failed: %s", exc)
 
 
 def _update_live(cfg: Config, store: Store, cache: LiveCache, sample: Sample, new_events: bool) -> None:
@@ -88,15 +140,16 @@ def run(cfg: Config, *, once: bool, push: bool) -> int:
         cache = LiveCache(cfg.poll_interval_seconds)
         try:
             if store.latest() is not None:
-                cache.set_all(
-                    build_all(
-                        store,
-                        commissioned_year=cfg.commissioned_year,
-                        timezone_name=cfg.timezone,
-                        sample_data=False,
-                        now=datetime.now(timezone.utc),
-                    )
+                docs = build_all(
+                    store,
+                    commissioned_year=cfg.commissioned_year,
+                    timezone_name=cfg.timezone,
+                    sample_data=False,
+                    now=datetime.now(timezone.utc),
                 )
+                if not cfg.sewage.enabled and store.get_sewage_snapshot() is None:
+                    docs.pop("sewage.json", None)
+                cache.set_all(docs)
             server = start_server(
                 cfg.repo_path / "docs", cache, bind=cfg.local_server_bind, port=cfg.local_server_port
             )
@@ -128,6 +181,13 @@ def run(cfg: Config, *, once: bool, push: bool) -> int:
     grid_source = GridSource(cfg.grid)
     if cfg.grid.enabled:
         log.info("live grid draw is on (Smappee %s, timeout %s s)", cfg.grid.url, cfg.grid.timeout_seconds)
+    sewage_source = SewageSource(cfg.sewage)
+    if cfg.sewage.enabled:
+        log.info(
+            "sewage plant polling is on (Hubitat %s, devices %s, read-only)",
+            cfg.sewage.hubitat_url,
+            ",".join(str(item) for item in cfg.sewage.device_ids),
+        )
     next_poll = time.monotonic()
     next_export = time.monotonic()
     next_thin = time.monotonic()
@@ -135,6 +195,7 @@ def run(cfg: Config, *, once: bool, push: bool) -> int:
         while True:
             stored = False
             grid_source.begin()  # runs beside the H66 read; failures only leave the value empty
+            sewage_source.begin()
             try:
                 html = fetch_home(cfg.h66_url, cfg.timeout_seconds)
                 parsed = parse_html(html)
@@ -161,6 +222,7 @@ def run(cfg: Config, *, once: bool, push: bool) -> int:
                         _update_live(cfg, store, cache, sample, bool(events))
                     except Exception as exc:  # noqa: BLE001
                         log.error("live update failed: %s", exc)
+                _poll_sewage(cfg, store, cache, sewage_source)
                 if pusher is not None:
                     pusher.submit(values_from_sample(sample))
                 if boost is not None:
@@ -177,6 +239,9 @@ def run(cfg: Config, *, once: bool, push: bool) -> int:
                 log.error("poll failed: %s", exc)
                 if once:
                     return 1
+            if not stored:
+                # Still try sewage even if the H66 read failed, so the plant view stays current.
+                _poll_sewage(cfg, store, cache, sewage_source)
 
             due = once or time.monotonic() >= next_export
             if stored and due:
@@ -207,6 +272,7 @@ def run(cfg: Config, *, once: bool, push: bool) -> int:
             time.sleep(delay)
     finally:
         grid_source.close()
+        sewage_source.close()
         if server is not None:
             server.shutdown()
             server.server_close()

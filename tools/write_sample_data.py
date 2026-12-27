@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT))
 
 from poller.export import export_all
 from poller.model import Register, Sample, Status
+from poller.sewage import sample_doc
 from poller.store import Store
 
 END = datetime(2026, 12, 9, 11, 15, 54, tzinfo=timezone.utc)
@@ -375,6 +376,8 @@ def main() -> None:
             now=END,
         )
         store.close()
+    sewage = sample_doc(now=END, position="pumping")
+    (dest / "sewage.json").write_text(json.dumps(sewage, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     latest = json.loads((dest / "latest.json").read_text(encoding="utf-8"))
     by_id = {row["id"]: row["value"] for row in latest["readings"]}
     assert by_id["0001"] == 28.7, by_id["0001"]
@@ -398,6 +401,7 @@ def main() -> None:
         "events.json",
         "alarms.json",
         "lifetime.json",
+        "sewage.json",
     ):
         path = dest / name
         text = path.read_text(encoding="utf-8")

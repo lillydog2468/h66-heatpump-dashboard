@@ -20,6 +20,7 @@ from poller.registers import (
     label_for,
 )
 from poller.runs import build_runs
+from poller.sewage import unavailable_doc
 from poller.store import Store
 
 PUBLISHED_FILES = (
@@ -31,6 +32,7 @@ PUBLISHED_FILES = (
     "alarms.json",
     "lifetime.json",
     "runs.json",
+    "sewage.json",
 )
 
 _COUNTER_KEYS = tuple(COUNTER_IDS.keys())
@@ -526,7 +528,17 @@ def build_all(
         now=end,
     )
     docs["runs.json"] = build_runs_doc(store, latest, sample_data=sample_data, timezone_name=timezone_name)
+    docs["sewage.json"] = build_sewage_doc(store, sample_data=sample_data, now=end)
     return docs
+
+
+def build_sewage_doc(store: Store, *, sample_data: bool, now: datetime) -> dict:
+    snapshot = store.get_sewage_snapshot()
+    if snapshot:
+        payload = dict(snapshot)
+        payload["sample"] = sample_data
+        return payload
+    return unavailable_doc(now=now, sample_data=sample_data)
 
 
 def build_runs_doc(store: Store, latest: Sample, *, sample_data: bool, timezone_name: str) -> dict:

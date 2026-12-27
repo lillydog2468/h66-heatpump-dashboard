@@ -47,9 +47,28 @@ CREATE TABLE IF NOT EXISTS meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS sewage_events (
+    ts TEXT NOT NULL,
+    device_id INTEGER NOT NULL,
+    value TEXT NOT NULL,
+    PRIMARY KEY (ts, device_id, value)
+);
+CREATE TABLE IF NOT EXISTS sewage_rule_events (
+    ts TEXT NOT NULL,
+    device_id INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    value TEXT NOT NULL,
+    produced_kind TEXT,
+    produced_id INTEGER,
+    produced_name TEXT,
+    triggered TEXT,
+    PRIMARY KEY (ts, device_id, name, value)
+);
 CREATE INDEX IF NOT EXISTS idx_runs_start ON runs(start);
 CREATE INDEX IF NOT EXISTS idx_samples_ts ON samples(ts);
 CREATE INDEX IF NOT EXISTS idx_events_kind_ts ON events(kind, ts);
+CREATE INDEX IF NOT EXISTS idx_sewage_events_ts ON sewage_events(ts);
+CREATE INDEX IF NOT EXISTS idx_sewage_rule_events_ts ON sewage_rule_events(ts);
 """
 
 
@@ -386,6 +405,80 @@ class Store:
         if row is None:
             return None
         return parse_iso(row["ts"])
+
+    # ---- sewage (Hubitat, read-only) -----------------------------------
+
+    def merge_sewage_events(self, events: list) -> int:
+        """Insert switch events. Duplicates are ignored. Returns how many were new."""
+        rows = []
+        for event in events:
+            rows.append((as_utc(event.ts).strftime(_TS_FORMAT), int(event.device_id), str(event.value)))
+        if not rows:
+            return 0
+        with self._db:
+            before = self._db.total_changes
+            self._db.executemany(
+                "INSERT OR IGNORE INTO sewage_events (ts, device_id, value) VALUES (?, ?, ?)",
+                rows,
+            )
+            return int(self._db.total_changes - before)
+
+    def sewage_events_since(self, since: datetime) -> list:
+        from poller.sewage import SwitchEvent
+
+        rows = self._db.execute(
+            "SELECT ts, device_id, value FROM sewage_events WHERE ts >= ? ORDER BY ts, device_id",
+            (since.strftime(_TS_FORMAT),),
+        ).fetchall()
+        return [SwitchEvent(ts=parse_iso(row["ts"]), device_id=int(row["device_id"]), value=row["value"]) for row in rows]
+
+    def prune_sewage_events(self, older_than: datetime) -> int:
+        cutoff = older_than.strftime(_TS_FORMAT)
+        with self._db:
+            cursor = self._db.execute("DELETE FROM sewage_events WHERE ts < ?", (cutoff,))
+            self._db.execute("DELETE FROM sewage_rule_events WHERE ts < ?", (cutoff,))
+        return int(cursor.rowcount or 0)
+
+    def merge_sewage_rule_events(self, events: list) -> int:
+        rows = [event.as_store_row() for event in events]
+        if not rows:
+            return 0
+        with self._db:
+            before = self._db.total_changes
+            self._db.executemany(
+                """
+                INSERT OR IGNORE INTO sewage_rule_events
+                    (ts, device_id, name, value, produced_kind, produced_id, produced_name, triggered)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                rows,
+            )
+            return int(self._db.total_changes - before)
+
+    def sewage_rule_events_since(self, since: datetime) -> list:
+        from poller.sewage_rules import rule_event_from_row
+
+        rows = self._db.execute(
+            """
+            SELECT ts, device_id, name, value, produced_kind, produced_id, produced_name, triggered
+            FROM sewage_rule_events WHERE ts >= ? ORDER BY ts, device_id, name
+            """,
+            (since.strftime(_TS_FORMAT),),
+        ).fetchall()
+        return [rule_event_from_row(row) for row in rows]
+
+    def set_sewage_snapshot(self, payload: dict) -> None:
+        self.set_meta("sewage_snapshot", json.dumps(payload, separators=(",", ":")))
+
+    def get_sewage_snapshot(self) -> dict | None:
+        raw = self.get_meta("sewage_snapshot")
+        if not raw:
+            return None
+        try:
+            data = json.loads(raw)
+        except json.JSONDecodeError:
+            return None
+        return data if isinstance(data, dict) else None
 
 
 def _run_from_row(row) -> Run:

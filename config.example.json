@@ -58,5 +58,17 @@
     "enabled": false,
     "url": "http://SMAPPEE-HOST",
     "timeout_seconds": 3
+  },
+  "sewage": {
+    "enabled": false,
+    "hubitat_url": "http://HUBITAT-HOST",
+    "timeout_seconds": 3,
+    "float_device_id": 375,
+    "compressor_device_id": 488,
+    "agitation_device_id": 463,
+    "aeration_valve_device_id": 421,
+    "pumping_valve_device_id": 461,
+    "long_run_hours": 12,
+    "history_hours": 48
   }
 }

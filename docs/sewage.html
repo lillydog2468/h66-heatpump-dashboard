@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f3efe7">
+  <title>Sewage · Heat pump</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the sewage plant</a>
+  <header class="top">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Garden sewage plant</p>
+        <h1>Sewage</h1>
+        <p id="live-badge" class="live-badge static">Loading…</p>
+      </div>
+      <nav aria-label="Pages">
+        <a href="index.html">Dashboard</a>
+        <a href="sewage.html" aria-current="page">Sewage</a>
+        <a href="alarms.html">Alarms</a>
+        <a href="lifetime.html">Lifetime</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    <div class="wrap">
+      <div class="explain">
+        <p>This page is a live view of the garden sewage plant. The float switch shows whether the water is high or low. The motorised valve sits on aeration or pumping, and the compressor plug shows whether air is being blown through the plant.</p>
+        <p>The page is read-only. It cannot move a valve, start the compressor, or change any Hubitat device.</p>
+      </div>
+      <div id="app" class="section">
+        <p class="quiet">Loading the sewage plant…</p>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>Read-only. This page cannot change the sewage plant or the heat pump.</p>
+    </div>
+  </footer>
+  <noscript><p class="wrap">This page needs JavaScript to load the sewage readings.</p></noscript>
+  <script src="js/format.js"></script>
+  <script src="js/sewage.js"></script>
+</body>
+</html>

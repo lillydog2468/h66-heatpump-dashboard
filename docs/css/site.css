@@ -569,3 +569,142 @@ footer p { margin: 0; }
 }
 .card.grid-card.stale .value { color: var(--muted); }
 .chart[hidden] { display: none; }
+
+/* Garden sewage plant */
+.banner.fault {
+  background: var(--red-soft);
+  border-color: #e4b8bd;
+  color: var(--red);
+}
+.sewage-plant {
+  padding: 10px 10px 12px;
+  overflow: hidden;
+}
+.sewage-svg {
+  display: block;
+  width: min(100%, 520px);
+  margin: 0 auto;
+  height: auto;
+}
+.sewage-svg .svg-kicker {
+  fill: var(--muted);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-family: var(--sans);
+}
+.sewage-svg .svg-value {
+  fill: var(--ink);
+  font-size: 22px;
+  font-weight: 650;
+  font-family: var(--sans);
+}
+.sewage-svg .svg-value.ok { fill: var(--green); }
+.sewage-svg .svg-detail {
+  fill: var(--muted);
+  font-size: 15px;
+  font-family: var(--sans);
+}
+.sewage-svg .svg-float-label {
+  fill: #f7fbff;
+  font-size: 15px;
+  font-weight: 650;
+  font-family: var(--sans);
+}
+.sewage-svg .svg-moving {
+  fill: var(--gold);
+  font-size: 16px;
+  font-weight: 700;
+  font-family: var(--sans);
+}
+.sewage-pipe {
+  fill: none;
+  stroke: #b7c6ce;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sewage-pipe.air { stroke: #8ec4cc; }
+.sewage-pipe.pump { stroke: #6fa0c4; }
+.sewage-airflow, .sewage-flow {
+  fill: none;
+  stroke: #1a6874;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 8 10;
+  animation: sewage-dash 1s linear infinite;
+}
+.sewage-flow { stroke: #1e4f78; }
+.sewage-fan {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sewage-spin 1.1s linear infinite;
+}
+.sewage-bubble {
+  fill: #f7fbff;
+  opacity: 0.85;
+  animation: sewage-rise 2.4s ease-in infinite;
+}
+.sewage-water { transition: y 0.6s ease, height 0.6s ease; }
+.warn-badge {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+.sewage-timeline li.kind-water_high span { color: var(--copper); }
+.sewage-timeline li.kind-valve_pumping span { color: var(--blue); }
+.sewage-timeline li.kind-valve_aeration span { color: var(--teal); }
+.banner.rule-now { background: #eef4f7; border-color: #c5d5de; }
+.rule-feed { list-style: none; margin: 0; padding: 4px 12px 8px; }
+.rule-feed li { padding: 12px 0; border-top: 1px solid var(--line); }
+.rule-feed li:first-child { border-top: 0; }
+.rule-feed-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.rule-badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 2px 10px;
+  background: #e7eef3;
+  color: var(--blue);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+.rule-feed time { color: var(--muted); white-space: nowrap; }
+.rule-summary { margin: 6px 0 0; }
+.rules-guide { padding: 12px 14px 8px; }
+.rules-guide summary { font-weight: 650; }
+.rule-guide-item { margin-top: 12px; }
+.rule-guide-item h3 {
+  margin: 0 0 4px;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+}
+.rule-guide-item p { margin: 0; color: var(--muted); }
+@keyframes sewage-spin { to { transform: rotate(360deg); } }
+@keyframes sewage-dash { to { stroke-dashoffset: -36; } }
+@keyframes sewage-rise {
+  0% { transform: translateY(18px); opacity: 0; }
+  25% { opacity: 0.9; }
+  100% { transform: translateY(-46px); opacity: 0; }
+}
+@media (max-width: 640px) {
+  .sewage-svg { width: 100%; }
+  .sewage-svg .svg-kicker { font-size: 16px; }
+  .sewage-svg .svg-value { font-size: 24px; }
+  .sewage-svg .svg-detail,
+  .sewage-svg .svg-float-label { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sewage-fan, .sewage-airflow, .sewage-flow, .sewage-bubble { animation: none; }
+  .sewage-water { transition: none; }
+}

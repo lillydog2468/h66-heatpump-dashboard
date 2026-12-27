@@ -1,0 +1,539 @@
+{
+  "schema": 1,
+  "sample": true,
+  "available": true,
+  "updated": "2026-12-27T09:26:02Z",
+  "partial": false,
+  "water": {
+    "level": "high",
+    "switch": "on",
+    "since": "2026-12-27T09:25:40Z",
+    "duration_seconds": 22
+  },
+  "valve": {
+    "position": "pumping",
+    "since": "2026-12-27T09:25:51Z",
+    "moving": false,
+    "aeration_relay": "off",
+    "pumping_relay": "off",
+    "aeration_device_id": 421,
+    "pumping_device_id": 461
+  },
+  "compressor": {
+    "state": "running",
+    "running": true,
+    "switch": "on",
+    "since": "2026-12-27T05:36:50Z",
+    "run_seconds": 13752,
+    "long_run": false,
+    "long_run_hours": 12
+  },
+  "agitation": {
+    "active": false,
+    "switch": "off",
+    "since": "2026-12-27T09:25:50Z"
+  },
+  "warnings": {
+    "valve_conflict": false,
+    "compressor_long_run": false,
+    "items": []
+  },
+  "last_pump_down": {
+    "start": "2026-12-27T03:50:02Z",
+    "end": "2026-12-27T04:38:02Z",
+    "duration_seconds": 2880,
+    "completed": true
+  },
+  "timeline": [
+    {
+      "t": "2026-12-25T10:26:02Z",
+      "kind": "water_low",
+      "summary": "Water level went low"
+    },
+    {
+      "t": "2026-12-25T10:32:02Z",
+      "kind": "valve_aeration",
+      "summary": "Valve switched to aeration"
+    },
+    {
+      "t": "2026-12-25T10:38:02Z",
+      "kind": "agitation_start",
+      "summary": "Agitation cycle started"
+    },
+    {
+      "kind": "compressor_run",
+      "t": "2026-12-25T10:38:02Z",
+      "start": "2026-12-25T10:38:02Z",
+      "stop": "2026-12-25T12:47:02Z",
+      "duration_seconds": 7740,
+      "running": false,
+      "start_seen": true,
+      "summary": "Compressor ran for 2 h 9 min"
+    },
+    {
+      "t": "2026-12-25T11:56:02Z",
+      "kind": "water_high",
+      "summary": "Water level went high"
+    },
+    {
+      "t": "2026-12-25T11:59:02Z",
+      "kind": "agitation_stop",
+      "summary": "Agitation cycle ended"
+    },
+    {
+      "t": "2026-12-25T12:32:02Z",
+      "kind": "valve_pumping",
+      "summary": "Valve switched to pumping (container 1 to container 2)"
+    },
+    {
+      "t": "2026-12-25T12:44:02Z",
+      "kind": "water_low",
+      "summary": "Water level went low"
+    },
+    {
+      "t": "2026-12-25T13:38:02Z",
+      "kind": "valve_aeration",
+      "summary": "Valve switched to aeration"
+    },
+    {
+      "t": "2026-12-25T13:41:02Z",
+      "kind": "agitation_start",
+      "summary": "Agitation cycle started"
+    },
+    {
+      "kind": "compressor_run",
+      "t": "2026-12-25T13:42:50Z",
+      "start": "2026-12-25T13:42:50Z",
+      "stop": "2026-12-25T21:05:02Z",
+      "duration_seconds": 26532,
+      "running": false,
+      "start_seen": true,
+      "summary": "Compressor ran for 7 h 22 min"
+    },
+    {
+      "t": "2026-12-25T20:14:02Z",
+      "kind": "water_high",
+      "summary": "Water level went high"
+    },
+    {
+      "t": "2026-12-25T20:17:02Z",
+      "kind": "agitation_stop",
+      "summary": "Agitation cycle ended"
+    },
+    {
+      "t": "2026-12-25T20:50:02Z",
+      "kind": "valve_pumping",
+      "summary": "Valve switched to pumping (container 1 to container 2)"
+    },
+    {
+      "t": "2026-12-25T21:02:02Z",
+      "kind": "water_low",
+      "summary": "Water level went low"
+    },
+    {
+      "t": "2026-12-25T21:56:02Z",
+      "kind": "valve_aeration",
+      "summary": "Valve switched to aeration"
+    },
+    {
+      "t": "2026-12-25T21:59:02Z",
+      "kind": "agitation_start",
+      "summary": "Agitation cycle started"
+    },
+    {
+      "kind": "compressor_run",
+      "t": "2026-12-25T22:00:50Z",
+      "start": "2026-12-25T22:00:50Z",
+      "stop": "2026-12-26T05:35:02Z",
+      "duration_seconds": 27252,
+      "running": false,
+      "start_seen": true,
+      "summary": "Compressor ran for 7 h 34 min"
+    },
+    {
+      "t": "2026-12-26T04:38:02Z",
+      "kind": "water_high",
+      "summary": "Water level went high"
+    },
+    {
+      "t": "2026-12-26T04:41:02Z",
+      "kind": "agitation_stop",
+      "summary": "Agitation cycle ended"
+    },
+    {
+      "t": "2026-12-26T05:20:02Z",
+      "kind": "valve_pumping",
+      "summary": "Valve switched to pumping (container 1 to container 2)"
+    },
+    {
+      "t": "2026-12-26T05:32:02Z",
+      "kind": "water_low",
+      "summary": "Water level went low"
+    },
+    {
+      "t": "2026-12-26T06:26:02Z",
+      "kind": "valve_aeration",
+      "summary": "Valve switched to aeration"
+    },
+    {
+      "t": "2026-12-26T06:29:02Z",
+      "kind": "agitation_start",
+      "summary": "Agitation cycle started"
+    },
+    {
+      "kind": "compressor_run",
+      "t": "2026-12-26T06:30:50Z",
+      "start": "2026-12-26T06:30:50Z",
+      "stop": "2026-12-26T13:53:02Z",
+      "duration_seconds": 26532,
+      "running": false,
+      "start_seen": true,
+      "summary": "Compressor ran for 7 h 22 min"
+    },
+    {
+      "t": "2026-12-26T13:02:02Z",
+      "kind": "water_high",
+      "summary": "Water level went high"
+    },
+    {
+      "t": "2026-12-26T13:05:02Z",
+      "kind": "agitation_stop",
+      "summary": "Agitation cycle ended"
+    },
+    {
+      "t": "2026-12-26T13:38:02Z",
+      "kind": "valve_pumping",
+      "summary": "Valve switched to pumping (container 1 to container 2)"
+    },
+    {
+      "t": "2026-12-26T13:50:02Z",
+      "kind": "water_low",
+      "summary": "Water level went low"
+    },
+    {
+      "t": "2026-12-26T14:44:02Z",
+      "kind": "valve_aeration",
+      "summary": "Valve switched to aeration"
+    },
+    {
+      "t": "2026-12-26T14:47:02Z",
+      "kind": "agitation_start",
+      "summary": "Agitation cycle started"
+    },
+    {
+      "kind": "compressor_run",
+      "t": "2026-12-26T14:48:50Z",
+      "start": "2026-12-26T14:48:50Z",
+      "stop": "2026-12-26T22:11:02Z",
+      "duration_seconds": 26532,
+      "running": false,
+      "start_seen": true,
+      "summary": "Compressor ran for 7 h 22 min"
+    },
+    {
+      "t": "2026-12-26T21:20:02Z",
+      "kind": "water_high",
+      "summary": "Water level went high"
+    },
+    {
+      "t": "2026-12-26T21:23:02Z",
+      "kind": "agitation_stop",
+      "summary": "Agitation cycle ended"
+    },
+    {
+      "t": "2026-12-26T21:56:02Z",
+      "kind": "valve_pumping",
+      "summary": "Valve switched to pumping (container 1 to container 2)"
+    },
+    {
+      "t": "2026-12-26T22:08:02Z",
+      "kind": "water_low",
+      "summary": "Water level went low"
+    },
+    {
+      "t": "2026-12-26T23:02:02Z",
+      "kind": "valve_aeration",
+      "summary": "Valve switched to aeration"
+    },
+    {
+      "t": "2026-12-26T23:05:02Z",
+      "kind": "agitation_start",
+      "summary": "Agitation cycle started"
+    },
+    {
+      "kind": "compressor_run",
+      "t": "2026-12-26T23:06:50Z",
+      "start": "2026-12-26T23:06:50Z",
+      "stop": "2026-12-27T04:41:02Z",
+      "duration_seconds": 20052,
+      "running": false,
+      "start_seen": true,
+      "summary": "Compressor ran for 5 h 34 min"
+    },
+    {
+      "t": "2026-12-27T03:50:02Z",
+      "kind": "water_high",
+      "summary": "Water level went high"
+    },
+    {
+      "t": "2026-12-27T03:53:02Z",
+      "kind": "agitation_stop",
+      "summary": "Agitation cycle ended"
+    },
+    {
+      "t": "2026-12-27T04:26:02Z",
+      "kind": "valve_pumping",
+      "summary": "Valve switched to pumping (container 1 to container 2)"
+    },
+    {
+      "t": "2026-12-27T04:38:02Z",
+      "kind": "water_low",
+      "summary": "Water level went low"
+    },
+    {
+      "t": "2026-12-27T05:32:02Z",
+      "kind": "valve_aeration",
+      "summary": "Valve switched to aeration"
+    },
+    {
+      "t": "2026-12-27T05:35:02Z",
+      "kind": "agitation_start",
+      "summary": "Agitation cycle started"
+    },
+    {
+      "kind": "compressor_run",
+      "t": "2026-12-27T05:36:50Z",
+      "start": "2026-12-27T05:36:50Z",
+      "stop": null,
+      "duration_seconds": 13752,
+      "running": true,
+      "start_seen": true,
+      "summary": "Compressor running for 3 h 49 min"
+    },
+    {
+      "t": "2026-12-27T09:25:40Z",
+      "kind": "water_high",
+      "summary": "Water level went high"
+    },
+    {
+      "t": "2026-12-27T09:25:50Z",
+      "kind": "agitation_stop",
+      "summary": "Agitation cycle ended"
+    },
+    {
+      "t": "2026-12-27T09:25:51Z",
+      "kind": "valve_pumping",
+      "summary": "Valve switched to pumping (container 1 to container 2)"
+    }
+  ],
+  "history_hours": 48,
+  "rule_activity": [
+    {
+      "t": "2026-12-27T09:25:50Z",
+      "rule_id": 790,
+      "rule_name": "Float high/low",
+      "badge": "Rule 790 · Float high/low",
+      "summary": "Water rose to High (held for 10 s) — cancelled agitation, switched the valve to Pumping, turned the compressor on.",
+      "source": "rule",
+      "devices": [
+        461,
+        463,
+        488
+      ]
+    },
+    {
+      "t": "2026-12-27T09:25:40Z",
+      "rule_id": 790,
+      "rule_name": "Float high/low",
+      "badge": "Rule 790 · Float high/low",
+      "summary": "The float switch reported that the water rose to High, which can trigger Rule 790 · Float high/low.",
+      "source": "rule",
+      "devices": [
+        375
+      ]
+    },
+    {
+      "t": "2026-12-27T05:32:02Z",
+      "rule_id": 789,
+      "rule_name": "Agitation run",
+      "badge": "Rule 789 · Agitation run",
+      "summary": "Aeration run started — pulsed the valve to Aeration and ran the compressor.",
+      "source": "rule",
+      "devices": [
+        421,
+        463,
+        488
+      ]
+    },
+    {
+      "t": "2026-12-27T04:38:12Z",
+      "rule_id": 790,
+      "rule_name": "Float high/low",
+      "badge": "Rule 790 · Float high/low",
+      "summary": "Water dropped to Low (held for 10 s) — switched the plant back to aeration or standby.",
+      "source": "rule",
+      "devices": [
+        421
+      ]
+    },
+    {
+      "t": "2026-12-27T04:38:02Z",
+      "rule_id": 790,
+      "rule_name": "Float high/low",
+      "badge": "Rule 790 · Float high/low",
+      "summary": "The float switch reported that the water dropped to Low, which can trigger Rule 790 · Float high/low.",
+      "source": "rule",
+      "devices": [
+        375
+      ]
+    },
+    {
+      "t": "2026-12-27T04:26:02Z",
+      "rule_id": 790,
+      "rule_name": "Float high/low",
+      "badge": "Rule 790 · Float high/low",
+      "summary": "Water rose to High (held for 10 s) — switched the valve to Pumping, turned the compressor on.",
+      "source": "rule",
+      "devices": [
+        461,
+        488
+      ]
+    },
+    {
+      "t": "2026-12-27T03:50:12Z",
+      "rule_id": 790,
+      "rule_name": "Float high/low",
+      "badge": "Rule 790 · Float high/low",
+      "summary": "Water rose to High (held for 10 s) — cancelled agitation.",
+      "source": "rule",
+      "devices": [
+        463
+      ]
+    },
+    {
+      "t": "2026-12-27T03:50:02Z",
+      "rule_id": 790,
+      "rule_name": "Float high/low",
+      "badge": "Rule 790 · Float high/low",
+      "summary": "The float switch reported that the water rose to High, which can trigger Rule 790 · Float high/low.",
+      "source": "rule",
+      "devices": [
+        375
+      ]
+    },
+    {
+      "t": "2026-12-27T01:02:02Z",
+      "rule_id": null,
+      "rule_name": null,
+      "badge": "Manual / device",
+      "summary": "Manual or external action turned the valve to Pumping.",
+      "source": "manual",
+      "devices": [
+        461
+      ]
+    },
+    {
+      "t": "2026-12-26T21:02:02Z",
+      "rule_id": 795,
+      "rule_name": "Pump after 8 h float low",
+      "badge": "Rule 795 · Pump after 8 h float low",
+      "summary": "The float had stayed low for 8 hours, so a pumping cycle was started.",
+      "source": "rule",
+      "devices": [
+        461
+      ]
+    },
+    {
+      "t": "2026-12-26T14:56:02Z",
+      "rule_id": 792,
+      "rule_name": "Stuck-high alert",
+      "badge": "Rule 792 · Stuck-high alert",
+      "summary": "The float switch reported that the water rose to High, which can trigger Rule 792 · Stuck-high alert.",
+      "source": "rule",
+      "devices": [
+        375
+      ]
+    },
+    {
+      "t": "2026-12-26T13:02:02Z",
+      "rule_id": 795,
+      "rule_name": "Pump after 8 h float low",
+      "badge": "Rule 795 · Pump after 8 h float low",
+      "summary": "The float switch reported that the water dropped to Low, which can trigger Rule 795 · Pump after 8 h float low.",
+      "source": "rule",
+      "devices": [
+        375
+      ]
+    },
+    {
+      "t": "2026-12-26T09:14:02Z",
+      "rule_id": 794,
+      "rule_name": "Daily 09:00 forced run",
+      "badge": "Rule 794 · Daily 09:00 forced run",
+      "summary": "Daily 09:00 scheduled run started a pumping cycle.",
+      "source": "rule",
+      "devices": [
+        461,
+        488
+      ]
+    }
+  ],
+  "rules_guide": [
+    {
+      "id": 790,
+      "name": "Float high/low",
+      "badge": "Rule 790 · Float high/low",
+      "summary": "When the water stays high for 10 seconds, this rule stops agitation, pulses the valve to Pumping (Sewage bubbles 2), and turns the compressor on. When the water stays low for 10 seconds, it switches the plant back to aeration or standby."
+    },
+    {
+      "id": 789,
+      "name": "Agitation run",
+      "badge": "Rule 789 · Agitation run",
+      "summary": "When Sewage agitation turns on, this rule pulses the valve to Aeration (Sewage bubbles 1) and runs the compressor for the set duration."
+    },
+    {
+      "id": 794,
+      "name": "Daily 09:00 forced run",
+      "badge": "Rule 794 · Daily 09:00 forced run",
+      "summary": "Every day at 09:00 this rule starts a forced pumping cycle, even if the float has not asked for one."
+    },
+    {
+      "id": 795,
+      "name": "Pump after 8 h float low",
+      "badge": "Rule 795 · Pump after 8 h float low",
+      "summary": "If the float has stayed low for 8 hours, this rule starts a pumping cycle so the tank does not sit idle too long."
+    },
+    {
+      "id": 783,
+      "name": "Valve interlock",
+      "badge": "Rule 783 · Valve interlock",
+      "summary": "Safety rule: Sewage bubbles 1 and Sewage bubbles 2 must never be on at the same time. If one valve pulses on, this rule checks that the other stays off."
+    },
+    {
+      "id": 784,
+      "name": "Valve interlock",
+      "badge": "Rule 784 · Valve interlock",
+      "summary": "The matching safety rule for the other valve actuator, so the two motorised valves cannot be driven together."
+    },
+    {
+      "id": 792,
+      "name": "Stuck-high alert",
+      "badge": "Rule 792 · Stuck-high alert",
+      "summary": "Alerts if the water level stays high for too long, which can mean a pump-down did not finish."
+    },
+    {
+      "id": 823,
+      "name": "3 h manual agitation cap",
+      "badge": "Rule 823 · 3 h manual agitation cap",
+      "summary": "Safety cap: if agitation was started by hand, this rule stops it after 3 hours."
+    }
+  ],
+  "rule_now": {
+    "summary": "The water is high, the valve is pumping, and the compressor is running. Last rule activity: Rule 790 · Float high/low at 2026-12-27T09:25:50Z. Water rose to High (held for 10 s) — cancelled agitation, switched the valve to Pumping, turned the compressor on.",
+    "rule_id": 790,
+    "rule_name": "Float high/low",
+    "badge": "Rule 790 · Float high/low",
+    "since": "2026-12-27T09:25:50Z",
+    "last_summary": "Water rose to High (held for 10 s) — cancelled agitation, switched the valve to Pumping, turned the compressor on."
+  }
+}
