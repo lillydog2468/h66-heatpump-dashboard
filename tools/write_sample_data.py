@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT))
 
 from poller.export import export_all
 from poller.model import Register, Sample, Status
+from poller.electricity import sample_doc as electricity_sample
 from poller.sewage import sample_doc
 from poller.store import Store
 
@@ -378,6 +379,8 @@ def main() -> None:
         store.close()
     sewage = sample_doc(now=END, position="pumping")
     (dest / "sewage.json").write_text(json.dumps(sewage, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    electricity = electricity_sample(now=END)
+    (dest / "electricity.json").write_text(json.dumps(electricity, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     latest = json.loads((dest / "latest.json").read_text(encoding="utf-8"))
     by_id = {row["id"]: row["value"] for row in latest["readings"]}
     assert by_id["0001"] == 28.7, by_id["0001"]
@@ -402,6 +405,7 @@ def main() -> None:
         "alarms.json",
         "lifetime.json",
         "sewage.json",
+        "electricity.json",
     ):
         path = dest / name
         text = path.read_text(encoding="utf-8")

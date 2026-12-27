@@ -6,9 +6,11 @@ import fcntl
 import logging
 import time
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 from poller.config import Config
-from poller.export import _point, build_all, build_events, build_alarms, build_latest, build_runs_doc, write_docs
+from poller.electricity import build_from_dir
+from poller.export import _dump, _point, build_all, build_events, build_alarms, build_latest, build_runs_doc, write_docs
 from poller.fetch import ReadOnlyError, fetch_home
 from poller.boost import BoostController, H66Writer
 from poller.grid import GridSource
@@ -28,26 +30,59 @@ THIN_EVERY_SECONDS = 3600
 THIN_KEEP_SECONDS = 90
 
 
+def _electricity_doc(cfg: Config) -> dict | None:
+    """Read the logger CSVs. Failures stay local; they never stop the H66 poll."""
+    if not cfg.electricity.enabled:
+        return None
+    try:
+        return build_from_dir(cfg.electricity.smappee_log_dir, now=datetime.now(timezone.utc), sample_data=False)
+    except Exception as exc:  # noqa: BLE001
+        log.error("electricity export failed: %s", exc)
+        return None
+
+
+def _write_electricity(cfg: Config, dest: Path, cache: LiveCache | None) -> dict | None:
+    doc = _electricity_doc(cfg)
+    if doc is None:
+        return None
+    _dump(dest / "electricity.json", doc)
+    if cache is not None:
+        cache.set("electricity.json", doc)
+    latest = (doc.get("now") or {}).get("total_w")
+    log.info(
+        "electricity %s, %s",
+        "available" if doc.get("available") else "no house readings",
+        f"{latest} W" if latest is not None else "n/a",
+    )
+    return doc
+
+
 def _export(cfg: Config, store: Store, cache: LiveCache | None, *, push: bool) -> None:
     """Build everything once, write it to docs/data, refresh the live cache, publish."""
+    dest = cfg.repo_path / "docs" / "data"
+    wrote_heatpump = False
     if store.latest() is None:
         log.info("nothing stored yet, so the published JSON was left as it is")
+    else:
+        docs = build_all(
+            store,
+            commissioned_year=cfg.commissioned_year,
+            timezone_name=cfg.timezone,
+            sample_data=False,
+            now=datetime.now(timezone.utc),
+        )
+        # Leave the preview sewage.json alone until the first real Hubitat read.
+        if not cfg.sewage.enabled and store.get_sewage_snapshot() is None:
+            docs.pop("sewage.json", None)
+        write_docs(docs, dest)
+        if cache is not None:
+            cache.set_all(docs)
+        log.info("wrote JSON in %s", dest)
+        wrote_heatpump = True
+    # Leave the preview electricity.json alone until logging is enabled.
+    wrote_electricity = _write_electricity(cfg, dest, cache) is not None
+    if not wrote_heatpump and not wrote_electricity:
         return
-    dest = cfg.repo_path / "docs" / "data"
-    docs = build_all(
-        store,
-        commissioned_year=cfg.commissioned_year,
-        timezone_name=cfg.timezone,
-        sample_data=False,
-        now=datetime.now(timezone.utc),
-    )
-    # Leave the preview sewage.json alone until the first real Hubitat read.
-    if not cfg.sewage.enabled and store.get_sewage_snapshot() is None:
-        docs.pop("sewage.json", None)
-    write_docs(docs, dest)
-    if cache is not None:
-        cache.set_all(docs)
-    log.info("wrote JSON in %s", dest)
     if not push or not cfg.git_push:
         return
     try:
@@ -56,6 +91,7 @@ def _export(cfg: Config, store: Store, cache: LiveCache | None, *, push: bool) -
             remote=cfg.git_remote,
             branch=cfg.git_branch,
             push=True,
+            include_electricity=bool(cfg.electricity.enabled and cfg.electricity.publish_public),
         )
         log.info("git %s", result)
     except PublishError as exc:
@@ -150,6 +186,10 @@ def run(cfg: Config, *, once: bool, push: bool) -> int:
                 if not cfg.sewage.enabled and store.get_sewage_snapshot() is None:
                     docs.pop("sewage.json", None)
                 cache.set_all(docs)
+            if cfg.electricity.enabled:
+                electricity = _electricity_doc(cfg)
+                if electricity is not None:
+                    cache.set("electricity.json", electricity)
             server = start_server(
                 cfg.repo_path / "docs", cache, bind=cfg.local_server_bind, port=cfg.local_server_port
             )
@@ -181,6 +221,12 @@ def run(cfg: Config, *, once: bool, push: bool) -> int:
     grid_source = GridSource(cfg.grid)
     if cfg.grid.enabled:
         log.info("live grid draw is on (Smappee %s, timeout %s s)", cfg.grid.url, cfg.grid.timeout_seconds)
+    if cfg.electricity.enabled:
+        log.info(
+            "whole-house electricity is on (logger %s, publish %s, read-only)",
+            cfg.electricity.smappee_log_dir,
+            "public" if cfg.electricity.publish_public else "local only",
+        )
     sewage_source = SewageSource(cfg.sewage)
     if cfg.sewage.enabled:
         log.info(
@@ -223,6 +269,10 @@ def run(cfg: Config, *, once: bool, push: bool) -> int:
                     except Exception as exc:  # noqa: BLE001
                         log.error("live update failed: %s", exc)
                 _poll_sewage(cfg, store, cache, sewage_source)
+                if cache is not None and cfg.electricity.enabled:
+                    electricity = _electricity_doc(cfg)
+                    if electricity is not None:
+                        cache.set("electricity.json", electricity)
                 if pusher is not None:
                     pusher.submit(values_from_sample(sample))
                 if boost is not None:
@@ -244,7 +294,7 @@ def run(cfg: Config, *, once: bool, push: bool) -> int:
                 _poll_sewage(cfg, store, cache, sewage_source)
 
             due = once or time.monotonic() >= next_export
-            if stored and due:
+            if (stored or cfg.electricity.enabled) and due:
                 try:
                     _export(cfg, store, cache, push=push)
                 except Exception as exc:  # noqa: BLE001

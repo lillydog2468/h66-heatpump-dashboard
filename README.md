@@ -33,6 +33,7 @@ The poller is Python 3 from the standard library only. It does not need pip pack
 - A log of setpoint changes and of hot-water boost start and end.
 - How old the published reading is. A live reading older than 20 minutes is marked stale.
 - The garden sewage plant, on its own Sewage tab: water level, valve position, compressor, and the last 48 hours of cycles.
+- Whole-house electricity, on its own tab: Smappee power, ČEZ D56d cheap and expensive costs, daily peaks, an EV supply ceiling, and the washing-machine plug.
 
 Sensors that read about −48 °C are not fitted and are hidden. Power and kilowatt-hours are hidden while they read 0, which they do until the H66 power counter is configured.
 
@@ -95,7 +96,7 @@ The example address in `config.example.json` is `192.0.2.65`, which is a documen
 | `poller/` | Read, parse, store, detect events, export JSON, git publish |
 | `tests/` | Parser, events, export privacy, read-only allowlist |
 | `docs/` | The GitHub Pages site |
-| `docs/data/` | `latest.json`, `series-24h.json`, `series-7d.json`, `series-30d.json`, `events.json`, `alarms.json`, `lifetime.json`, `runs.json`, `sewage.json` |
+| `docs/data/` | `latest.json`, `series-24h.json`, `series-7d.json`, `series-30d.json`, `events.json`, `alarms.json`, `lifetime.json`, `runs.json`, `sewage.json`, `electricity.json` |
 | `launchd/com.keith.h66poller.plist` | launchd template |
 | `config.example.json` | Copy to `config.json` and edit |
 | `data/h66.db` | Created on the Mac. Gitignored |
@@ -350,3 +351,29 @@ Config (in `config.json`, not committed). Off unless enabled. If `hubitat_url` i
 The poller stores the switch events in SQLite and publishes `docs/data/sewage.json`: the current snapshot plus a 48 hour timeline of float changes, valve switches, agitation, and compressor runs with durations. The last pump-down is the time from high water to low water. The same file also carries `rule_activity`, a plain-English feed of the Hubitat sewage rules as they fire, built from the `producedBy` and `triggered` fields on each event. Closely spaced `command-on` and `switch: on` rows from the same rule are collapsed into one entry. A Hubitat miss is logged and retried; it never stops the heat pump poll, and a failed read leaves the last good sewage JSON in place. If sewage polling is off, the published preview file is left as it is.
 
 The Hubitat address stays in `config.json`. It is not written into `sewage.json`.
+
+## Whole house electricity (read-only)
+
+The Whole house electricity tab reads the Smappee logger CSVs on the Mac. It never writes those files, and the browser never talks to a LAN address. The page reads `docs/data/electricity.json` only, so it works on the local Mac server and on GitHub Pages.
+
+| File | Columns |
+| --- | --- |
+| `smappee.csv` | `timestamp,L1,L2,L3,total` in watts, ISO-8601 with the Europe/Prague offset |
+| `washing_plug.csv` | `timestamp,switch,power_w,energy_kwh` from Hubitat device 498 |
+| `heatpump.csv` | provisional heat-pump monitor, same power columns as `smappee.csv`. May be stale or offline |
+
+Energy is each reading held until the next one. A house gap longer than 6 hours, or a washing-machine gap longer than 5 minutes, is left out of the totals and shown as a break in the chart. The last reading is not stretched to now once it is more than 10 minutes old.
+
+ČEZ D56d, Europe/Prague, VAT included: cheap NT 3.37 Kč/kWh, expensive VT 4.14 Kč/kWh. VT runs 07:15–08:15, 12:35–13:35, 19:15–20:15 and 22:35–24:00.
+
+Config (in `config.json`, not committed). Off unless enabled:
+
+```
+"electricity": {
+  "enabled": true,
+  "smappee_log_dir": "/Users/keithdudman/smappee_log",
+  "publish_public": true
+}
+```
+
+When `electricity.enabled` is true the poller writes `docs/data/electricity.json` for the local dashboard. The file is committed and pushed only when `publish_public` is also true. Heat pump documents still go through `public_doc()`, which keeps the live Smappee grid draw off the published heat pump JSON.
