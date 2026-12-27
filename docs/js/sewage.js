@@ -82,28 +82,56 @@ function plantSvg(doc) {
   const t1 = tankWater(water, 28, 318, 164, 168);
   const t2Level = pumping && water === "high" ? "high" : "low";
   const t2 = tankWater(t2Level, 248, 318, 164, 168);
-  const valveAngle = pumping ? 38 : aeration ? -38 : 0;
+  const valveAngle = pumping ? -16 : aeration ? -42 : 0;
   const flowPump = pumping && running && !moving;
   const flowAir = aeration && running && !moving;
   const bubbles = (aeration && (running || agitation.active) && !moving) || (agitation.active && aeration);
+  const lifting = flowPump;
 
   const bubbleMarks = bubbles
     ? [0, 1, 2, 3, 4]
         .map((i) => {
-          const cx = 58 + (i % 3) * 36;
+          const cx = 78 + (i % 3) * 22;
           const delay = (i * 0.35).toFixed(2);
-          return `<circle class="sewage-bubble" cx="${cx}" cy="${t1.waterY + 24}" r="${3 + (i % 3)}" style="animation-delay:${delay}s" />`;
+          return `<circle class="sewage-bubble" cx="${cx}" cy="${t1.waterY + 28}" r="${5 + (i % 3)}" style="animation-delay:${delay}s" />`;
         })
         .join("")
     : "";
 
-  const floatY = t1.waterY - 7;
-  const floatLabel = water === "high" ? "Float high" : water === "low" ? "Float low" : "Float";
+  const liftBubbles = lifting
+    ? [0, 1, 2]
+        .map((i) => {
+          const delay = (i * 0.28).toFixed(2);
+          return `<circle class="sewage-bubble" cx="168" cy="${t1.waterY + 36}" r="${3 + (i % 2)}" style="animation-delay:${delay}s" />`;
+        })
+        .join("")
+    : "";
+
+  const floatHigh = water === "high";
+  const floatLow = water === "low";
+  // 0deg hangs straight down. Negative tilt lifts the float up on the high water surface.
+  const floatTilt = floatHigh ? -62 : floatLow ? 0 : -28;
+  const floatPivotX = 46;
+  const floatPivotY = 334;
+  const floatNeckX = floatHigh ? 78 : floatLow ? 46 : 60;
+  const floatNeckY = floatHigh ? t1.waterY - 2 : floatLow ? t1.waterY + 2 : t1.waterY;
+  const floatLabel = floatHigh ? "Tilted up · High" : floatLow ? "Hanging down · Low" : "Float";
+  const floatClass = floatHigh ? "is-high" : floatLow ? "is-low" : "";
+  const modeDesc = pumping
+    ? "pumping air into the container 1 airlift, lifting water over into container 2"
+    : aeration
+      ? "aerating container 1 through the diffuser"
+      : "valve position unknown";
 
   return `
     <svg class="sewage-svg${running ? " is-running" : ""}${moving ? " is-moving" : ""}${conflict ? " is-fault" : ""}" viewBox="0 0 440 560" role="img" aria-labelledby="sewage-svg-title sewage-svg-desc">
       <title id="sewage-svg-title">Garden sewage plant</title>
-      <desc id="sewage-svg-desc">Water ${escapeHtml(waterLabel(water).toLowerCase())}, valve ${escapeHtml(valveLabel(valve.position).toLowerCase())}, compressor ${running ? "running" : "off"}.</desc>
+      <desc id="sewage-svg-desc">Water ${escapeHtml(waterLabel(water).toLowerCase())} in container 1, ${escapeHtml(modeDesc)}, compressor ${running ? "running" : "off"}.</desc>
+      <defs>
+        <marker id="sewage-water-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 Z" fill="#1e4f78"/>
+        </marker>
+      </defs>
       <rect x="0" y="0" width="440" height="560" rx="18" fill="#f7f1e6"/>
 
       <g class="sewage-compressor">
@@ -135,12 +163,15 @@ function plantSvg(doc) {
       <text x="252" y="156" class="svg-kicker">2-way valve</text>
       <text x="252" y="176" class="svg-value">${escapeHtml(moving ? "Moving…" : valveLabel(valve.position))}</text>
 
-      <path class="sewage-pipe ${flowAir ? "air" : ""}" d="M210 194 V248 H110 V318" />
-      <path class="sewage-pipe ${flowPump ? "pump" : ""}" d="M210 194 V248 H330 V318" />
-      ${flowAir ? '<path class="sewage-airflow" d="M210 200 V248 H110 V310" />' : ""}
-      ${flowPump ? '<path class="sewage-flow" d="M210 200 V248 H330 V310" />' : ""}
-      <text x="28" y="240" class="svg-detail">${aeration ? "Aeration" : "To aeration"}</text>
-      <text x="412" y="240" text-anchor="end" class="svg-detail">${pumping ? "Pumping" : "To pumping"}</text>
+      <path class="sewage-pipe ${flowAir ? "air" : ""}" d="M210 194 V236 H86 V430" />
+      <path class="sewage-pipe ${flowPump ? "air" : ""}" d="M210 194 V236 H168 V360" />
+      <path class="sewage-pipe ${lifting ? "pump" : ""}" d="M168 338 H248 V360" />
+      ${flowAir ? '<path class="sewage-airflow" d="M210 200 V236 H86 V422" />' : ""}
+      ${flowPump ? '<path class="sewage-airflow" d="M210 200 V236 H168 V352" />' : ""}
+      ${lifting ? '<path class="sewage-flow" d="M168 338 H240" marker-end="url(#sewage-water-arrow)" />' : ""}
+      <text x="28" y="222" class="svg-detail">${aeration ? "Air to diffuser" : "To diffuser"}</text>
+      <text x="188" y="222" class="svg-detail">${pumping ? "Air to airlift" : "To airlift"}</text>
+      ${lifting ? '<text x="220" y="328" text-anchor="middle" class="svg-detail">Water to 2</text>' : ""}
 
       <g class="sewage-tank">
         <rect x="28" y="318" width="164" height="168" rx="16" fill="#eef4f7" stroke="#c5d5de"/>
@@ -148,13 +179,24 @@ function plantSvg(doc) {
         <g clip-path="url(#tank1-clip)">
           <rect class="sewage-water" x="30" y="${t1.waterY}" width="160" height="${t1.waterH + 8}" fill="${t1.colour}" opacity="0.88"/>
           ${bubbleMarks}
+          ${liftBubbles}
         </g>
+        <rect class="sewage-airlift ${lifting ? "is-active" : ""}" x="158" y="332" width="20" height="138" rx="6"/>
+        <ellipse class="sewage-diffuser ${flowAir ? "is-active" : ""}" cx="86" cy="448" rx="26" ry="7"/>
         <rect x="28" y="318" width="164" height="168" rx="16" fill="none" stroke="#8aa4b3" stroke-width="2"/>
-        <line x1="52" y1="338" x2="52" y2="${floatY}" stroke="#5e574e" stroke-width="2"/>
-        <ellipse cx="52" cy="${floatY}" rx="12" ry="7" fill="${water === "high" ? "#b85c2c" : "#1c6b4a"}"/>
+        <g class="sewage-float ${floatClass}">
+          <circle cx="${floatPivotX}" cy="${floatPivotY}" r="4" fill="#5e574e"/>
+          <line class="sewage-float-cable" x1="${floatPivotX}" y1="${floatPivotY}" x2="${floatNeckX}" y2="${floatNeckY}" />
+          <g class="sewage-float-body" transform="translate(${floatNeckX} ${floatNeckY}) rotate(${floatTilt})">
+            <line x1="0" y1="0" x2="0" y2="12" stroke="#5e574e" stroke-width="2.4"/>
+            <ellipse cx="0" cy="28" rx="11" ry="16" fill="${floatHigh ? "#b85c2c" : "#1c6b4a"}" stroke="#3f342c" stroke-width="1.4"/>
+            <ellipse cx="-3" cy="23" rx="3" ry="4.2" fill="#fffdf9" opacity="0.5"/>
+          </g>
+        </g>
         <text x="118" y="340" text-anchor="middle" class="svg-kicker">Container 1</text>
         <text x="110" y="512" text-anchor="middle" class="svg-value">${escapeHtml(waterLabel(water))}</text>
-        <text x="110" y="${floatY + 22}" text-anchor="middle" class="svg-float-label">${escapeHtml(floatLabel)}</text>
+        <text x="110" y="532" text-anchor="middle" class="svg-detail">${escapeHtml(floatLabel)}</text>
+        <text x="168" y="468" text-anchor="middle" class="svg-float-label">Airlift</text>
       </g>
 
       <g class="sewage-tank">
@@ -182,11 +224,13 @@ function statusCards(doc) {
 
   const waterCard = el("article", { class: "card" + (water.level === "high" ? " hot" : water.level === "low" ? " ok" : "") });
   waterCard.append(
-    el("p", { class: "kicker", text: "Water level" }),
+    el("p", { class: "kicker", text: "Water level · container 1" }),
     el("p", { class: "value", text: waterLabel(water.level) }),
     el("p", {
       class: "detail",
-      text: water.since ? "For " + durationSince(water.since, water.duration_seconds) : "No float reading yet",
+      text: water.since
+        ? "Float switch in container 1 · for " + durationSince(water.since, water.duration_seconds)
+        : "No float reading yet from container 1",
     })
   );
   cards.append(waterCard);
@@ -201,9 +245,9 @@ function statusCards(doc) {
       class: "detail",
       text:
         (valve.position === "pumping"
-          ? "Pumping from container 1 to container 2"
+          ? "Air into the container 1 airlift, lifting water across into container 2"
           : valve.position === "aeration"
-            ? "Aeration and agitation"
+            ? "Air bubbling into container 1 only, with no transfer to container 2"
             : "Waiting for a valve pulse") +
         (valve.since ? " · last switched " + formatWhen(valve.since) : ""),
     })
@@ -249,7 +293,12 @@ function ruleNowBanner(doc) {
   const latest = (doc.rule_activity || [])[0];
   const banner = el("div", { class: "banner rule-now" });
   banner.append(el("strong", { text: "What the rules are doing. " }));
-  let text = "The water is " + water + ", the valve is " + mode + ", and the compressor is " + running + ".";
+  let text = "The water in container 1 is " + water + ", the valve is " + mode + ", and the compressor is " + running + ".";
+  if (!(doc.valve || {}).moving && (doc.valve || {}).position === "pumping") {
+    text += " Compressed air is going into the container 1 airlift, which lifts water across into container 2.";
+  } else if (!(doc.valve || {}).moving && (doc.valve || {}).position === "aeration") {
+    text += " Compressed air is bubbling into container 1 only, with no transfer to container 2.";
+  }
   if (latest) {
     text +=
       " Last driven by " +
@@ -320,6 +369,14 @@ function timelineList(doc) {
   items.forEach((item) => {
     const row = el("li", { class: "kind-" + (item.kind || "event") });
     let summary = item.summary || item.kind;
+    if (item.kind === "water_high") summary = "Water level in container 1 went high";
+    else if (item.kind === "water_low") summary = "Water level in container 1 went low";
+    else if (item.kind === "valve_pumping") {
+      summary = "Valve switched to pumping: air into the container 1 airlift, lifting water across into container 2";
+    } else if (item.kind === "valve_aeration") {
+      summary = "Valve switched to aeration: air bubbling into container 1 only, with no transfer to container 2";
+    } else if (item.kind === "agitation_start") summary = "Agitation cycle started in container 1";
+    else if (item.kind === "agitation_stop") summary = "Agitation cycle ended in container 1";
     if (item.kind === "compressor_run" && item.running) {
       summary = "Compressor running for " + durationSince(item.start, item.duration_seconds);
     }
@@ -386,7 +443,7 @@ function render(doc) {
   const mode = (doc.valve || {}).moving ? "moving" : valveLabel((doc.valve || {}).position).toLowerCase();
   const comp = (doc.compressor || {}).running ? "running" : "off";
   lead.textContent =
-    "The water is " + water + ". The valve is " + mode + ". The compressor is " + comp + ".";
+    "The water in container 1 is " + water + ". The valve is " + mode + ". The compressor is " + comp + ".";
   app.append(lead);
   app.append(statusCards(doc));
 
@@ -395,7 +452,7 @@ function render(doc) {
   figure.append(
     el("figcaption", {
       class: "caption",
-      text: "Container 1 holds the float switch. Pumping moves water to container 2. Aeration blows air through container 1.",
+      text: "Container 1 holds the float switch. In pumping mode the compressor blows air into the airlift in container 1, which lifts water across into container 2. In aeration mode the compressor bubbles air into container 1 only, with no transfer to container 2.",
     })
   );
   app.append(el("section", { class: "section" }, [el("div", { class: "section-head" }, [el("h2", { text: "Plant" })]), figure]));
@@ -403,11 +460,11 @@ function render(doc) {
   const relay = el("p", {
     class: "quiet",
     text:
-      "Actuator relays: aeration (421) " +
+      "Actuator relays: aeration / valve 1 (421) " +
       (((doc.valve || {}).aeration_relay) || "unknown") +
-      ", pumping (461) " +
+      " sends air into container 1 only, pumping / valve 2 (461) " +
       (((doc.valve || {}).pumping_relay) || "unknown") +
-      ". Agitation switch: " +
+      " sends air into the container 1 airlift. Agitation switch: " +
       ((doc.agitation || {}).active ? "on" : (doc.agitation || {}).switch === "off" ? "off" : "unknown") +
       ".",
   });
@@ -422,7 +479,7 @@ function render(doc) {
       el("div", { class: "section-head" }, [el("h2", { text: "Last 48 hours" })]),
       el("p", {
         class: "note",
-        text: "Float high and low, valve changes, agitation, and compressor runs, in " + PAGE_TZ_LABEL + ". The last pump-down is the time from high water to low water.",
+        text: "Container 1 float high and low, valve changes, agitation, and compressor runs, in " + PAGE_TZ_LABEL + ". The last pump-down is the time from high water to low water in container 1.",
       }),
       timelineList(doc),
     ])

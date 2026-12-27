@@ -19,10 +19,13 @@ from poller.export import PUBLISHED_FILES, export_all
 from poller.model import Sample
 from poller.parse import parse_html
 from poller.sewage import (
+    EVENTS_JSON_MAX_BYTES,
+    FULL_JSON_MAX_BYTES,
     DeviceSnapshot,
     SewageConfig,
     SewageReading,
     SwitchEvent,
+    fetch_device,
     fetch_reading,
     infer_valve_position,
     last_pump_down,
@@ -30,6 +33,7 @@ from poller.sewage import (
     parse_events_json,
     parse_full_json,
     parse_hubitat_date,
+    read_limit_for,
     sample_doc,
     snapshot_from_reading,
     unavailable_doc,
@@ -116,6 +120,17 @@ class ParseTests(unittest.TestCase):
         ]
         events = parse_events_json(payload, 421, timezone_name="UTC")
         self.assertEqual([(event.value, event.device_id) for event in events], [("on", 421), ("off", 421)])
+
+    def test_events_json_drops_noisy_electrical_telemetry(self) -> None:
+        payload = [
+            {"name": "power", "value": "812", "date": "2026-12-27T08:11:00Z"},
+            {"name": "voltage", "value": "231", "date": "2026-12-27T08:11:01Z"},
+            {"name": "amperage", "value": "3.5", "date": "2026-12-27T08:11:02Z"},
+            {"name": "energy", "value": "12.4", "date": "2026-12-27T08:11:03Z"},
+            {"name": "switch", "value": "on", "date": "2026-12-27T08:12:00Z"},
+        ]
+        events = parse_events_json(payload, 488, timezone_name="UTC")
+        self.assertEqual([(event.value, event.device_id) for event in events], [("on", 488)])
 
     def test_hubitat_dates(self) -> None:
         self.assertEqual(
@@ -269,6 +284,109 @@ class FetchTests(unittest.TestCase):
         self.assertTrue(reading.partial)
         self.assertIsNone(reading.switch(375))
 
+    def test_read_caps_keep_full_json_small_and_events_json_large(self) -> None:
+        self.assertEqual(read_limit_for("/device/fullJson/488"), FULL_JSON_MAX_BYTES)
+        self.assertEqual(FULL_JSON_MAX_BYTES, 256 * 1024)
+        self.assertEqual(read_limit_for("/device/eventsJson/488"), EVENTS_JSON_MAX_BYTES)
+        self.assertEqual(EVENTS_JSON_MAX_BYTES, 8 * 1024 * 1024)
+        self.assertGreater(EVENTS_JSON_MAX_BYTES, 512 * 1024)
+
+    def test_large_compressor_events_json_parses_switch_history(self) -> None:
+        """Matter plug 488 logs enough telemetry to overflow the old 256 KB cap."""
+        switch_on = datetime(2026, 12, 27, 8, 0, tzinfo=timezone.utc)
+        switch_off = datetime(2026, 12, 27, 8, 40, tzinfo=timezone.utc)
+        rows = [
+            {
+                "name": "switch",
+                "value": "on",
+                "date": "2026-12-27T08:00:00Z",
+                "deviceId": 488,
+            }
+        ]
+        noisy = ("power", "voltage", "amperage", "energy")
+        index = 0
+        while True:
+            name = noisy[index % len(noisy)]
+            rows.append(
+                {
+                    "name": name,
+                    "value": str(100 + (index % 50)),
+                    "unit": "W" if name == "power" else "",
+                    "date": f"2026-12-27T08:{(index // 60) % 60:02d}:{index % 60:02d}Z",
+                    "descriptionText": f"Sewage compressor plug {name} is {100 + (index % 50)}",
+                    "deviceId": 488,
+                    "isStateChange": True,
+                }
+            )
+            index += 1
+            if index > 20_000:
+                self.fail("could not build a >512 KB compressor eventsJson payload")
+            if index % 200 == 0 and len(json.dumps(rows, separators=(",", ":"))) > 600_000:
+                break
+        rows.append(
+            {
+                "name": "switch",
+                "value": "off",
+                "date": "2026-12-27T08:40:00Z",
+                "deviceId": 488,
+            }
+        )
+        events_body = json.dumps(rows, separators=(",", ":")).encode("utf-8")
+        self.assertGreater(len(events_body), 512 * 1024)
+        self.assertGreater(len(events_body), FULL_JSON_MAX_BYTES)
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_GET(self) -> None:  # noqa: N802
+                self.server.calls.append(("GET", self.path.split("?", 1)[0]))  # type: ignore[attr-defined]
+                if self.path.startswith("/device/fullJson/"):
+                    body = b'{"currentStates":[{"key":"switch","value":"off","date":"2026-12-27T08:40:00Z"}]}'
+                elif self.path.startswith("/device/eventsJson/488"):
+                    body = events_body
+                elif self.path.startswith("/device/eventsJson/"):
+                    body = b"[]"
+                else:
+                    self.send_response(404)
+                    self.end_headers()
+                    return
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+            def do_POST(self) -> None:  # noqa: N802
+                self.server.calls.append(("POST", self.path))  # type: ignore[attr-defined]
+                self.send_response(405)
+                self.end_headers()
+
+            def log_message(self, fmt: str, *args) -> None:
+                return
+
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        server.calls = []  # type: ignore[attr-defined]
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            cfg = SewageConfig(
+                enabled=True,
+                hubitat_url=f"http://127.0.0.1:{server.server_address[1]}",
+                timeout_seconds=5,
+                timezone="UTC",
+            )
+            snap = fetch_device(cfg, 488)
+            self.assertTrue(snap.ok)
+            self.assertEqual(snap.switch, "off")
+            self.assertEqual([(event.value, event.ts) for event in snap.events], [("on", switch_on), ("off", switch_off)])
+            self.assertTrue(all(event.device_id == 488 for event in snap.events))
+            self.assertEqual(len(snap.events), 2)
+            methods = {method for method, _path in server.calls}  # type: ignore[attr-defined]
+            self.assertEqual(methods, {"GET"})
+            paths = [path for _method, path in server.calls]  # type: ignore[attr-defined]
+            self.assertEqual(paths, ["/device/fullJson/488", "/device/eventsJson/488"])
+        finally:
+            server.shutdown()
+            server.server_close()
+
 
 class StoreAndExportTests(unittest.TestCase):
     def test_store_round_trip_and_export_includes_sewage(self) -> None:
@@ -327,6 +445,15 @@ class StoreAndExportTests(unittest.TestCase):
         self.assertEqual(len(pumping["rules_guide"]), 8)
         self.assertTrue(any(item["rule_id"] == 790 for item in pumping["rule_activity"]))
         self.assertIn("pumping", pumping["rule_now"]["summary"])
+        self.assertIn("container 1", pumping["rule_now"]["summary"])
+        self.assertIn("container 2", pumping["rule_now"]["summary"])
+        self.assertIn("container 1 only", aeration["rule_now"]["summary"])
+        pumping_summaries = " ".join(item["summary"] for item in pumping["timeline"] + pumping["rule_activity"] + pumping["rules_guide"])
+        aeration_summaries = " ".join(item["summary"] for item in aeration["timeline"] + aeration["rule_activity"] + aeration["rules_guide"])
+        self.assertIn("container 1 airlift", pumping_summaries)
+        self.assertIn("container 2", pumping_summaries)
+        self.assertIn("container 1 only", aeration_summaries)
+        self.assertNotIn("into container 2", aeration["rules_guide"][1]["summary"].replace("no transfer to container 2", ""))
 
     def test_unavailable_doc_is_safe_for_the_site(self) -> None:
         doc = unavailable_doc(now=NOW, sample_data=True)
@@ -429,6 +556,8 @@ class RuleParseTests(unittest.TestCase):
         feed = build_rule_activity(parse_rule_events(payload, 461), now=NOW)
         self.assertEqual(len(feed), 1)
         self.assertIn("Manual or external action turned the valve to Pumping", feed[0]["summary"])
+        self.assertIn("container 1 airlift", feed[0]["summary"])
+        self.assertIn("container 2", feed[0]["summary"])
         self.assertEqual(feed[0]["badge"], "Manual / device")
 
 

@@ -49,6 +49,12 @@ LONG_RUN_SECONDS = DEFAULT_LONG_RUN_HOURS * 3600
 
 FULL_JSON_PATH = "/device/fullJson/"
 EVENTS_JSON_PATH = "/device/eventsJson/"
+# fullJson is current state only. eventsJson for a Matter plug can be several
+# megabytes because Hubitat stores every power/voltage/amperage/energy sample.
+# /device/eventsJson/<id> has no query parameter to shrink that log.
+FULL_JSON_MAX_BYTES = 256 * 1024
+EVENTS_JSON_MAX_BYTES = 8 * 1024 * 1024
+_NOISY_EVENT_NAMES = frozenset({"power", "voltage", "amperage", "energy", "current"})
 
 _ON = frozenset({"on", "open", "true", "1"})
 _OFF = frozenset({"off", "closed", "false", "0"})
@@ -279,6 +285,8 @@ def parse_events_json(payload, device_id: int, *, timezone_name: str = "UTC") ->
         if not isinstance(item, dict):
             continue
         name = str(item.get("name") or item.get("attribute") or "").strip().lower()
+        if name in _NOISY_EVENT_NAMES:
+            continue
         value = parse_switch_value(item.get("value"))
         if value is None:
             continue
@@ -294,6 +302,13 @@ def parse_events_json(payload, device_id: int, *, timezone_name: str = "UTC") ->
     return found
 
 
+def read_limit_for(path: str) -> int:
+    """Byte cap for one Hubitat GET. eventsJson is large; fullJson stays small."""
+    if path.startswith(EVENTS_JSON_PATH):
+        return EVENTS_JSON_MAX_BYTES
+    return FULL_JSON_MAX_BYTES
+
+
 def make_getter(cfg: SewageConfig) -> Getter:
     """GET a Hubitat path. Never logs a token; these local endpoints use none."""
 
@@ -304,8 +319,13 @@ def make_getter(cfg: SewageConfig) -> Getter:
             method="GET",
             headers={"User-Agent": "h66-poller-sewage/1.0", "Accept": "application/json"},
         )
+        limit = read_limit_for(path)
         with urllib.request.urlopen(request, timeout=timeout) as response:  # noqa: S310
-            return response.status, response.read(262144).decode("utf-8", errors="replace")
+            raw = response.read(limit + 1)
+            if len(raw) > limit:
+                log.warning("sewage read %s exceeded the %s byte cap", path, limit)
+                return response.status, ""
+            return response.status, raw.decode("utf-8", errors="replace")
 
     return get
 
@@ -336,6 +356,9 @@ def fetch_device(cfg: SewageConfig, device_id: int, getter: Getter | None = None
         from poller.sewage_rules import parse_rule_events
 
         snap.rule_events = parse_rule_events(events_payload, device_id, timezone_name=cfg.timezone)
+        # Drop the raw Hubitat log immediately. Matter plugs fill it with
+        # power/voltage/amperage/energy rows that the snapshot never keeps.
+        events_payload = None
         if snap.switch is None and snap.events:
             snap.switch = snap.events[-1].value
             snap.since = snap.events[-1].ts
@@ -544,24 +567,30 @@ def build_timeline(
             continue
         if event.device_id == cfg.float_device_id:
             if event.value == "on":
-                items.append({"t": iso(event.ts), "kind": "water_high", "summary": "Water level went high"})
+                items.append({"t": iso(event.ts), "kind": "water_high", "summary": "Water level in container 1 went high"})
             else:
-                items.append({"t": iso(event.ts), "kind": "water_low", "summary": "Water level went low"})
+                items.append({"t": iso(event.ts), "kind": "water_low", "summary": "Water level in container 1 went low"})
         elif event.device_id == cfg.pumping_valve_device_id and event.value == "on":
             items.append(
                 {
                     "t": iso(event.ts),
                     "kind": "valve_pumping",
-                    "summary": "Valve switched to pumping (container 1 to container 2)",
+                    "summary": "Valve switched to pumping: air into the container 1 airlift, lifting water across into container 2",
                 }
             )
         elif event.device_id == cfg.aeration_valve_device_id and event.value == "on":
-            items.append({"t": iso(event.ts), "kind": "valve_aeration", "summary": "Valve switched to aeration"})
+            items.append(
+                {
+                    "t": iso(event.ts),
+                    "kind": "valve_aeration",
+                    "summary": "Valve switched to aeration: air bubbling into container 1 only, with no transfer to container 2",
+                }
+            )
         elif event.device_id == cfg.agitation_device_id:
             if event.value == "on":
-                items.append({"t": iso(event.ts), "kind": "agitation_start", "summary": "Agitation cycle started"})
+                items.append({"t": iso(event.ts), "kind": "agitation_start", "summary": "Agitation cycle started in container 1"})
             else:
-                items.append({"t": iso(event.ts), "kind": "agitation_stop", "summary": "Agitation cycle ended"})
+                items.append({"t": iso(event.ts), "kind": "agitation_stop", "summary": "Agitation cycle ended in container 1"})
     items.extend(compressor_runs(events, cfg.compressor_device_id, now=now, window_start=window_start))
     items.sort(key=lambda item: item.get("t") or item.get("start") or "")
     return items
