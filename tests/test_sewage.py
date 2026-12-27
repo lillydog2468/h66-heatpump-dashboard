@@ -1,0 +1,387 @@
+"""Read-only sewage plant polling, valve inference, and JSON export."""
+
+from __future__ import annotations
+
+import ast
+import json
+import sys
+import threading
+import unittest
+from datetime import datetime, timedelta, timezone
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from poller.config import load_config
+from poller.export import PUBLISHED_FILES, export_all
+from poller.model import Sample
+from poller.parse import parse_html
+from poller.sewage import (
+    DeviceSnapshot,
+    SewageConfig,
+    SewageReading,
+    SwitchEvent,
+    fetch_reading,
+    infer_valve_position,
+    last_pump_down,
+    parse_config,
+    parse_events_json,
+    parse_full_json,
+    parse_hubitat_date,
+    sample_doc,
+    snapshot_from_reading,
+    unavailable_doc,
+)
+from poller.store import Store
+
+ROOT = Path(__file__).resolve().parents[1]
+FIXTURE = Path(__file__).parent / "fixtures" / "h66_home.html"
+NOW = datetime(2026, 12, 27, 9, 0, tzinfo=timezone.utc)
+CFG = SewageConfig(enabled=True, hubitat_url="http://hubitat.example", timezone="UTC")
+
+
+def _event(device_id: int, minutes_ago: float, value: str) -> SwitchEvent:
+    return SwitchEvent(ts=NOW - timedelta(minutes=minutes_ago), device_id=device_id, value=value)
+
+
+class ConfigTests(unittest.TestCase):
+    def test_off_by_default(self) -> None:
+        self.assertFalse(parse_config(None).enabled)
+        self.assertFalse(parse_config({}).enabled)
+        self.assertFalse(parse_config({"enabled": False, "hubitat_url": "http://hub"}).enabled)
+
+    def test_example_config_is_disabled_with_default_device_ids(self) -> None:
+        example = json.loads((ROOT / "config.example.json").read_text(encoding="utf-8"))
+        self.assertFalse(example["sewage"]["enabled"])
+        self.assertEqual(example["sewage"]["float_device_id"], 375)
+        self.assertEqual(example["sewage"]["compressor_device_id"], 488)
+        self.assertEqual(example["sewage"]["agitation_device_id"], 463)
+        self.assertEqual(example["sewage"]["aeration_valve_device_id"], 421)
+        self.assertEqual(example["sewage"]["pumping_valve_device_id"], 461)
+        self.assertFalse(parse_config(example["sewage"]).enabled)
+
+    def test_enabled_without_url_stays_off(self) -> None:
+        self.assertFalse(parse_config({"enabled": True}).enabled)
+
+    def test_enabled_reads_url_and_defaults(self) -> None:
+        cfg = parse_config({"enabled": True, "hubitat_url": "http://hubitat.local/"}, timezone_name="Europe/Prague")
+        self.assertTrue(cfg.enabled)
+        self.assertEqual(cfg.hubitat_url, "http://hubitat.local")
+        self.assertEqual(cfg.float_device_id, 375)
+        self.assertEqual(cfg.timezone, "Europe/Prague")
+
+    def test_maker_base_url_can_supply_the_hub_origin(self) -> None:
+        cfg = parse_config({"enabled": True}, maker_base_url="http://hubitat.local/apps/api/12")
+        self.assertTrue(cfg.enabled)
+        self.assertEqual(cfg.hubitat_url, "http://hubitat.local")
+
+    def test_load_config_leaves_sewage_off_when_omitted(self) -> None:
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "config.json"
+            path.write_text('{"h66_url": "http://192.0.2.65/"}', encoding="utf-8")
+            cfg = load_config(str(path))
+            self.assertFalse(cfg.sewage.enabled)
+
+
+class ParseTests(unittest.TestCase):
+    def test_full_json_current_states_list(self) -> None:
+        payload = {
+            "device": {"id": 375, "label": "Sewage float switch"},
+            "currentStates": [{"key": "switch", "value": "on", "date": "2026-12-27T08:40:00+0000"}],
+        }
+        switch, since = parse_full_json(payload, timezone_name="UTC")
+        self.assertEqual(switch, "on")
+        self.assertEqual(since, datetime(2026, 12, 27, 8, 40, tzinfo=timezone.utc))
+
+    def test_full_json_maker_attributes(self) -> None:
+        payload = {"id": "488", "attributes": [{"name": "switch", "currentValue": "off"}]}
+        switch, since = parse_full_json(payload)
+        self.assertEqual(switch, "off")
+        self.assertIsNone(since)
+
+    def test_events_json_keeps_switch_changes_only(self) -> None:
+        payload = [
+            {"name": "switch", "value": "on", "date": "2026-12-27 08:10:00"},
+            {"name": "command-on", "value": "on", "date": "2026-12-27 08:10:00"},
+            {"name": "switch", "value": "off", "date": "2026-12-27T08:10:15+0000"},
+            {"name": "power", "value": "12", "date": "2026-12-27T08:11:00Z"},
+        ]
+        events = parse_events_json(payload, 421, timezone_name="UTC")
+        self.assertEqual([(event.value, event.device_id) for event in events], [("on", 421), ("off", 421)])
+
+    def test_hubitat_dates(self) -> None:
+        self.assertEqual(
+            parse_hubitat_date("2026-12-27T08:00:00+0000"),
+            datetime(2026, 12, 27, 8, 0, tzinfo=timezone.utc),
+        )
+        prague = parse_hubitat_date("2026-12-27 09:00:00", timezone_name="Europe/Prague")
+        self.assertEqual(prague, datetime(2026, 12, 27, 8, 0, tzinfo=timezone.utc))
+
+
+class InferTests(unittest.TestCase):
+    def test_most_recent_on_pulse_wins(self) -> None:
+        events = [
+            _event(421, 40, "on"),
+            _event(421, 39.75, "off"),
+            _event(461, 10, "on"),
+            _event(461, 9.75, "off"),
+        ]
+        position, switched = infer_valve_position(
+            events, aeration_id=421, pumping_id=461, aeration_switch="off", pumping_switch="off"
+        )
+        self.assertEqual(position, "pumping")
+        self.assertEqual(switched, NOW - timedelta(minutes=10))
+
+        events.append(_event(421, 2, "on"))
+        position, switched = infer_valve_position(
+            events, aeration_id=421, pumping_id=461, aeration_switch="on", pumping_switch="off"
+        )
+        self.assertEqual(position, "aeration")
+
+    def test_unknown_without_pulses(self) -> None:
+        position, switched = infer_valve_position(
+            [], aeration_id=421, pumping_id=461, aeration_switch="off", pumping_switch="off"
+        )
+        self.assertEqual(position, "unknown")
+        self.assertIsNone(switched)
+
+    def test_snapshot_flags_conflict_moving_and_long_run(self) -> None:
+        events = [
+            _event(375, 20, "on"),
+            _event(488, 13 * 60, "on"),
+            _event(421, 1, "on"),
+            _event(461, 1, "on"),
+        ]
+        reading = SewageReading(
+            ts=NOW,
+            devices={
+                375: DeviceSnapshot(375, "on", NOW - timedelta(minutes=20), ok=True),
+                488: DeviceSnapshot(488, "on", NOW - timedelta(hours=13), ok=True),
+                463: DeviceSnapshot(463, "off", NOW - timedelta(minutes=20), ok=True),
+                421: DeviceSnapshot(421, "on", NOW - timedelta(minutes=1), ok=True),
+                461: DeviceSnapshot(461, "on", NOW - timedelta(minutes=1), ok=True),
+            },
+        )
+        doc = snapshot_from_reading(reading, events, CFG, now=NOW)
+        self.assertEqual(doc["water"]["level"], "high")
+        self.assertTrue(doc["valve"]["moving"])
+        self.assertTrue(doc["warnings"]["valve_conflict"])
+        self.assertTrue(doc["compressor"]["long_run"])
+        self.assertGreaterEqual(doc["compressor"]["run_seconds"], 12 * 3600)
+        kinds = {item["kind"] for item in doc["warnings"]["items"]}
+        self.assertEqual(kinds, {"valve_conflict", "compressor_long_run"})
+
+    def test_low_water_and_aeration(self) -> None:
+        events = [
+            _event(375, 90, "on"),
+            _event(375, 50, "off"),
+            _event(461, 80, "on"),
+            _event(461, 79.7, "off"),
+            _event(421, 48, "on"),
+            _event(421, 47.7, "off"),
+            _event(488, 48, "on"),
+            _event(463, 47, "on"),
+        ]
+        reading = SewageReading(
+            ts=NOW,
+            devices={
+                375: DeviceSnapshot(375, "off", NOW - timedelta(minutes=50), ok=True),
+                488: DeviceSnapshot(488, "on", NOW - timedelta(minutes=48), ok=True),
+                463: DeviceSnapshot(463, "on", NOW - timedelta(minutes=47), ok=True),
+                421: DeviceSnapshot(421, "off", None, ok=True),
+                461: DeviceSnapshot(461, "off", None, ok=True),
+            },
+        )
+        doc = snapshot_from_reading(reading, events, CFG, now=NOW)
+        self.assertEqual(doc["water"]["level"], "low")
+        self.assertEqual(doc["valve"]["position"], "aeration")
+        self.assertFalse(doc["valve"]["moving"])
+        self.assertTrue(doc["agitation"]["active"])
+        self.assertFalse(doc["warnings"]["valve_conflict"])
+        self.assertEqual(doc["last_pump_down"]["duration_seconds"], 40 * 60)
+        kinds = [item["kind"] for item in doc["timeline"]]
+        self.assertIn("water_high", kinds)
+        self.assertIn("water_low", kinds)
+        self.assertIn("valve_pumping", kinds)
+        self.assertIn("valve_aeration", kinds)
+        self.assertIn("compressor_run", kinds)
+
+    def test_last_pump_down_uses_high_then_low(self) -> None:
+        events = [_event(375, 30, "on"), _event(375, 12, "off")]
+        found = last_pump_down(events, 375)
+        self.assertEqual(found["duration_seconds"], 18 * 60)
+        self.assertTrue(found["completed"])
+
+
+class FetchTests(unittest.TestCase):
+    def test_reads_full_json_and_events_json_only(self) -> None:
+        seen = []
+
+        def getter(path, timeout):
+            seen.append(path)
+            if path.startswith("/device/fullJson/"):
+                device_id = path.rsplit("/", 1)[-1]
+                value = "on" if device_id in {"375", "488"} else "off"
+                body = {"currentStates": [{"key": "switch", "value": value, "date": "2026-12-27T08:50:00Z"}]}
+                return 200, json.dumps(body)
+            if path.startswith("/device/eventsJson/"):
+                device_id = int(path.rsplit("/", 1)[-1])
+                body = [{"name": "switch", "value": "on", "date": "2026-12-27T08:00:00Z"}]
+                if device_id == 421:
+                    body = [
+                        {"name": "switch", "value": "on", "date": "2026-12-27T07:00:00Z"},
+                        {"name": "switch", "value": "off", "date": "2026-12-27T07:00:15Z"},
+                    ]
+                if device_id == 461:
+                    body = [
+                        {"name": "switch", "value": "on", "date": "2026-12-27T08:40:00Z"},
+                        {"name": "switch", "value": "off", "date": "2026-12-27T08:40:15Z"},
+                    ]
+                return 200, json.dumps(body)
+            raise AssertionError(path)
+
+        reading = fetch_reading(CFG, getter, now=NOW)
+        self.assertIsNotNone(reading)
+        self.assertEqual(reading.switch(375), "on")
+        self.assertEqual(reading.switch(488), "on")
+        self.assertTrue(all(path.startswith("/device/fullJson/") or path.startswith("/device/eventsJson/") for path in seen))
+        self.assertEqual(len(seen), 10)
+        events = []
+        for snap in reading.devices.values():
+            events.extend(snap.events)
+        doc = snapshot_from_reading(reading, events, CFG, now=NOW)
+        self.assertEqual(doc["valve"]["position"], "pumping")
+        self.assertEqual(doc["water"]["level"], "high")
+
+    def test_hubitat_failure_is_partial_not_an_exception(self) -> None:
+        def getter(path, timeout):
+            raise OSError("down")
+
+        reading = fetch_reading(CFG, getter, now=NOW)
+        self.assertTrue(reading.partial)
+        self.assertIsNone(reading.switch(375))
+
+
+class StoreAndExportTests(unittest.TestCase):
+    def test_store_round_trip_and_export_includes_sewage(self) -> None:
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            store = Store(root / "h66.db")
+            parsed = parse_html(FIXTURE.read_text(encoding="utf-8"))
+            store.add_sample(Sample(ts=NOW, status=parsed.status, registers=parsed.registers), preceding=5)
+            events = [_event(375, 15, "on"), _event(461, 10, "on"), _event(461, 9.7, "off")]
+            self.assertGreaterEqual(store.merge_sewage_events(events), 3)
+            self.assertEqual(store.merge_sewage_events(events), 0)
+            loaded = store.sewage_events_since(NOW - timedelta(hours=1))
+            self.assertEqual(len(loaded), 3)
+            reading = SewageReading(
+                ts=NOW,
+                devices={
+                    375: DeviceSnapshot(375, "on", NOW - timedelta(minutes=15), ok=True),
+                    488: DeviceSnapshot(488, "off", NOW - timedelta(minutes=15), ok=True),
+                    463: DeviceSnapshot(463, "off", None, ok=True),
+                    421: DeviceSnapshot(421, "off", None, ok=True),
+                    461: DeviceSnapshot(461, "off", None, ok=True),
+                },
+            )
+            doc = snapshot_from_reading(reading, loaded, CFG, now=NOW)
+            store.set_sewage_snapshot(doc)
+            export_all(
+                store,
+                root / "docs" / "data",
+                commissioned_year=2004,
+                timezone_name="Europe/London",
+                sample_data=False,
+                now=NOW,
+            )
+            store.close()
+            self.assertIn("sewage.json", PUBLISHED_FILES)
+            sewage = json.loads((root / "docs" / "data" / "sewage.json").read_text(encoding="utf-8"))
+            self.assertEqual(sewage["water"]["level"], "high")
+            self.assertEqual(sewage["valve"]["position"], "pumping")
+            blob = json.dumps(sewage)
+            self.assertNotIn("hubitat", blob.lower())
+            self.assertNotIn("192.0.2", blob)
+
+    def test_sample_docs_cover_pumping_and_aeration(self) -> None:
+        pumping = sample_doc(now=NOW, position="pumping")
+        aeration = sample_doc(now=NOW, position="aeration")
+        self.assertTrue(pumping["sample"])
+        self.assertEqual(pumping["valve"]["position"], "pumping")
+        self.assertEqual(pumping["water"]["level"], "high")
+        self.assertEqual(aeration["valve"]["position"], "aeration")
+        self.assertEqual(aeration["water"]["level"], "low")
+        self.assertTrue(aeration["agitation"]["active"])
+        self.assertTrue(pumping["timeline"])
+        self.assertFalse(pumping["compressor"]["long_run"])
+        self.assertIsNotNone(pumping["last_pump_down"])
+
+    def test_unavailable_doc_is_safe_for_the_site(self) -> None:
+        doc = unavailable_doc(now=NOW, sample_data=True)
+        self.assertFalse(doc["available"])
+        self.assertEqual(doc["timeline"], [])
+
+
+class SafetyTests(unittest.TestCase):
+    def test_sewage_module_is_get_only_and_never_commands_a_device(self) -> None:
+        source = (ROOT / "poller" / "sewage.py").read_text(encoding="utf-8")
+        tree = ast.parse(source)
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Constant) and isinstance(node.value, str):
+                value = node.value
+                self.assertFalse(value.endswith("/on") or value.endswith("/off"), value)
+                self.assertNotIn("/devices/", value)
+                self.assertNotEqual(value.upper(), "POST")
+        self.assertIn("/device/fullJson/", source)
+        self.assertIn("/device/eventsJson/", source)
+        self.assertNotIn("/device/runmethod", source)
+
+    def test_live_hubitat_server_sees_only_gets(self) -> None:
+        class Handler(BaseHTTPRequestHandler):
+            def do_GET(self) -> None:  # noqa: N802
+                self.server.calls.append(("GET", self.path.split("?", 1)[0]))  # type: ignore[attr-defined]
+                if "/fullJson/" in self.path:
+                    body = b'{"currentStates":[{"key":"switch","value":"off"}]}'
+                else:
+                    body = b"[]"
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+            def do_POST(self) -> None:  # noqa: N802
+                self.server.calls.append(("POST", self.path))  # type: ignore[attr-defined]
+                self.send_response(405)
+                self.end_headers()
+
+            def log_message(self, fmt: str, *args) -> None:
+                return
+
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        server.calls = []  # type: ignore[attr-defined]
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            cfg = SewageConfig(
+                enabled=True,
+                hubitat_url=f"http://127.0.0.1:{server.server_address[1]}",
+                timeout_seconds=2,
+                timezone="UTC",
+            )
+            reading = fetch_reading(cfg, now=NOW)
+            self.assertEqual(reading.switch(375), "off")
+            methods = {method for method, _path in server.calls}  # type: ignore[attr-defined]
+            self.assertEqual(methods, {"GET"})
+            paths = [path for _method, path in server.calls]  # type: ignore[attr-defined]
+            self.assertTrue(all("/device/fullJson/" in path or "/device/eventsJson/" in path for path in paths))
+            self.assertFalse(any(path.endswith("/on") or path.endswith("/off") for path in paths))
+        finally:
+            server.shutdown()
+            server.server_close()
+
+
+if __name__ == "__main__":
+    unittest.main()

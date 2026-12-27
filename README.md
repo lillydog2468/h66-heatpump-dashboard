@@ -32,6 +32,7 @@ The poller is Python 3 from the standard library only. It does not need pip pack
 - Lifetime hour counters, the heating / hot-water split, hours gained since polling started, and hours added per day and per week.
 - A log of setpoint changes and of hot-water boost start and end.
 - How old the published reading is. A live reading older than 20 minutes is marked stale.
+- The garden sewage plant, on its own Sewage tab: water level, valve position, compressor, and the last 48 hours of cycles.
 
 Sensors that read about −48 °C are not fitted and are hidden. Power and kilowatt-hours are hidden while they read 0, which they do until the H66 power counter is configured.
 
@@ -94,7 +95,7 @@ The example address in `config.example.json` is `192.0.2.65`, which is a documen
 | `poller/` | Read, parse, store, detect events, export JSON, git publish |
 | `tests/` | Parser, events, export privacy, read-only allowlist |
 | `docs/` | The GitHub Pages site |
-| `docs/data/` | `latest.json`, `series-24h.json`, `series-7d.json`, `series-30d.json`, `events.json`, `alarms.json`, `lifetime.json` |
+| `docs/data/` | `latest.json`, `series-24h.json`, `series-7d.json`, `series-30d.json`, `events.json`, `alarms.json`, `lifetime.json`, `runs.json`, `sewage.json` |
 | `launchd/com.keith.h66poller.plist` | launchd template |
 | `config.example.json` | Copy to `config.json` and edit |
 | `data/h66.db` | Created on the Mac. Gitignored |
@@ -126,6 +127,7 @@ Edit `config.json`:
 - `local_server_port` (for example 8660) turns on the local live dashboard. 0 or missing leaves it off. `local_server_bind` is `127.0.0.1` unless you set `0.0.0.0` to allow other devices on the home network. The server is read-only (GET and HEAD only) and has no login, so keep it to a home network.
 - `raw_keep_hours` (default 36): samples older than this are thinned to one per 90 seconds. Runs, events and alarm snapshots are stored separately and are not thinned.
 - `hubitat_push` is off unless `"enabled": true`. See "Hubitat push" below.
+- `sewage` is off unless `"enabled": true`. See "Garden sewage plant" below.
 - `commissioned_year` defaults to 2004.
 - `git_push` should stay true once git auth works.
 
@@ -313,3 +315,38 @@ The H66 'Power consumption' register (CFAA) only adds up watt figures typed into
 Every mapped value is pushed once at start-up (to replace a virtual device's placeholder), then only changes.
 
 It sends only changes, at most one update per device per `min_interval_seconds`, from a background thread with a short timeout, so Hubitat being slow or away cannot hold up the poll. It never talks to the heat pump.
+
+## Garden sewage plant (read-only)
+
+The Sewage tab reads five Hubitat devices and never sends them a command. A GET of `/device/fullJson/<id>` gives the current switch, and a GET of `/device/eventsJson/<id>` gives recent switch events. Nothing is posted, and the poller never calls `/on`, `/off`, or `/device/runmethod` on these devices.
+
+| Device | Id | Meaning |
+| --- | --- | --- |
+| Sewage float switch | 375 | `on` = high water, `off` = low water |
+| Sewage compressor plug | 488 | `on` = compressor running. A continuous run over 12 hours shows a warning badge |
+| Sewage agitation | 463 | `on` while an aeration/agitation cycle is active |
+| Sewage bubbles 1 | 421 | Pulse for valve Position 1 (Aeration), normally 15 seconds |
+| Sewage bubbles 2 | 461 | Pulse for valve Position 2 (Pumping, container 1 to container 2), normally 15 seconds |
+
+The valve position is inferred from the most recent `switch: on` between 461 (pumping) and 421 (aeration). If either relay is currently on, the page shows **Moving…**. If both 421 and 461 are on together, the page shows a fault banner: those two actuators must never be on at the same time.
+
+Config (in `config.json`, not committed). Off unless enabled. If `hubitat_url` is omitted, the host is taken from `hubitat_push.base_url` when that is set:
+
+```
+"sewage": {
+  "enabled": true,
+  "hubitat_url": "http://HUBITAT-HOST",
+  "timeout_seconds": 3,
+  "float_device_id": 375,
+  "compressor_device_id": 488,
+  "agitation_device_id": 463,
+  "aeration_valve_device_id": 421,
+  "pumping_valve_device_id": 461,
+  "long_run_hours": 12,
+  "history_hours": 48
+}
+```
+
+The poller stores the switch events in SQLite and publishes `docs/data/sewage.json`: the current snapshot plus a 48 hour timeline of float changes, valve switches, agitation, and compressor runs with durations. The last pump-down is the time from high water to low water. A Hubitat miss is logged and retried; it never stops the heat pump poll, and a failed read leaves the last good sewage JSON in place. If sewage polling is off, the published preview file is left as it is.
+
+The Hubitat address stays in `config.json`. It is not written into `sewage.json`.

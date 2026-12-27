@@ -12,6 +12,7 @@ from poller.fetch import ReadOnlyError, home_url
 from poller.boost import BoostConfig, parse_config as parse_boost
 from poller.hubitat import HubitatConfig, parse_config as parse_hubitat
 from poller.grid import GridConfig, parse_config as parse_grid
+from poller.sewage import SewageConfig, parse_config as parse_sewage
 
 DEFAULT_POLL_SECONDS = 90
 DEFAULT_EXPORT_SECONDS = 600
@@ -39,6 +40,7 @@ class Config:
     hubitat: HubitatConfig = field(default_factory=HubitatConfig)
     boost: BoostConfig = field(default_factory=BoostConfig)
     grid: GridConfig = field(default_factory=GridConfig)
+    sewage: SewageConfig = field(default_factory=SewageConfig)
 
 
 def _env_int(name: str) -> int | None:
@@ -130,6 +132,11 @@ def load_config(path: str | None = None) -> Config:
     hubitat = parse_hubitat(data.get("hubitat_push"))
     boost = parse_boost(data.get("hot_water_boost"))
     grid = parse_grid(data.get("grid_power"))
+    sewage = parse_sewage(
+        data.get("sewage"),
+        maker_base_url=str((data.get("hubitat_push") or {}).get("base_url") or ""),
+        timezone_name=timezone_name,
+    )
 
     return Config(
         h66_url=url,
@@ -150,4 +157,5 @@ def load_config(path: str | None = None) -> Config:
         hubitat=hubitat,
         boost=boost,
         grid=grid,
+        sewage=sewage,
     )
