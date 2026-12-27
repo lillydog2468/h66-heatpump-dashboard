@@ -2,13 +2,13 @@
   "schema": 1,
   "sample": false,
   "available": true,
-  "updated": "2026-12-27T17:32:41Z",
+  "updated": "2026-12-27T17:43:13Z",
   "partial": false,
   "water": {
     "level": "high",
     "switch": "on",
     "since": "2026-12-27T16:58:44Z",
-    "duration_seconds": 2037
+    "duration_seconds": 2669
   },
   "valve": {
     "position": "pumping",
@@ -24,7 +24,7 @@
     "running": true,
     "switch": "on",
     "since": "2026-12-25T15:43:41Z",
-    "run_seconds": 179340,
+    "run_seconds": 179972,
     "long_run": true,
     "long_run_hours": 12.0
   },
@@ -56,25 +56,10 @@
       "t": "2026-12-25T15:43:41Z",
       "start": "2026-12-25T15:43:41Z",
       "stop": null,
-      "duration_seconds": 179340,
+      "duration_seconds": 179972,
       "running": true,
       "start_seen": true,
-      "summary": "Compressor running for 49 h 49 min"
-    },
-    {
-      "t": "2026-12-25T17:34:55Z",
-      "kind": "water_low",
-      "summary": "Water level went low"
-    },
-    {
-      "t": "2026-12-25T17:35:05Z",
-      "kind": "valve_aeration",
-      "summary": "Valve switched to aeration"
-    },
-    {
-      "t": "2026-12-25T17:35:05Z",
-      "kind": "agitation_start",
-      "summary": "Agitation cycle started"
+      "summary": "Compressor running for 49 h 59 min"
     },
     {
       "t": "2026-12-25T18:00:18Z",
@@ -447,39 +432,6 @@
       "rule_name": "Stuck-high alert",
       "badge": "Rule 792 · Stuck-high alert",
       "summary": "The float switch reported that the water rose to High, which can trigger Rule 792 · Stuck-high alert.",
-      "source": "rule",
-      "devices": [
-        375
-      ]
-    },
-    {
-      "t": "2026-12-25T17:35:05Z",
-      "rule_id": 789,
-      "rule_name": "Agitation run",
-      "badge": "Rule 789 · Agitation run",
-      "summary": "Aeration run started — pulsed the valve to Aeration and ran the compressor.",
-      "source": "rule",
-      "devices": [
-        421
-      ]
-    },
-    {
-      "t": "2026-12-25T17:35:05Z",
-      "rule_id": 790,
-      "rule_name": "Float high/low",
-      "badge": "Rule 790 · Float high/low",
-      "summary": "Float high/low rule ran after the water level settled.",
-      "source": "rule",
-      "devices": [
-        463
-      ]
-    },
-    {
-      "t": "2026-12-25T17:34:55Z",
-      "rule_id": 792,
-      "rule_name": "Stuck-high alert",
-      "badge": "Rule 792 · Stuck-high alert",
-      "summary": "The float switch reported that the water dropped to Low, which can trigger Rule 792 · Stuck-high alert.",
       "source": "rule",
       "devices": [
         375
