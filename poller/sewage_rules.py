@@ -36,25 +36,25 @@ RULES_GUIDE = (
         "id": 790,
         "name": "Float high/low",
         "badge": "Rule 790 · Float high/low",
-        "summary": "When the water stays high for 10 seconds, this rule stops agitation, pulses the valve to Pumping (Sewage bubbles 2), and turns the compressor on. When the water stays low for 10 seconds, it switches the plant back to aeration or standby.",
+        "summary": "When the water in container 1 stays high for 10 seconds, this rule stops agitation, pulses the valve to Pumping (Sewage bubbles 2), and turns the compressor on so air goes into the container 1 airlift and water is lifted across into container 2. When the water in container 1 stays low for 10 seconds, it switches the plant back to aeration, bubbling air into container 1 only.",
     },
     {
         "id": 789,
         "name": "Agitation run",
         "badge": "Rule 789 · Agitation run",
-        "summary": "When Sewage agitation turns on, this rule pulses the valve to Aeration (Sewage bubbles 1) and runs the compressor for the set duration.",
+        "summary": "When Sewage agitation turns on, this rule pulses the valve to Aeration (Sewage bubbles 1) and runs the compressor so air bubbles into container 1 only, with no transfer to container 2.",
     },
     {
         "id": 794,
         "name": "Daily 09:00 forced run",
         "badge": "Rule 794 · Daily 09:00 forced run",
-        "summary": "Every day at 09:00 this rule starts a forced pumping cycle, even if the float has not asked for one.",
+        "summary": "Every day at 09:00 this rule starts a forced pumping cycle, even if the float in container 1 has not asked for one. Air goes into the container 1 airlift and water is lifted across into container 2.",
     },
     {
         "id": 795,
         "name": "Pump after 8 h float low",
         "badge": "Rule 795 · Pump after 8 h float low",
-        "summary": "If the float has stayed low for 8 hours, this rule starts a pumping cycle so the tank does not sit idle too long.",
+        "summary": "If the float in container 1 has stayed low for 8 hours, this rule starts a pumping cycle so container 1 does not sit idle too long. Air goes into the airlift and water is lifted across into container 2.",
     },
     {
         "id": 783,
@@ -72,13 +72,13 @@ RULES_GUIDE = (
         "id": 792,
         "name": "Stuck-high alert",
         "badge": "Rule 792 · Stuck-high alert",
-        "summary": "Alerts if the water level stays high for too long, which can mean a pump-down did not finish.",
+        "summary": "Alerts if the water level in container 1 stays high for too long, which can mean a pump-down into container 2 did not finish.",
     },
     {
         "id": 823,
         "name": "3 h manual agitation cap",
         "badge": "Rule 823 · 3 h manual agitation cap",
-        "summary": "Safety cap: if agitation was started by hand, this rule stops it after 3 hours.",
+        "summary": "Safety cap: if agitation in container 1 was started by hand, this rule stops it after 3 hours.",
     },
 )
 
@@ -359,36 +359,36 @@ def summarise_cluster(
     summary = None
     if set(actions) <= {float_id} and float_id in actions:
         if actions[float_id] == "on":
-            summary = "The float switch reported that the water rose to High."
+            summary = "The float switch in container 1 reported that the water rose to High."
         else:
-            summary = "The float switch reported that the water dropped to Low."
+            summary = "The float switch in container 1 reported that the water dropped to Low."
         if rule_id:
             summary = summary[:-1] + f", which can trigger {rule_badge(rule_id, rule_name)}."
     elif rule_id == 790:
         if actions.get(float_id) == "on" or _float_held_high(history, start, float_id) or actions.get(pumping_id) == "on":
             bits = []
             if actions.get(agitation_id) == "off":
-                bits.append("cancelled agitation")
+                bits.append("cancelled agitation in container 1")
             if actions.get(pumping_id) == "on":
-                bits.append("switched the valve to Pumping")
+                bits.append("switched the valve to Pumping so air goes into the container 1 airlift and water is lifted across into container 2")
             if actions.get(compressor_id) == "on":
                 bits.append("turned the compressor on")
-            detail = ", ".join(bits) if bits else "started a pumping cycle"
-            summary = "Water rose to High (held for 10 s) — " + detail + "."
+            detail = ", ".join(bits) if bits else "started a pumping cycle from container 1 into container 2"
+            summary = "Water in container 1 rose to High (held for 10 s) — " + detail + "."
         elif actions.get(float_id) == "off" or actions.get(aeration_id) == "on":
-            summary = "Water dropped to Low (held for 10 s) — switched the plant back to aeration or standby."
+            summary = "Water in container 1 dropped to Low (held for 10 s) — switched the plant back to aeration, bubbling air into container 1 only."
         elif actions.get(pumping_id) == "off" or actions.get(aeration_id) == "off":
             summary = "Valve pulse finished after the motorised valve reached position."
         else:
-            summary = "Float high/low rule ran after the water level settled."
+            summary = "Float high/low rule ran after the water level in container 1 settled."
     elif rule_id == 789:
-        summary = "Aeration run started — pulsed the valve to Aeration and ran the compressor."
+        summary = "Aeration run started — pulsed the valve to Aeration and ran the compressor so air bubbles into container 1 only."
         if actions.get(agitation_id) == "off" or actions.get(compressor_id) == "off":
-            summary = "Aeration run finished — agitation ended and the compressor was turned off."
+            summary = "Aeration run finished — agitation in container 1 ended and the compressor was turned off."
     elif rule_id == 794:
-        summary = "Daily 09:00 scheduled run started a pumping cycle."
+        summary = "Daily 09:00 scheduled run started a pumping cycle: air into the container 1 airlift, lifting water across into container 2."
     elif rule_id == 795:
-        summary = "The float had stayed low for 8 hours, so a pumping cycle was started."
+        summary = "The float in container 1 had stayed low for 8 hours, so a pumping cycle was started to lift water across into container 2."
     elif rule_id in {783, 784}:
         if actions.get(pumping_id) == "on":
             summary = "Interlock checked that valve 1 stayed off when valve 2 pulsed on."
@@ -397,29 +397,29 @@ def summarise_cluster(
         else:
             summary = "Valve interlock checked that the two valve actuators were not on together."
     elif rule_id == 792:
-        summary = "Stuck-high alert: the water level has stayed high for too long."
+        summary = "Stuck-high alert: the water level in container 1 has stayed high for too long."
     elif rule_id == 823:
         if actions.get(agitation_id) == "off" or actions.get(compressor_id) == "off":
-            summary = "Manual agitation reached the 3 hour cap and was stopped."
+            summary = "Manual agitation in container 1 reached the 3 hour cap and was stopped."
         else:
-            summary = "Manual agitation cap is watching the 3 hour limit."
+            summary = "Manual agitation cap is watching the 3 hour limit for container 1."
     elif manual:
         if actions.get(pumping_id) == "on":
-            summary = "Manual or external action turned the valve to Pumping."
+            summary = "Manual or external action turned the valve to Pumping, sending air into the container 1 airlift so water lifts across into container 2."
         elif actions.get(aeration_id) == "on":
-            summary = "Manual or external action turned the valve to Aeration."
+            summary = "Manual or external action turned the valve to Aeration, bubbling air into container 1 only."
         elif actions.get(compressor_id) == "on":
             summary = "Manual or external action turned the compressor on."
         elif actions.get(compressor_id) == "off":
             summary = "Manual or external action turned the compressor off."
         elif actions.get(agitation_id) == "on":
-            summary = "Manual or external action started agitation."
+            summary = "Manual or external action started agitation in container 1."
         elif actions.get(agitation_id) == "off":
-            summary = "Manual or external action stopped agitation."
+            summary = "Manual or external action stopped agitation in container 1."
         elif actions.get(float_id) == "on":
-            summary = "The float switch reported that the water rose to High."
+            summary = "The float switch in container 1 reported that the water rose to High."
         elif actions.get(float_id) == "off":
-            summary = "The float switch reported that the water dropped to Low."
+            summary = "The float switch in container 1 reported that the water dropped to Low."
         else:
             summary = "A device changed state without a named sewage rule."
     else:
@@ -489,7 +489,11 @@ def current_rule_narrative(doc: dict, activity: list[dict]) -> dict:
     latest = activity[0] if activity else None
     mode = "moving" if valve.get("moving") else (valve.get("position") or "unknown")
     running = "running" if compressor.get("running") else "off"
-    lead = f"The water is {water}, the valve is {mode}, and the compressor is {running}."
+    lead = f"The water in container 1 is {water}, the valve is {mode}, and the compressor is {running}."
+    if not valve.get("moving") and valve.get("position") == "pumping":
+        lead += " Compressed air is going into the container 1 airlift, which lifts water across into container 2."
+    elif not valve.get("moving") and valve.get("position") == "aeration":
+        lead += " Compressed air is bubbling into container 1 only, with no transfer to container 2."
     if latest:
         when = latest.get("t")
         badge = latest.get("badge") or "the plant"

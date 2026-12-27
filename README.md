@@ -326,8 +326,8 @@ The Sewage tab reads five Hubitat devices and never sends them a command. A GET 
 | Sewage float switch | 375 | `on` = high water, `off` = low water |
 | Sewage compressor plug | 488 | `on` = compressor running. A continuous run over 12 hours shows a warning badge |
 | Sewage agitation | 463 | `on` while an aeration/agitation cycle is active |
-| Sewage bubbles 1 | 421 | Pulse for valve Position 1 (Aeration), normally 15 seconds |
-| Sewage bubbles 2 | 461 | Pulse for valve Position 2 (Pumping, container 1 to container 2), normally 15 seconds |
+| Sewage bubbles 1 | 421 | Pulse for valve Position 1 (Aeration): air bubbles into container 1 only, normally 15 seconds |
+| Sewage bubbles 2 | 461 | Pulse for valve Position 2 (Pumping): air into the container 1 airlift, lifting water across into container 2, normally 15 seconds |
 
 The valve position is inferred from the most recent `switch: on` between 461 (pumping) and 421 (aeration). If either relay is currently on, the page shows **Moving…**. If both 421 and 461 are on together, the page shows a fault banner: those two actuators must never be on at the same time.
 
