@@ -101,6 +101,7 @@ class DeviceSnapshot:
     switch: Optional[str] = None  # "on", "off", or None if unread
     since: Optional[datetime] = None
     events: list[SwitchEvent] = field(default_factory=list)
+    rule_events: list = field(default_factory=list)
     ok: bool = False
 
 
@@ -332,6 +333,9 @@ def fetch_device(cfg: SewageConfig, device_id: int, getter: Getter | None = None
     events_payload = _read_path(getter, f"{EVENTS_JSON_PATH}{int(device_id)}", cfg.timeout_seconds)
     if events_payload is not None:
         snap.events = parse_events_json(events_payload, device_id, timezone_name=cfg.timezone)
+        from poller.sewage_rules import parse_rule_events
+
+        snap.rule_events = parse_rule_events(events_payload, device_id, timezone_name=cfg.timezone)
         if snap.switch is None and snap.events:
             snap.switch = snap.events[-1].value
             snap.since = snap.events[-1].ts
@@ -570,6 +574,7 @@ def snapshot_from_reading(
     *,
     now: datetime | None = None,
     sample_data: bool = False,
+    rule_events: list | None = None,
 ) -> dict:
     now = now or reading.ts
     float_sw = reading.switch(cfg.float_device_id)
@@ -625,7 +630,19 @@ def snapshot_from_reading(
             }
         )
 
-    return {
+    from poller.sewage_rules import RULES_GUIDE, build_rule_activity, current_rule_narrative
+
+    activity = build_rule_activity(
+        rule_events or [],
+        now=now,
+        history_hours=cfg.history_hours,
+        float_id=cfg.float_device_id,
+        compressor_id=cfg.compressor_device_id,
+        agitation_id=cfg.agitation_device_id,
+        aeration_id=cfg.aeration_valve_device_id,
+        pumping_id=cfg.pumping_valve_device_id,
+    )
+    payload = {
         "schema": 1,
         "sample": sample_data,
         "available": available,
@@ -668,7 +685,18 @@ def snapshot_from_reading(
         "last_pump_down": pump_down,
         "timeline": build_timeline(events, cfg=cfg, now=now),
         "history_hours": cfg.history_hours,
+        "rule_activity": activity,
+        "rules_guide": [dict(item) for item in RULES_GUIDE],
+        "rule_now": current_rule_narrative(
+            {
+                "water": {"level": water},
+                "valve": {"position": position, "moving": moving},
+                "compressor": {"running": compressor_running},
+            },
+            activity,
+        ),
     }
+    return payload
 
 
 def events_from_reading(reading: SewageReading) -> list[SwitchEvent]:
@@ -725,6 +753,9 @@ def unavailable_doc(*, now: datetime | None = None, sample_data: bool = False) -
         "last_pump_down": None,
         "timeline": [],
         "history_hours": DEFAULT_HISTORY_HOURS,
+        "rule_activity": [],
+        "rules_guide": [],
+        "rule_now": None,
     }
 
 
@@ -765,25 +796,25 @@ def sample_doc(*, now: datetime | None = None, position: str = "pumping") -> dic
         add(cfg.compressor_device_id, aer_on - 0.08, "on")
     # Current state.
     if pumping:
-        add(cfg.float_device_id, 0.35, "on")
-        add(cfg.agitation_device_id, 0.32, "off")
-        add(cfg.pumping_valve_device_id, 0.28, "on")
-        add(cfg.pumping_valve_device_id, 0.28 - 15 / 3600, "off")
+        add(cfg.float_device_id, 22 / 3600, "on")
+        add(cfg.agitation_device_id, 12 / 3600, "off")
+        add(cfg.pumping_valve_device_id, 11 / 3600, "on")
+        add(cfg.pumping_valve_device_id, 11 / 3600 - 15 / 3600, "off")
         water_switch, aeration_relay, pumping_relay = "on", "off", "off"
         agitation = "off"
-        water_since = now - timedelta(hours=0.35)
-        valve_since = now - timedelta(hours=0.28)
-        agitation_since = now - timedelta(hours=0.32)
+        water_since = now - timedelta(seconds=22)
+        valve_since = now - timedelta(seconds=11)
+        agitation_since = now - timedelta(seconds=12)
     else:
-        add(cfg.float_device_id, 0.55, "off")
-        add(cfg.aeration_valve_device_id, 0.48, "on")
-        add(cfg.aeration_valve_device_id, 0.48 - 15 / 3600, "off")
-        add(cfg.agitation_device_id, 0.45, "on")
+        add(cfg.float_device_id, 28 / 3600, "off")
+        add(cfg.aeration_valve_device_id, 18 / 3600, "on")
+        add(cfg.aeration_valve_device_id, 18 / 3600 - 15 / 3600, "off")
+        add(cfg.agitation_device_id, 16 / 3600, "on")
         water_switch, aeration_relay, pumping_relay = "off", "off", "off"
         agitation = "on"
-        water_since = now - timedelta(hours=0.55)
-        valve_since = now - timedelta(hours=0.48)
-        agitation_since = now - timedelta(hours=0.45)
+        water_since = now - timedelta(seconds=28)
+        valve_since = now - timedelta(seconds=18)
+        agitation_since = now - timedelta(seconds=16)
 
     # Last aeration cycle left the compressor running; keep that start time.
     compressor_since = now - timedelta(hours=3.9 - 0.08)
@@ -798,7 +829,16 @@ def sample_doc(*, now: datetime | None = None, position: str = "pumping") -> dic
         },
     )
     merged = merge_events(events)
-    doc = snapshot_from_reading(reading, merged, cfg, now=now, sample_data=True)
+    from poller.sewage_rules import sample_rule_events
+
+    doc = snapshot_from_reading(
+        reading,
+        merged,
+        cfg,
+        now=now,
+        sample_data=True,
+        rule_events=sample_rule_events(now=now, pumping=pumping),
+    )
     return doc
 
 

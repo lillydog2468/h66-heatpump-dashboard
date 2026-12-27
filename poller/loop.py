@@ -17,6 +17,7 @@ from poller.model import Sample, iso, utc_now
 from poller.parse import parse_html
 from poller.publish import PublishError, publish
 from poller.sewage import SewageSource, events_from_reading, merge_events, snapshot_from_reading
+from poller.sewage_rules import merge_rule_events
 from poller.server import LiveCache, start_server
 from poller.store import Store
 from poller.summary import summarise
@@ -76,16 +77,22 @@ def _poll_sewage(cfg: Config, store: Store, cache: LiveCache | None, source: Sew
         incoming = events_from_reading(reading)
         if incoming:
             store.merge_sewage_events(incoming)
+        incoming_rules = []
+        for snap in reading.devices.values():
+            incoming_rules.extend(getattr(snap, "rule_events", None) or [])
+        if incoming_rules:
+            store.merge_sewage_rule_events(incoming_rules)
         now = datetime.now(timezone.utc)
         window_start = now - timedelta(hours=max(cfg.sewage.history_hours, 48) + 6)
         stored = store.sewage_events_since(window_start)
         events = merge_events(stored, incoming)
+        rule_events = merge_rule_events(store.sewage_rule_events_since(window_start), incoming_rules)
         previous = store.get_sewage_snapshot()
         any_ok = any(snap.ok for snap in reading.devices.values())
         if not any_ok and previous:
             log.warning("sewage Hubitat read failed; keeping the last snapshot")
             return
-        doc = snapshot_from_reading(reading, events, cfg.sewage, now=now, sample_data=False)
+        doc = snapshot_from_reading(reading, events, cfg.sewage, now=now, sample_data=False, rule_events=rule_events)
         store.set_sewage_snapshot(doc)
         store.prune_sewage_events(now - timedelta(hours=72))
         # Live dashboard reads the in-memory copy; disk is updated on export.

@@ -347,6 +347,6 @@ Config (in `config.json`, not committed). Off unless enabled. If `hubitat_url` i
 }
 ```
 
-The poller stores the switch events in SQLite and publishes `docs/data/sewage.json`: the current snapshot plus a 48 hour timeline of float changes, valve switches, agitation, and compressor runs with durations. The last pump-down is the time from high water to low water. A Hubitat miss is logged and retried; it never stops the heat pump poll, and a failed read leaves the last good sewage JSON in place. If sewage polling is off, the published preview file is left as it is.
+The poller stores the switch events in SQLite and publishes `docs/data/sewage.json`: the current snapshot plus a 48 hour timeline of float changes, valve switches, agitation, and compressor runs with durations. The last pump-down is the time from high water to low water. The same file also carries `rule_activity`, a plain-English feed of the Hubitat sewage rules as they fire, built from the `producedBy` and `triggered` fields on each event. Closely spaced `command-on` and `switch: on` rows from the same rule are collapsed into one entry. A Hubitat miss is logged and retried; it never stops the heat pump poll, and a failed read leaves the last good sewage JSON in place. If sewage polling is off, the published preview file is left as it is.
 
 The Hubitat address stays in `config.json`. It is not written into `sewage.json`.

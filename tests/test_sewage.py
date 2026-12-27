@@ -34,6 +34,12 @@ from poller.sewage import (
     snapshot_from_reading,
     unavailable_doc,
 )
+from poller.sewage_rules import (
+    build_rule_activity,
+    parse_produced_by,
+    parse_rule_events,
+    parse_triggered,
+)
 from poller.store import Store
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -317,11 +323,113 @@ class StoreAndExportTests(unittest.TestCase):
         self.assertTrue(pumping["timeline"])
         self.assertFalse(pumping["compressor"]["long_run"])
         self.assertIsNotNone(pumping["last_pump_down"])
+        self.assertTrue(pumping["rule_activity"])
+        self.assertEqual(len(pumping["rules_guide"]), 8)
+        self.assertTrue(any(item["rule_id"] == 790 for item in pumping["rule_activity"]))
+        self.assertIn("pumping", pumping["rule_now"]["summary"])
 
     def test_unavailable_doc_is_safe_for_the_site(self) -> None:
         doc = unavailable_doc(now=NOW, sample_data=True)
         self.assertFalse(doc["available"])
         self.assertEqual(doc["timeline"], [])
+
+
+PRODUCED_RULE = "<a href='/installedapp/configure/790' target='_blank' class='text-base'>Sewage - float high/low (10s debounce)</a>"
+PRODUCED_DEVICE = "<a href='/device/edit/461' target='_blank'>Sewage bubbles 2</a>"
+TRIGGERED = (
+    "<ul class='triggered'><li><a href='/installedapp/configure/789' target='_blank'>Sewage - agitation run</a> (allHandler)</li>"
+    "<li><a href='/installedapp/configure/823' target='_blank'>Sewage agitation manual run 3h cap</a> (allHandlerX)</li></ul>"
+)
+
+
+class RuleParseTests(unittest.TestCase):
+    def test_produced_by_rule_and_device_links(self) -> None:
+        rule = parse_produced_by(PRODUCED_RULE)
+        self.assertEqual(rule.kind, "rule")
+        self.assertEqual(rule.id, 790)
+        self.assertIn("float high/low", rule.name)
+        device = parse_produced_by(PRODUCED_DEVICE)
+        self.assertEqual(device.kind, "device")
+        self.assertEqual(device.id, 461)
+        self.assertEqual(device.name, "Sewage bubbles 2")
+
+    def test_triggered_extracts_each_rule(self) -> None:
+        found = parse_triggered(TRIGGERED)
+        self.assertEqual([item.id for item in found], [789, 823])
+        self.assertEqual(found[0].name, "Sewage - agitation run")
+
+    def test_rule_events_ignore_compressor_telemetry_and_keep_commands(self) -> None:
+        payload = [
+            {"name": "power", "value": "12", "date": "2026-12-27T08:11:00Z", "producedBy": PRODUCED_DEVICE},
+            {"name": "voltage", "value": "230", "date": "2026-12-27T08:11:01Z"},
+            {
+                "name": "command-on",
+                "value": "on",
+                "date": "2026-12-27T08:58:50.100+0100",
+                "deviceId": 461,
+                "producedBy": PRODUCED_RULE,
+            },
+            {
+                "name": "switch",
+                "value": "on",
+                "date": "2026-12-27T08:58:50.400+0100",
+                "deviceId": 461,
+                "producedBy": PRODUCED_DEVICE,
+                "triggered": "<ul><li><a href='/installedapp/configure/784'>Sewage - valve interlock</a></li></ul>",
+            },
+        ]
+        events = parse_rule_events(payload, 461, timezone_name="UTC")
+        self.assertEqual([event.name for event in events], ["command-on", "switch"])
+        self.assertEqual(events[0].produced_by.id, 790)
+        self.assertEqual(events[1].triggered[0].id, 784)
+
+    def test_feed_collapses_command_and_switch_and_explains_rule_790(self) -> None:
+        payload_float = [
+            {
+                "name": "switch",
+                "value": "on",
+                "date": "2026-12-27T08:58:40+0000",
+                "producedBy": "<a href='/device/edit/375'>Sewage float switch</a>",
+                "triggered": "<ul><li><a href='/installedapp/configure/790'>Sewage - float high/low (10s debounce)</a></li></ul>",
+            }
+        ]
+        payload_actions = [
+            {"name": "command-off", "value": "off", "date": "2026-12-27T08:58:50+0000", "producedBy": PRODUCED_RULE},
+            {"name": "switch", "value": "off", "date": "2026-12-27T08:58:50.2+0000", "producedBy": "<a href='/device/edit/463'>Sewage agitation</a>"},
+        ]
+        payload_valve = [
+            {"name": "command-on", "value": "on", "date": "2026-12-27T08:58:51+0000", "producedBy": PRODUCED_RULE},
+            {"name": "switch", "value": "on", "date": "2026-12-27T08:58:51.3+0000", "producedBy": PRODUCED_DEVICE},
+        ]
+        payload_comp = [
+            {"name": "command-on", "value": "on", "date": "2026-12-27T08:58:52+0000", "producedBy": PRODUCED_RULE},
+            {"name": "switch", "value": "on", "date": "2026-12-27T08:58:52.2+0000", "producedBy": "<a href='/device/edit/488'>Sewage compressor plug</a>"},
+        ]
+        events = (
+            parse_rule_events(payload_float, 375)
+            + parse_rule_events(payload_actions, 463)
+            + parse_rule_events(payload_valve, 461)
+            + parse_rule_events(payload_comp, 488)
+        )
+        feed = build_rule_activity(events, now=NOW + timedelta(hours=1))
+        pumping = next(item for item in feed if item["rule_id"] == 790 and "Pumping" in item["summary"])
+        self.assertIn("held for 10 s", pumping["summary"])
+        self.assertIn("cancelled agitation", pumping["summary"])
+        self.assertIn("compressor", pumping["summary"])
+        self.assertEqual(pumping["badge"], "Rule 790 · Float high/low")
+        # command-on and switch-on for the valve are one cluster, not two rows.
+        valve_rows = [item for item in feed if 461 in item["devices"] and item["rule_id"] == 790]
+        self.assertEqual(len(valve_rows), 1)
+
+    def test_manual_device_action_is_labelled(self) -> None:
+        payload = [
+            {"name": "command-on", "value": "on", "date": "2026-12-27T07:00:00Z", "producedBy": PRODUCED_DEVICE},
+            {"name": "switch", "value": "on", "date": "2026-12-27T07:00:00.4Z", "producedBy": PRODUCED_DEVICE},
+        ]
+        feed = build_rule_activity(parse_rule_events(payload, 461), now=NOW)
+        self.assertEqual(len(feed), 1)
+        self.assertIn("Manual or external action turned the valve to Pumping", feed[0]["summary"])
+        self.assertEqual(feed[0]["badge"], "Manual / device")
 
 
 class SafetyTests(unittest.TestCase):

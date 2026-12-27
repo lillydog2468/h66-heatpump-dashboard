@@ -242,6 +242,74 @@ function statusCards(doc) {
   return cards;
 }
 
+function ruleNowBanner(doc) {
+  const water = waterLabel((doc.water || {}).level).toLowerCase();
+  const mode = (doc.valve || {}).moving ? "moving" : valveLabel((doc.valve || {}).position).toLowerCase();
+  const running = (doc.compressor || {}).running ? "running" : "off";
+  const latest = (doc.rule_activity || [])[0];
+  const banner = el("div", { class: "banner rule-now" });
+  banner.append(el("strong", { text: "What the rules are doing. " }));
+  let text = "The water is " + water + ", the valve is " + mode + ", and the compressor is " + running + ".";
+  if (latest) {
+    text +=
+      " Last driven by " +
+      (latest.badge || "the plant") +
+      " at " +
+      formatWhenSeconds(latest.t) +
+      ". " +
+      (latest.summary || "");
+  } else {
+    text += " No rule activity has been recorded in the last 48 hours.";
+  }
+  banner.append(text);
+  return banner;
+}
+
+function ruleActivitySection(doc) {
+  const section = el("section", { class: "section" });
+  section.append(
+    el("div", { class: "section-head" }, [el("h2", { text: "Rule activity" })]),
+    el("p", {
+      class: "note",
+      text: "Each Hubitat sewage rule as it fired, in " + PAGE_TZ_LABEL + ". Closely spaced commands from the same rule are shown as one entry.",
+    })
+  );
+  const list = el("ol", { class: "rule-feed panel" });
+  const items = doc.rule_activity || [];
+  if (!items.length) {
+    list.append(el("li", {}, [el("span", { text: "No rule activity in the last 48 hours." })]));
+  }
+  items.forEach((item) => {
+    const row = el("li");
+    const head = el("div", { class: "rule-feed-head" });
+    head.append(el("span", { class: "rule-badge", text: item.badge || "Sewage plant" }));
+    head.append(el("time", { datetime: item.t, text: formatWhenSeconds(item.t) }));
+    row.append(head);
+    row.append(el("p", { class: "rule-summary", text: item.summary || "" }));
+    list.append(row);
+  });
+  section.append(list);
+  return section;
+}
+
+function rulesGuideSection(doc) {
+  const section = el("section", { class: "section" });
+  const details = el("details", { class: "panel rules-guide" });
+  details.append(el("summary", { text: "How the rules work" }));
+  const guide = doc.rules_guide || [];
+  if (!guide.length) {
+    details.append(el("p", { class: "quiet", text: "The rule guide is not in this reading." }));
+  }
+  guide.forEach((rule) => {
+    const block = el("article", { class: "rule-guide-item" });
+    block.append(el("h3", { text: rule.badge || ("Rule " + rule.id) }));
+    block.append(el("p", { text: rule.summary || "" }));
+    details.append(block);
+  });
+  section.append(details);
+  return section;
+}
+
 function timelineList(doc) {
   const list = el("ol", { class: "activity panel sewage-timeline" });
   const items = (doc.timeline || []).slice().reverse();
@@ -344,6 +412,10 @@ function render(doc) {
       ".",
   });
   app.append(relay);
+
+  app.append(ruleNowBanner(doc));
+  app.append(ruleActivitySection(doc));
+  app.append(rulesGuideSection(doc));
 
   app.append(
     el("section", { class: "section" }, [
