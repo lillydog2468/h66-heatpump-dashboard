@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-27T11:33:56Z",
+  "updated": "2026-12-27T11:44:29Z",
   "status": {
     "version": "360801",
     "controller": "Rego 600",
-    "system_time": "12:33:56",
-    "uptime": "1d, 1h, 31m",
+    "system_time": "12:44:29",
+    "uptime": "1d, 1h, 42m",
     "boot_count": 99,
     "set_count": 15,
     "hd_online": "down",
@@ -16,9 +16,9 @@
     "alarm_description": "High pressure switch (HP)"
   },
   "compressor": "idle",
-  "mode": "heating",
+  "mode": "hot_water",
   "boost_minutes": 0,
-  "heat_carrier_delta": 10.1,
+  "heat_carrier_delta": 18.1,
   "power_configured": false,
   "readings": [
     {
@@ -35,36 +35,36 @@
       "label": "Heat carrier return",
       "device_name": "Heat carrier Return",
       "group": "temperature",
-      "value": 24.9,
+      "value": 28.1,
       "unit": "°C",
-      "display": "24.9 °C"
+      "display": "28.1 °C"
     },
     {
       "id": "0004",
       "label": "Heat carrier forward",
       "device_name": "Heat carrier Forwrd",
       "group": "temperature",
-      "value": 35,
+      "value": 46.2,
       "unit": "°C",
-      "display": "35.0 °C"
+      "display": "46.2 °C"
     },
     {
       "id": "0005",
       "label": "Brine in",
       "device_name": "Brine in/Evaporator",
       "group": "temperature",
-      "value": 12.2,
+      "value": 12.5,
       "unit": "°C",
-      "display": "12.2 °C"
+      "display": "12.5 °C"
     },
     {
       "id": "0006",
       "label": "Brine out",
       "device_name": "Brine out/Condenser",
       "group": "temperature",
-      "value": 12.9,
+      "value": 13.1,
       "unit": "°C",
-      "display": "12.9 °C"
+      "display": "13.1 °C"
     },
     {
       "id": "0007",
@@ -80,18 +80,18 @@
       "label": "Hot water, top",
       "device_name": "Warm water 1 / Top",
       "group": "temperature",
-      "value": 41.9,
+      "value": 39.9,
       "unit": "°C",
-      "display": "41.9 °C"
+      "display": "39.9 °C"
     },
     {
       "id": "000B",
       "label": "Hot gas",
       "device_name": "Hot gas",
       "group": "temperature",
-      "value": 11.7,
+      "value": 11.3,
       "unit": "°C",
-      "display": "11.7 °C"
+      "display": "11.3 °C"
     },
     {
       "id": "3104",
@@ -296,9 +296,9 @@
       "label": "Diverter valve",
       "device_name": "Switch valve 1",
       "group": "operation",
-      "value": 0,
+      "value": 1,
       "unit": "",
-      "display": "Heating"
+      "display": "Hot water"
     },
     {
       "id": "1A20",
