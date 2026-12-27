@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-27T16:08:38Z",
+  "updated": "2026-12-27T16:19:08Z",
   "timezone": "Europe/Prague",
   "status": {
     "compressor": {
@@ -12,11 +12,11 @@
       "valve": "hot water"
     },
     "immersion": {
-      "running": false,
-      "since": null,
-      "detail": null,
-      "since_seen": null,
-      "step1": false,
+      "running": true,
+      "since": "2026-12-27T16:12:08Z",
+      "detail": "step 1",
+      "since_seen": true,
+      "step1": true,
       "step2": false
     }
   },
@@ -25,23 +25,33 @@
       "compressor_h": 1.18,
       "compressor_heating_h": 0.2,
       "compressor_hot_water_h": 0.98,
-      "immersion_h": 3.74,
-      "combined_h": 4.92
+      "immersion_h": 3.86,
+      "combined_h": 5.04
     },
     "last_7d": {
-      "compressor_h": 25.62,
-      "compressor_heating_h": 12.07,
-      "compressor_hot_water_h": 13.55,
-      "immersion_h": 8.86,
-      "combined_h": 34.47
+      "compressor_h": 25.52,
+      "compressor_heating_h": 12.03,
+      "compressor_hot_water_h": 13.5,
+      "immersion_h": 8.97,
+      "combined_h": 34.5
     }
   },
   "lifetime_h": {
     "compressor": 23141,
-    "immersion": 2475,
+    "immersion": 2476,
     "source": "Rego run-hour counters"
   },
   "runs": [
+    {
+      "unit": "immersion",
+      "detail": "step 1",
+      "start": "2026-12-27T16:12:08Z",
+      "stop": null,
+      "running": true,
+      "duration_seconds": 420,
+      "start_seen": true,
+      "stop_estimated": false
+    },
     {
       "unit": "immersion",
       "detail": "steps 1 + 2",
@@ -529,16 +539,6 @@
       "stop": "2026-12-24T15:39:15Z",
       "running": false,
       "duration_seconds": 303,
-      "start_seen": true,
-      "stop_estimated": false
-    },
-    {
-      "unit": "immersion",
-      "detail": "step 2",
-      "start": "2026-12-24T14:19:17Z",
-      "stop": "2026-12-24T15:33:12Z",
-      "running": false,
-      "duration_seconds": 4435,
       "start_seen": true,
       "stop_estimated": false
     }
