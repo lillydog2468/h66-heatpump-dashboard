@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-28T01:56:44Z",
+  "updated": "2026-12-28T02:07:26Z",
   "status": {
     "version": "360801",
     "controller": "Rego 600",
-    "system_time": "02:56:43",
-    "uptime": "1d, 15h, 54m",
+    "system_time": "03:07:26",
+    "uptime": "1d, 16h, 5m",
     "boot_count": 99,
     "set_count": 15,
     "hd_online": "down",
@@ -18,7 +18,7 @@
   "compressor": "idle",
   "mode": "heating",
   "boost_minutes": 0,
-  "heat_carrier_delta": 4.8,
+  "heat_carrier_delta": 4.7,
   "power_configured": false,
   "readings": [
     {
@@ -35,9 +35,9 @@
       "label": "Heat carrier return",
       "device_name": "Heat carrier Return",
       "group": "temperature",
-      "value": 24.3,
+      "value": 24.4,
       "unit": "°C",
-      "display": "24.3 °C"
+      "display": "24.4 °C"
     },
     {
       "id": "0004",
@@ -80,9 +80,9 @@
       "label": "Hot water, top",
       "device_name": "Warm water 1 / Top",
       "group": "temperature",
-      "value": 41.6,
+      "value": 41.4,
       "unit": "°C",
-      "display": "41.6 °C"
+      "display": "41.4 °C"
     },
     {
       "id": "000B",
@@ -341,9 +341,9 @@
       "label": "Auxiliary hours, heating",
       "device_name": "Aux cons. heating",
       "group": "hours",
-      "value": 1035,
+      "value": 1036,
       "unit": "h",
-      "display": "1,035 h"
+      "display": "1,036 h"
     },
     {
       "id": "6C59",
@@ -358,7 +358,7 @@
   "counters": {
     "compressor_heating_h": 10069,
     "compressor_hot_water_h": 13072,
-    "aux_heating_h": 1035,
+    "aux_heating_h": 1036,
     "aux_hot_water_h": 1444
   }
 }
