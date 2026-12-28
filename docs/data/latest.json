@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-28T06:44:14Z",
+  "updated": "2026-12-28T06:55:16Z",
   "status": {
     "version": "360801",
     "controller": "Rego 600",
-    "system_time": "07:44:14",
-    "uptime": "1d, 20h, 42m",
+    "system_time": "07:55:16",
+    "uptime": "1d, 20h, 53m",
     "boot_count": 99,
     "set_count": 15,
     "hd_online": "down",
@@ -18,7 +18,7 @@
   "compressor": "idle",
   "mode": "heating",
   "boost_minutes": 0,
-  "heat_carrier_delta": 19.7,
+  "heat_carrier_delta": 9.6,
   "power_configured": false,
   "readings": [
     {
@@ -26,27 +26,27 @@
       "label": "Radiator return",
       "device_name": "Radiator Return",
       "group": "temperature",
-      "value": 24,
+      "value": 27.5,
       "unit": "°C",
-      "display": "24.0 °C"
+      "display": "27.5 °C"
     },
     {
       "id": "0003",
       "label": "Heat carrier return",
       "device_name": "Heat carrier Return",
       "group": "temperature",
-      "value": 33.2,
+      "value": 27,
       "unit": "°C",
-      "display": "33.2 °C"
+      "display": "27.0 °C"
     },
     {
       "id": "0004",
       "label": "Heat carrier forward",
       "device_name": "Heat carrier Forwrd",
       "group": "temperature",
-      "value": 52.9,
+      "value": 36.6,
       "unit": "°C",
-      "display": "52.9 °C"
+      "display": "36.6 °C"
     },
     {
       "id": "0005",
@@ -80,9 +80,9 @@
       "label": "Hot water, top",
       "device_name": "Warm water 1 / Top",
       "group": "temperature",
-      "value": 47,
+      "value": 45.7,
       "unit": "°C",
-      "display": "47.0 °C"
+      "display": "45.7 °C"
     },
     {
       "id": "000B",
@@ -341,9 +341,9 @@
       "label": "Auxiliary hours, heating",
       "device_name": "Aux cons. heating",
       "group": "hours",
-      "value": 1037,
+      "value": 1038,
       "unit": "h",
-      "display": "1,037 h"
+      "display": "1,038 h"
     },
     {
       "id": "6C59",
@@ -358,7 +358,7 @@
   "counters": {
     "compressor_heating_h": 10069,
     "compressor_hot_water_h": 13072,
-    "aux_heating_h": 1037,
+    "aux_heating_h": 1038,
     "aux_hot_water_h": 1445
   }
 }
