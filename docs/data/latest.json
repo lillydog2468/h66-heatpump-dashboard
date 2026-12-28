@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-28T00:51:23Z",
+  "updated": "2026-12-28T01:02:07Z",
   "status": {
     "version": "360801",
     "controller": "Rego 600",
-    "system_time": "01:51:23",
-    "uptime": "1d, 14h, 49m",
+    "system_time": "02:02:06",
+    "uptime": "1d, 15h, 0m",
     "boot_count": 99,
     "set_count": 15,
     "hd_online": "down",
@@ -26,9 +26,9 @@
       "label": "Radiator return",
       "device_name": "Radiator Return",
       "group": "temperature",
-      "value": 24.4,
+      "value": 24.3,
       "unit": "°C",
-      "display": "24.4 °C"
+      "display": "24.3 °C"
     },
     {
       "id": "0003",
@@ -80,9 +80,9 @@
       "label": "Hot water, top",
       "device_name": "Warm water 1 / Top",
       "group": "temperature",
-      "value": 42.8,
+      "value": 42.6,
       "unit": "°C",
-      "display": "42.8 °C"
+      "display": "42.6 °C"
     },
     {
       "id": "000B",
