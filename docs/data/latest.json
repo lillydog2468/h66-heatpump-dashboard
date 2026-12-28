@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-28T04:08:11Z",
+  "updated": "2026-12-28T04:19:17Z",
   "status": {
     "version": "360801",
     "controller": "Rego 600",
-    "system_time": "05:08:11",
-    "uptime": "1d, 18h, 6m",
+    "system_time": "05:19:17",
+    "uptime": "1d, 18h, 17m",
     "boot_count": 99,
     "set_count": 15,
     "hd_online": "down",
@@ -18,7 +18,7 @@
   "compressor": "idle",
   "mode": "heating",
   "boost_minutes": 0,
-  "heat_carrier_delta": 0.7,
+  "heat_carrier_delta": 4.7,
   "power_configured": false,
   "readings": [
     {
@@ -26,27 +26,27 @@
       "label": "Radiator return",
       "device_name": "Radiator Return",
       "group": "temperature",
-      "value": 23.9,
+      "value": 24.8,
       "unit": "°C",
-      "display": "23.9 °C"
+      "display": "24.8 °C"
     },
     {
       "id": "0003",
       "label": "Heat carrier return",
       "device_name": "Heat carrier Return",
       "group": "temperature",
-      "value": 22.7,
+      "value": 23.9,
       "unit": "°C",
-      "display": "22.7 °C"
+      "display": "23.9 °C"
     },
     {
       "id": "0004",
       "label": "Heat carrier forward",
       "device_name": "Heat carrier Forwrd",
       "group": "temperature",
-      "value": 23.4,
+      "value": 28.6,
       "unit": "°C",
-      "display": "23.4 °C"
+      "display": "28.6 °C"
     },
     {
       "id": "0005",
@@ -71,18 +71,18 @@
       "label": "Outdoor",
       "device_name": "Outdoor",
       "group": "temperature",
-      "value": 4.7,
+      "value": 4.8,
       "unit": "°C",
-      "display": "4.7 °C"
+      "display": "4.8 °C"
     },
     {
       "id": "0009",
       "label": "Hot water, top",
       "device_name": "Warm water 1 / Top",
       "group": "temperature",
-      "value": 43,
+      "value": 42.7,
       "unit": "°C",
-      "display": "43.0 °C"
+      "display": "42.7 °C"
     },
     {
       "id": "000B",
@@ -98,9 +98,9 @@
       "label": "Additional heat",
       "device_name": "Add heat status",
       "group": "operation",
-      "value": 0,
+      "value": 34,
       "unit": "%",
-      "display": "0%"
+      "display": "34%"
     },
     {
       "id": "0107",
@@ -251,9 +251,9 @@
       "label": "Additional heat, step 1",
       "device_name": "Add heat step 1",
       "group": "operation",
-      "value": 0,
+      "value": 1,
       "unit": "",
-      "display": "Off"
+      "display": "On"
     },
     {
       "id": "1A03",
