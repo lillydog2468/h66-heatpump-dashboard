@@ -314,30 +314,277 @@ function ruleNowBanner(doc) {
   return banner;
 }
 
+const ACTIVITY_LABELS = {
+  valve_pumping: "Valve → Pumping",
+  valve_aeration: "Valve → Aeration",
+  valve_moving: "Valve moving",
+  aeration_start: "Aeration started",
+  aeration_stop: "Aeration finished",
+  pumping_start: "Pumping started",
+  pumping_stop: "Pumping stopped",
+  float_high: "Float high",
+  float_low: "Float low",
+  compressor_on: "Compressor on",
+  compressor_off: "Compressor off",
+  agitation_start: "Agitation started",
+  agitation_stop: "Agitation finished",
+  interlock: "Valve interlock",
+  stuck_high: "Stuck-high alert",
+  scheduled_pump: "Daily pump",
+  forced_pump: "Forced pump",
+  manual: "Manual action",
+  settled: "Level settled",
+  other: "Rule activity",
+};
+
+const ACTIVITY_KIND_ORDER = [
+  "float_high",
+  "float_low",
+  "valve_aeration",
+  "valve_pumping",
+  "valve_moving",
+  "aeration_start",
+  "aeration_stop",
+  "pumping_start",
+  "pumping_stop",
+  "agitation_start",
+  "agitation_stop",
+  "compressor_on",
+  "compressor_off",
+  "scheduled_pump",
+  "forced_pump",
+  "interlock",
+  "stuck_high",
+  "manual",
+  "settled",
+  "other",
+];
+
+const LEGEND_KINDS = [
+  "valve_aeration",
+  "valve_pumping",
+  "aeration_start",
+  "aeration_stop",
+  "pumping_start",
+  "float_high",
+  "float_low",
+  "compressor_on",
+  "compressor_off",
+];
+
+const ACTIVITY_ICONS = {
+  valve_aeration:
+    '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M17 3.2 V11.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M22.4 17.2 H29" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity="0.35"/><path d="M17 17.2 H10.4" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><circle cx="17" cy="17.2" r="5.6" fill="#fffdf9" stroke="currentColor" stroke-width="2"/><path d="M17 12.2 V17.2 H12.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><polygon points="2.4,17.2 8.6,13.4 8.6,21" fill="currentColor"/></svg>',
+  valve_pumping:
+    '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M15 3.2 V11.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M3 17.2 H9.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity="0.35"/><path d="M15 17.2 H21.6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><circle cx="15" cy="17.2" r="5.6" fill="#fffdf9" stroke="currentColor" stroke-width="2"/><path d="M15 12.2 V17.2 H19.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><polygon points="29.6,17.2 23.4,13.4 23.4,21" fill="currentColor"/></svg>',
+  valve_moving:
+    '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.2 V10.4 M4.2 18 H10.2 M21.8 18 H27.8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="16" cy="18" r="5.6" fill="#fffdf9" stroke="currentColor" stroke-width="2"/><path d="M16 18 V12.6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><polygon points="16,3.4 12.4,8.6 19.6,8.6" fill="currentColor"/></svg>',
+  aeration_start:
+    '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="6" width="20" height="20" rx="4" fill="#eef4f7" stroke="currentColor" stroke-width="2"/><rect x="8" y="16" width="16" height="8" rx="2" fill="#6fa0c4" opacity="0.85"/><circle cx="12" cy="14" r="1.7" fill="#fff"/><circle cx="16.5" cy="11.5" r="2.1" fill="#fff"/><circle cx="21" cy="14.2" r="1.5" fill="#fff"/></svg>',
+  aeration_stop:
+    '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="6" width="20" height="20" rx="4" fill="#eef4f7" stroke="currentColor" stroke-width="2"/><rect x="8" y="16" width="16" height="8" rx="2" fill="#6fa0c4" opacity="0.55"/><circle cx="13" cy="13" r="1.4" fill="#fff" opacity="0.7"/><path d="M11 21.5 H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  pumping_start:
+    '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2.5" y="10" width="11" height="16" rx="2.5" fill="#eef4f7" stroke="currentColor" stroke-width="1.8"/><rect x="18.5" y="10" width="11" height="16" rx="2.5" fill="#eef4f7" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="18" width="8" height="6.5" rx="1.4" fill="#6fa0c4"/><rect x="20" y="20" width="8" height="4.5" rx="1.4" fill="#6fa0c4" opacity="0.7"/><path d="M13.5 14.5 H18.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M17.2 12.4 L20.2 14.5 L17.2 16.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  pumping_stop:
+    '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2.5" y="10" width="11" height="16" rx="2.5" fill="#eef4f7" stroke="currentColor" stroke-width="1.8"/><rect x="18.5" y="10" width="11" height="16" rx="2.5" fill="#eef4f7" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="20" width="8" height="4.5" rx="1.4" fill="#6fa0c4" opacity="0.55"/><rect x="20" y="18" width="8" height="6.5" rx="1.4" fill="#6fa0c4"/><path d="M13.5 14.5 H18.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M12 8.5 L20 22.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  float_high:
+    '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="5" width="18" height="22" rx="3.5" fill="#eef4f7" stroke="currentColor" stroke-width="2"/><rect x="9" y="12" width="14" height="13" rx="2" fill="#3d7ea6"/><circle cx="11.5" cy="10" r="1.5" fill="#5e574e"/><path d="M11.5 10 L20 13.5" stroke="#5e574e" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="21.2" cy="14.2" rx="3.1" ry="4.2" transform="rotate(-58 21.2 14.2)" fill="#b85c2c" stroke="#3f342c" stroke-width="1"/></svg>',
+  float_low:
+    '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="5" width="18" height="22" rx="3.5" fill="#eef4f7" stroke="currentColor" stroke-width="2"/><rect x="9" y="19" width="14" height="6" rx="2" fill="#6fa0c4"/><circle cx="12" cy="10" r="1.5" fill="#5e574e"/><path d="M12 10 V16" stroke="#5e574e" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="12" cy="20.2" rx="3.1" ry="4.2" fill="#1c6b4a" stroke="#3f342c" stroke-width="1"/></svg>',
+  compressor_on:
+    '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="#e6f3ec" stroke="currentColor" stroke-width="2"/><path d="M16 7.5 C19.2 7.5 20.4 12 16 16 C11.6 12 12.8 7.5 16 7.5 Z" fill="currentColor"/><path d="M24.5 16 C24.5 19.2 20 20.4 16 16 C20 11.6 24.5 12.8 24.5 16 Z" fill="currentColor"/><path d="M16 24.5 C12.8 24.5 11.6 20 16 16 C20.4 20 19.2 24.5 16 24.5 Z" fill="currentColor"/><path d="M7.5 16 C7.5 12.8 12 11.6 16 16 C12 20.4 7.5 19.2 7.5 16 Z" fill="currentColor"/></svg>',
+  compressor_off:
+    '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="#efe8dc" stroke="currentColor" stroke-width="2"/><path d="M16 7.5 C19.2 7.5 20.4 12 16 16 C11.6 12 12.8 7.5 16 7.5 Z" fill="currentColor" opacity="0.55"/><path d="M24.5 16 C24.5 19.2 20 20.4 16 16 C20 11.6 24.5 12.8 24.5 16 Z" fill="currentColor" opacity="0.55"/><path d="M16 24.5 C12.8 24.5 11.6 20 16 16 C20.4 20 19.2 24.5 16 24.5 Z" fill="currentColor" opacity="0.55"/><path d="M7.5 16 C7.5 12.8 12 11.6 16 16 C12 20.4 7.5 19.2 7.5 16 Z" fill="currentColor" opacity="0.55"/></svg>',
+  agitation_start:
+    '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="6" width="20" height="20" rx="4" fill="#eef4f7" stroke="currentColor" stroke-width="2"/><rect x="8" y="16" width="16" height="8" rx="2" fill="#6fa0c4" opacity="0.85"/><circle cx="12" cy="14" r="1.7" fill="#fff"/><circle cx="16.5" cy="11.5" r="2.1" fill="#fff"/><circle cx="21" cy="14.2" r="1.5" fill="#fff"/></svg>',
+  agitation_stop:
+    '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="6" width="20" height="20" rx="4" fill="#eef4f7" stroke="currentColor" stroke-width="2"/><rect x="8" y="16" width="16" height="8" rx="2" fill="#6fa0c4" opacity="0.55"/><path d="M11 21.5 H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  interlock:
+    '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.5 L26 8.5 V15.5 C26 21.2 21.8 25.8 16 27.5 C10.2 25.8 6 21.2 6 15.5 V8.5 Z" fill="#fffdf9" stroke="currentColor" stroke-width="2"/><path d="M11.5 16.2 L14.4 19.1 L20.8 12.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  stuck_high:
+    '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5 L28 26 H4 Z" fill="#f6efd8" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 13 V19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="22.4" r="1.3" fill="currentColor"/></svg>',
+  scheduled_pump:
+    '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="#fffdf9" stroke="currentColor" stroke-width="2"/><path d="M16 9.5 V16 L20.5 18.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  forced_pump:
+    '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="#fffdf9" stroke="currentColor" stroke-width="2"/><path d="M16 9 V17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="21.5" r="1.3" fill="currentColor"/></svg>',
+  manual:
+    '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12" r="4.2" fill="#fffdf9" stroke="currentColor" stroke-width="2"/><path d="M8.5 25 C9.4 19.8 12.2 17.5 16 17.5 C19.8 17.5 22.6 19.8 23.5 25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  settled:
+    '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="5" width="18" height="22" rx="3.5" fill="#eef4f7" stroke="currentColor" stroke-width="2"/><rect x="9" y="15" width="14" height="10" rx="2" fill="#6fa0c4" opacity="0.7"/><path d="M11 12 H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  other:
+    '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="#fffdf9" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="3" fill="currentColor"/></svg>',
+};
+
+function activityIcon(kind) {
+  const wrap = el("span", { class: "rule-icon rule-icon-" + kind, "aria-hidden": "true" });
+  wrap.innerHTML = ACTIVITY_ICONS[kind] || ACTIVITY_ICONS.other;
+  return wrap;
+}
+
+function inferActivityKinds(item) {
+  if (Array.isArray(item.kinds) && item.kinds.length) return item.kinds.slice();
+  const text = String(item.summary || "");
+  const devices = item.devices || [];
+  const kinds = [];
+  const add = (kind) => {
+    if (!kinds.includes(kind)) kinds.push(kind);
+  };
+  if (/rose to High|went high|Float high/i.test(text)) add("float_high");
+  if (/dropped to Low|went low|Float low/i.test(text)) add("float_low");
+  if (/valve to Pumping|turned the valve to Pumping/i.test(text) || (devices.includes(461) && /Pumping/.test(text))) {
+    add("valve_pumping");
+    add("pumping_start");
+  }
+  if (/valve to Aeration|back to aeration/i.test(text)) add("valve_aeration");
+  if (/Aeration run started|started agitation/i.test(text)) add("aeration_start");
+  if (/cancelled agitation|Aeration run finished|agitation in container 1 ended|stopped agitation/i.test(text)) {
+    add("aeration_stop");
+  }
+  if (/compressor on|ran the compressor|turned the compressor on/i.test(text)) add("compressor_on");
+  if (/compressor off|compressor was turned off|turned the compressor off/i.test(text)) add("compressor_off");
+  if (/Interlock|Valve interlock/i.test(text) || item.rule_id === 783 || item.rule_id === 784) add("interlock");
+  if (/^Stuck-high alert/i.test(text)) add("stuck_high");
+  if (/Daily 09:00/i.test(text)) {
+    add("scheduled_pump");
+    add("pumping_start");
+    add("valve_pumping");
+  }
+  if (/stayed low for 8 hours/i.test(text)) {
+    add("forced_pump");
+    add("pumping_start");
+    add("valve_pumping");
+  }
+  if (/pumping cycle/i.test(text)) add("pumping_start");
+  if (/settled/i.test(text)) add("settled");
+  if (/Valve pulse finished/i.test(text)) add("valve_moving");
+  if (item.source === "manual" && !kinds.length) add("manual");
+  if (!kinds.length) add(item.kind || "other");
+  return kinds;
+}
+
+function displayKinds(kinds) {
+  const unique = [];
+  (kinds || []).forEach((kind) => {
+    if (kind === "valve_moving") return;
+    if (kind === "agitation_start" && (kinds.includes("aeration_start") || unique.includes("aeration_start"))) return;
+    if (kind === "agitation_stop" && (kinds.includes("aeration_stop") || unique.includes("aeration_stop"))) return;
+    if (!unique.includes(kind)) unique.push(kind);
+  });
+  if (unique.length > 1) {
+    const filtered = unique.filter((kind) => kind !== "other");
+    if (filtered.length) return ACTIVITY_KIND_ORDER.filter((kind) => filtered.includes(kind));
+  }
+  return ACTIVITY_KIND_ORDER.filter((kind) => unique.includes(kind));
+}
+
+function mergeDisplayItems(prev, next) {
+  prev.devices = Array.from(new Set([].concat(prev.devices || [], next.devices || []))).sort((a, b) => a - b);
+  (next.kinds || []).forEach((kind) => {
+    if (!prev.kinds.includes(kind)) prev.kinds.push(kind);
+  });
+  const summaries = [];
+  [prev.summary, next.summary].forEach((text) => {
+    const cleaned = String(text || "").trim();
+    if (cleaned && !summaries.includes(cleaned)) summaries.push(cleaned);
+  });
+  prev.summary = summaries.join(" ");
+}
+
+function collapseActivityForDisplay(items) {
+  const collapsed = [];
+  (items || []).forEach((item) => {
+    const summary = String(item.summary || "");
+    if (summary.startsWith("Valve pulse finished")) return;
+    if (summary.includes("water level in container 1 settled")) return;
+    const kinds = inferActivityKinds(item);
+    const next = Object.assign({}, item, { kinds: kinds });
+    if (collapsed.length) {
+      const prev = collapsed[collapsed.length - 1];
+      const prevTs = Date.parse(prev.t);
+      const nextTs = Date.parse(next.t);
+      const close = !Number.isNaN(prevTs) && !Number.isNaN(nextTs) && Math.abs(prevTs - nextTs) <= 20000;
+      const sameRule = prev.rule_id != null && prev.rule_id === next.rule_id;
+      if (sameRule && close) {
+        mergeDisplayItems(prev, next);
+        return;
+      }
+    }
+    collapsed.push(next);
+  });
+  const tightened = [];
+  collapsed.forEach((item) => {
+    if (tightened.length) {
+      const prev = tightened[tightened.length - 1];
+      const prevTs = Date.parse(prev.t);
+      const nextTs = Date.parse(item.t);
+      const close = !Number.isNaN(prevTs) && !Number.isNaN(nextTs) && Math.abs(prevTs - nextTs) <= 20000;
+      if (prev.rule_id === item.rule_id && prev.summary === item.summary && close) {
+        mergeDisplayItems(prev, item);
+        return;
+      }
+    }
+    tightened.push(item);
+  });
+  return tightened;
+}
+
+function activityLegend() {
+  const legend = el("ul", { class: "rule-legend", "aria-label": "Rule activity key" });
+  LEGEND_KINDS.forEach((kind) => {
+    const item = el("li");
+    item.append(activityIcon(kind), el("span", { text: ACTIVITY_LABELS[kind] }));
+    legend.append(item);
+  });
+  return legend;
+}
+
 function ruleActivitySection(doc) {
   const section = el("section", { class: "section" });
+  const head = el("div", { class: "section-head" });
+  head.append(el("h2", { text: "Rule activity" }));
+  const detailsToggle = el("label", { class: "rule-details-toggle" });
+  const checkbox = el("input", { type: "checkbox", id: "rule-details-toggle" });
+  detailsToggle.append(checkbox, document.createTextNode(" Show full details"));
+  head.append(detailsToggle);
   section.append(
-    el("div", { class: "section-head" }, [el("h2", { text: "Rule activity" })]),
+    head,
     el("p", {
       class: "note",
-      text: "Each Hubitat sewage rule as it fired, in " + PAGE_TZ_LABEL + ". Closely spaced commands from the same rule are shown as one entry.",
-    })
+      text: "Each plant action as a short icon and label, in " + PAGE_TZ_LABEL + ". Hover a row for the full rule note.",
+    }),
+    activityLegend()
   );
   const list = el("ol", { class: "rule-feed panel" });
-  const items = doc.rule_activity || [];
+  const items = collapseActivityForDisplay(doc.rule_activity || []);
   if (!items.length) {
-    list.append(el("li", {}, [el("span", { text: "No rule activity in the last 48 hours." })]));
+    list.append(el("li", { class: "rule-feed-empty" }, [el("span", { text: "No rule activity in the last 48 hours." })]));
   }
   items.forEach((item) => {
-    const row = el("li");
-    const head = el("div", { class: "rule-feed-head" });
-    head.append(el("span", { class: "rule-badge", text: item.badge || "Sewage plant" }));
-    head.append(el("time", { datetime: item.t, text: formatWhenSeconds(item.t) }));
-    row.append(head);
-    row.append(el("p", { class: "rule-summary", text: item.summary || "" }));
+    const kinds = displayKinds(item.kinds);
+    const labels = kinds.map((kind) => ACTIVITY_LABELS[kind] || item.label || "Rule activity");
+    const detail = [item.badge || "Sewage plant", item.summary || ""].filter(Boolean).join(" — ");
+    const row = el("li", {
+      class: "rule-feed-row",
+      title: detail,
+    });
+    row.append(el("time", { datetime: item.t, text: formatWhenSeconds(item.t) }));
+    const chips = el("div", { class: "rule-chips" });
+    kinds.forEach((kind, index) => {
+      const chip = el("span", { class: "rule-chip rule-chip-" + kind });
+      chip.append(activityIcon(kind), el("span", { class: "rule-chip-label", text: labels[index] }));
+      chips.append(chip);
+    });
+    row.append(chips);
+    const extra = el("div", { class: "rule-feed-details" });
+    extra.append(el("span", { class: "rule-badge", text: item.badge || "Sewage plant" }));
+    extra.append(el("p", { class: "rule-summary", text: item.summary || "" }));
+    row.append(extra);
     list.append(row);
   });
   section.append(list);
+  checkbox.addEventListener("change", () => {
+    section.classList.toggle("show-rule-details", checkbox.checked);
+  });
   return section;
 }
 

@@ -688,16 +688,86 @@ footer p { margin: 0; }
 .sewage-timeline li.kind-valve_pumping span { color: var(--blue); }
 .sewage-timeline li.kind-valve_aeration span { color: var(--teal); }
 .banner.rule-now { background: #eef4f7; border-color: #c5d5de; }
-.rule-feed { list-style: none; margin: 0; padding: 4px 12px 8px; }
-.rule-feed li { padding: 12px 0; border-top: 1px solid var(--line); }
-.rule-feed li:first-child { border-top: 0; }
-.rule-feed-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  align-items: baseline;
-  flex-wrap: wrap;
+.rule-details-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  cursor: pointer;
 }
+.rule-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+.rule-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+.rule-feed { list-style: none; margin: 0; padding: 4px 12px 8px; }
+.rule-feed li { padding: 10px 0; border-top: 1px solid var(--line); }
+.rule-feed li:first-child { border-top: 0; }
+.rule-feed-row {
+  display: grid;
+  grid-template-columns: minmax(148px, 188px) 1fr;
+  gap: 8px 12px;
+  align-items: start;
+}
+.rule-feed time { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rule-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.rule-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 2px 10px 2px 4px;
+  border-radius: 999px;
+  background: #f4eee4;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+.rule-chip-valve_aeration,
+.rule-chip-aeration_start,
+.rule-chip-aeration_stop { color: var(--teal); background: #e7f3f4; border-color: #c5dfe2; }
+.rule-chip-valve_pumping,
+.rule-chip-pumping_start,
+.rule-chip-pumping_stop,
+.rule-chip-scheduled_pump,
+.rule-chip-forced_pump { color: var(--blue); background: #e7eef3; border-color: #c5d5de; }
+.rule-chip-float_high { color: var(--copper); background: #f8e7dc; border-color: #e4c3ae; }
+.rule-chip-float_low { color: var(--green); background: var(--green-soft); border-color: #b9dcc9; }
+.rule-chip-compressor_on { color: var(--green); background: var(--green-soft); border-color: #b9dcc9; }
+.rule-chip-compressor_off { color: var(--muted); }
+.rule-chip-stuck_high,
+.rule-chip-interlock { color: var(--gold); background: var(--gold-soft); border-color: #e6d6a3; }
+.rule-icon {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  flex: none;
+}
+.rule-icon svg { display: block; width: 32px; height: 32px; }
+.rule-feed-details { display: none; grid-column: 1 / -1; }
+.show-rule-details .rule-feed-details { display: block; }
 .rule-badge {
   display: inline-block;
   border-radius: 999px;
@@ -707,8 +777,7 @@ footer p { margin: 0; }
   font-size: 0.82rem;
   font-weight: 650;
 }
-.rule-feed time { color: var(--muted); white-space: nowrap; }
-.rule-summary { margin: 6px 0 0; }
+.rule-summary { margin: 6px 0 0; color: var(--muted); }
 .rules-guide { padding: 12px 14px 8px; }
 .rules-guide summary { font-weight: 650; }
 .rule-guide-item { margin-top: 12px; }
@@ -731,6 +800,7 @@ footer p { margin: 0; }
   .sewage-svg .svg-value { font-size: 24px; }
   .sewage-svg .svg-detail,
   .sewage-svg .svg-float-label { font-size: 16px; }
+  .rule-feed-row { grid-template-columns: 1fr; gap: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sewage-fan, .sewage-airflow, .sewage-flow, .sewage-bubble { animation: none; }
