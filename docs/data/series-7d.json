@@ -1,30 +1,30 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-28T08:47:07Z",
+  "updated": "2026-12-28T08:57:50Z",
   "window": "7d",
-  "from": "2026-12-21T08:47:27Z",
-  "to": "2026-12-28T08:47:27Z",
+  "from": "2026-12-21T08:58:08Z",
+  "to": "2026-12-28T08:58:08Z",
   "binary": "duty",
   "break_gap_seconds": 2700,
   "power_configured": false,
   "points": [
     {
       "t": "2026-12-21T08:58:36Z",
-      "brine_in": 9.4,
-      "brine_out": 8.237,
-      "hc_return": 23.262,
-      "hc_forward": 27.6,
-      "hot_gas": 10.862,
-      "ww_top": 44.325,
+      "brine_in": 9.3,
+      "brine_out": 4.8,
+      "hc_return": 26.5,
+      "hc_forward": 40.9,
+      "hot_gas": 12.3,
+      "ww_top": 43.9,
       "ww_mid": null,
-      "outdoor": 1.363,
+      "outdoor": 1.4,
       "indoor": null,
-      "rad_return": 24.125,
+      "rad_return": 25.9,
       "rad_forward": null,
-      "compressor": 0.375,
+      "compressor": 1,
       "valve": 0,
-      "pump_cold": 0.375,
+      "pump_cold": 1,
       "pump_heat": 1,
       "pump_rad": 1,
       "add1": 0,
@@ -32,7 +32,7 @@
       "power_w": 0,
       "alarm": 0,
       "boost_min": 0,
-      "hc_delta": 4.337
+      "hc_delta": 14.4
     },
     {
       "t": "2026-12-21T09:13:42Z",
@@ -15735,17 +15735,17 @@
       "hc_delta": 4.572
     },
     {
-      "t": "2026-12-28T08:47:07Z",
+      "t": "2026-12-28T08:57:50Z",
       "brine_in": 11.2,
-      "brine_out": 11.3,
-      "hc_return": 22.667,
-      "hc_forward": 23.567,
-      "hot_gas": 12.517,
-      "ww_top": 42.45,
+      "brine_out": 11.383,
+      "hc_return": 22.557,
+      "hc_forward": 23.417,
+      "hot_gas": 11.751,
+      "ww_top": 41.494,
       "ww_mid": null,
-      "outdoor": 5.7,
+      "outdoor": 5.766,
       "indoor": null,
-      "rad_return": 23.9,
+      "rad_return": 23.849,
       "rad_forward": null,
       "compressor": 0,
       "valve": 0,
@@ -15757,7 +15757,7 @@
       "power_w": 0,
       "alarm": 1,
       "boost_min": 0,
-      "hc_delta": 0.9
+      "hc_delta": 0.86
     }
   ]
 }
