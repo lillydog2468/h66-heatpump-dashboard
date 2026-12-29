@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-29T14:35:02Z",
+  "updated": "2026-12-29T14:46:11Z",
   "status": {
     "version": "360801",
     "controller": "Rego 600",
-    "system_time": "15:35:02",
-    "uptime": "3d, 4h, 33m",
+    "system_time": "15:46:11",
+    "uptime": "3d, 4h, 44m",
     "boot_count": 99,
     "set_count": 15,
     "hd_online": "down",
@@ -18,7 +18,7 @@
   "compressor": "idle",
   "mode": "heating",
   "boost_minutes": 0,
-  "heat_carrier_delta": 16.3,
+  "heat_carrier_delta": 1,
   "power_configured": false,
   "readings": [
     {
@@ -26,45 +26,45 @@
       "label": "Radiator return",
       "device_name": "Radiator Return",
       "group": "temperature",
-      "value": 27.4,
+      "value": 22.8,
       "unit": "°C",
-      "display": "27.4 °C"
+      "display": "22.8 °C"
     },
     {
       "id": "0003",
       "label": "Heat carrier return",
       "device_name": "Heat carrier Return",
       "group": "temperature",
-      "value": 27.2,
+      "value": 21.5,
       "unit": "°C",
-      "display": "27.2 °C"
+      "display": "21.5 °C"
     },
     {
       "id": "0004",
       "label": "Heat carrier forward",
       "device_name": "Heat carrier Forwrd",
       "group": "temperature",
-      "value": 43.5,
+      "value": 22.5,
       "unit": "°C",
-      "display": "43.5 °C"
+      "display": "22.5 °C"
     },
     {
       "id": "0005",
       "label": "Brine in",
       "device_name": "Brine in/Evaporator",
       "group": "temperature",
-      "value": 9.9,
+      "value": 10,
       "unit": "°C",
-      "display": "9.9 °C"
+      "display": "10.0 °C"
     },
     {
       "id": "0006",
       "label": "Brine out",
       "device_name": "Brine out/Condenser",
       "group": "temperature",
-      "value": 5,
+      "value": 9.7,
       "unit": "°C",
-      "display": "5.0 °C"
+      "display": "9.7 °C"
     },
     {
       "id": "0007",
@@ -80,18 +80,18 @@
       "label": "Hot water, top",
       "device_name": "Warm water 1 / Top",
       "group": "temperature",
-      "value": 47.1,
+      "value": 43.8,
       "unit": "°C",
-      "display": "47.1 °C"
+      "display": "43.8 °C"
     },
     {
       "id": "000B",
       "label": "Hot gas",
       "device_name": "Hot gas",
       "group": "temperature",
-      "value": 16.1,
+      "value": 12.3,
       "unit": "°C",
-      "display": "16.1 °C"
+      "display": "12.3 °C"
     },
     {
       "id": "3104",
