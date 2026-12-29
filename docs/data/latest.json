@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-29T05:55:43Z",
+  "updated": "2026-12-29T06:06:42Z",
   "status": {
     "version": "360801",
     "controller": "Rego 600",
-    "system_time": "06:55:43",
-    "uptime": "2d, 19h, 53m",
+    "system_time": "07:06:42",
+    "uptime": "2d, 20h, 4m",
     "boot_count": 99,
     "set_count": 15,
     "hd_online": "down",
@@ -26,63 +26,63 @@
       "label": "Radiator return",
       "device_name": "Radiator Return",
       "group": "temperature",
-      "value": 22.6,
+      "value": 22.5,
       "unit": "°C",
-      "display": "22.6 °C"
+      "display": "22.5 °C"
     },
     {
       "id": "0003",
       "label": "Heat carrier return",
       "device_name": "Heat carrier Return",
       "group": "temperature",
-      "value": 21.4,
+      "value": 21.3,
       "unit": "°C",
-      "display": "21.4 °C"
+      "display": "21.3 °C"
     },
     {
       "id": "0004",
       "label": "Heat carrier forward",
       "device_name": "Heat carrier Forwrd",
       "group": "temperature",
-      "value": 22.1,
+      "value": 22,
       "unit": "°C",
-      "display": "22.1 °C"
+      "display": "22.0 °C"
     },
     {
       "id": "0005",
       "label": "Brine in",
       "device_name": "Brine in/Evaporator",
       "group": "temperature",
-      "value": 12.9,
+      "value": 13.4,
       "unit": "°C",
-      "display": "12.9 °C"
+      "display": "13.4 °C"
     },
     {
       "id": "0006",
       "label": "Brine out",
       "device_name": "Brine out/Condenser",
       "group": "temperature",
-      "value": 12.9,
+      "value": 13.3,
       "unit": "°C",
-      "display": "12.9 °C"
+      "display": "13.3 °C"
     },
     {
       "id": "0007",
       "label": "Outdoor",
       "device_name": "Outdoor",
       "group": "temperature",
-      "value": 5.8,
+      "value": 5.9,
       "unit": "°C",
-      "display": "5.8 °C"
+      "display": "5.9 °C"
     },
     {
       "id": "0009",
       "label": "Hot water, top",
       "device_name": "Warm water 1 / Top",
       "group": "temperature",
-      "value": 44.9,
+      "value": 44.5,
       "unit": "°C",
-      "display": "44.9 °C"
+      "display": "44.5 °C"
     },
     {
       "id": "000B",
