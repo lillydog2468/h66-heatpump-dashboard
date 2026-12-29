@@ -2,7 +2,7 @@
   "schema": 1,
   "sample": false,
   "available": true,
-  "updated": "2026-12-29T07:02:23Z",
+  "updated": "2026-12-29T07:13:09Z",
   "timezone": "Europe/Prague",
   "tariff": {
     "name": "ČEZ D56d",
@@ -50,14 +50,14 @@
     "rate_kc_per_kwh": 4.14
   },
   "now": {
-    "t": "2026-12-29T07:02:23Z",
-    "total_w": 420.7,
-    "l1_w": 181.2,
-    "l2_w": 70.6,
-    "l3_w": 168.9,
+    "t": "2026-12-29T07:13:09Z",
+    "total_w": 423.2,
+    "l1_w": 181,
+    "l2_w": 65.7,
+    "l3_w": 176.5,
     "rest_w": null,
     "stale": false,
-    "age_seconds": 1,
+    "age_seconds": 17,
     "heatpump": {
       "available": false,
       "stale": true,
@@ -66,10 +66,10 @@
       "l2_w": null,
       "l3_w": null,
       "updated": "2026-12-28T16:58:08Z",
-      "age_seconds": 50656
+      "age_seconds": 51318
     },
     "washing": {
-      "t": "2026-12-29T07:01:23Z",
+      "t": "2026-12-29T07:13:11Z",
       "switch": "on",
       "power_w": 0.3,
       "energy_kwh": 12.545,
@@ -77,44 +77,24 @@
     }
   },
   "today": {
-    "kwh": 6.866,
+    "kwh": 6.943,
     "nt_kwh": 6.054,
-    "vt_kwh": 0.812,
-    "l1_kwh": 2.529,
-    "l2_kwh": 1.439,
-    "l3_kwh": 2.898,
-    "cost_kc": 23.76,
+    "vt_kwh": 0.89,
+    "l1_kwh": 2.562,
+    "l2_kwh": 1.452,
+    "l3_kwh": 2.93,
+    "cost_kc": 24.08,
     "nt_cost_kc": 20.4,
-    "vt_cost_kc": 3.36,
+    "vt_cost_kc": 3.68,
     "date": "2026-12-29",
-    "projected_cost_kc": 51.56
+    "projected_cost_kc": 51.72
   },
   "series_48h": {
     "bucket_seconds": 300,
     "break_gap_seconds": 21600,
-    "from": "2026-12-27T07:02:24Z",
-    "to": "2026-12-29T07:02:24Z",
+    "from": "2026-12-27T07:13:26Z",
+    "to": "2026-12-29T07:13:26Z",
     "points": [
-      {
-        "t": "2026-12-27T07:05:00Z",
-        "l1": null,
-        "l2": null,
-        "l3": null,
-        "total": null,
-        "hp": null,
-        "wash": null,
-        "rest": null
-      },
-      {
-        "t": "2026-12-27T07:10:00Z",
-        "l1": null,
-        "l2": null,
-        "l3": null,
-        "total": null,
-        "hp": null,
-        "wash": null,
-        "rest": null
-      },
       {
         "t": "2026-12-27T07:15:00Z",
         "l1": null,
@@ -5856,11 +5836,31 @@
         "rest": null
       },
       {
-        "t": "2026-12-29T07:02:24Z",
-        "l1": 181.5,
-        "l2": 70.5,
-        "l3": 169.6,
-        "total": 421.6,
+        "t": "2026-12-29T07:05:00Z",
+        "l1": 181.4,
+        "l2": 70,
+        "l3": 170.6,
+        "total": 422,
+        "hp": null,
+        "wash": 0.3,
+        "rest": null
+      },
+      {
+        "t": "2026-12-29T07:10:00Z",
+        "l1": 180.6,
+        "l2": 66.7,
+        "l3": 174,
+        "total": 421.3,
+        "hp": null,
+        "wash": 0.3,
+        "rest": null
+      },
+      {
+        "t": "2026-12-29T07:13:26Z",
+        "l1": 180.5,
+        "l2": 65.7,
+        "l3": 173.4,
+        "total": 419.6,
         "hp": null,
         "wash": 0.3,
         "rest": null
@@ -5870,8 +5870,8 @@
   "series_7d": {
     "bucket_seconds": 900,
     "break_gap_seconds": 21600,
-    "from": "2026-12-22T07:02:24Z",
-    "to": "2026-12-29T07:02:24Z",
+    "from": "2026-12-22T07:13:26Z",
+    "to": "2026-12-29T07:13:26Z",
     "points": [
       {
         "t": "2026-12-22T07:15:00Z",
@@ -12594,11 +12594,11 @@
         "rest": null
       },
       {
-        "t": "2026-12-29T07:02:24Z",
-        "l1": 181.5,
-        "l2": 70.5,
-        "l3": 169.6,
-        "total": 421.6,
+        "t": "2026-12-29T07:13:26Z",
+        "l1": 180.9,
+        "l2": 67.7,
+        "l3": 172.5,
+        "total": 421,
         "hp": null,
         "wash": 0.3,
         "rest": null
@@ -12608,8 +12608,8 @@
   "series_30d": {
     "bucket_seconds": 3600,
     "break_gap_seconds": 21600,
-    "from": "2026-11-29T07:02:24Z",
-    "to": "2026-12-29T07:02:24Z",
+    "from": "2026-11-29T07:13:26Z",
+    "to": "2026-12-29T07:13:26Z",
     "points": [
       {
         "t": "2026-11-29T08:00:00Z",
@@ -19812,11 +19812,11 @@
         "rest": null
       },
       {
-        "t": "2026-12-29T07:02:24Z",
-        "l1": 181.5,
-        "l2": 70.5,
-        "l3": 169.6,
-        "total": 421.6,
+        "t": "2026-12-29T07:13:26Z",
+        "l1": 180.9,
+        "l2": 67.7,
+        "l3": 172.5,
+        "total": 421,
         "hp": null,
         "wash": 0.3,
         "rest": null
@@ -20306,15 +20306,15 @@
     },
     {
       "date": "2026-12-29",
-      "kwh": 6.866,
+      "kwh": 6.943,
       "nt_kwh": 6.054,
-      "vt_kwh": 0.812,
-      "l1_kwh": 2.529,
-      "l2_kwh": 1.439,
-      "l3_kwh": 2.898,
-      "cost_kc": 23.76,
+      "vt_kwh": 0.89,
+      "l1_kwh": 2.562,
+      "l2_kwh": 1.452,
+      "l3_kwh": 2.93,
+      "cost_kc": 24.08,
       "nt_cost_kc": 20.4,
-      "vt_cost_kc": 3.36,
+      "vt_cost_kc": 3.68,
       "peak_l1_w": 1665,
       "peak_l2_w": 1363.6,
       "peak_l3_w": 1557.3,
