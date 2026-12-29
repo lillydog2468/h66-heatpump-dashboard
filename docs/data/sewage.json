@@ -2,17 +2,17 @@
   "schema": 1,
   "sample": false,
   "available": true,
-  "updated": "2026-12-29T10:09:41Z",
+  "updated": "2026-12-29T10:21:05Z",
   "partial": false,
   "water": {
     "level": "low",
     "switch": "off",
     "since": "2026-12-28T23:15:52Z",
-    "duration_seconds": 39229
+    "duration_seconds": 39913
   },
   "valve": {
-    "position": "pumping",
-    "since": "2026-12-29T07:15:55Z",
+    "position": "aeration",
+    "since": "2026-12-29T10:16:10Z",
     "moving": false,
     "aeration_relay": "off",
     "pumping_relay": "off",
@@ -20,11 +20,11 @@
     "pumping_device_id": 461
   },
   "compressor": {
-    "state": "running",
-    "running": true,
-    "switch": "on",
-    "since": "2026-12-29T07:15:52Z",
-    "run_seconds": 10429,
+    "state": "off",
+    "running": false,
+    "switch": "off",
+    "since": "2026-12-29T10:16:25Z",
+    "run_seconds": 0,
     "long_run": false,
     "long_run_hours": 12.0
   },
@@ -209,20 +209,49 @@
       "kind": "compressor_run",
       "t": "2026-12-29T07:15:52Z",
       "start": "2026-12-29T07:15:52Z",
-      "stop": null,
-      "duration_seconds": 10429,
-      "running": true,
+      "stop": "2026-12-29T10:16:25Z",
+      "duration_seconds": 10833,
+      "running": false,
       "start_seen": true,
-      "summary": "Compressor running for 2 h 53 min"
+      "summary": "Compressor ran for 3 hours"
     },
     {
       "t": "2026-12-29T07:15:55Z",
       "kind": "valve_pumping",
       "summary": "Valve switched to pumping: air into the container 1 airlift, lifting water across into container 2"
+    },
+    {
+      "t": "2026-12-29T10:16:10Z",
+      "kind": "valve_aeration",
+      "summary": "Valve switched to aeration: air bubbling into container 1 only, with no transfer to container 2"
     }
   ],
   "history_hours": 48,
   "rule_activity": [
+    {
+      "t": "2026-12-29T10:16:25Z",
+      "rule_id": 795,
+      "rule_name": "Pump after 8 h float low",
+      "badge": "Rule 795 · Pump after 8 h float low",
+      "summary": "The float in container 1 had stayed low for 8 hours, so a pumping cycle was started to lift water across into container 2.",
+      "source": "rule",
+      "devices": [
+        421,
+        488
+      ]
+    },
+    {
+      "t": "2026-12-29T10:16:10Z",
+      "rule_id": 795,
+      "rule_name": "Pump after 8 h float low",
+      "badge": "Rule 795 · Pump after 8 h float low",
+      "summary": "The float in container 1 had stayed low for 8 hours, so a pumping cycle was started to lift water across into container 2.",
+      "source": "rule",
+      "devices": [
+        421,
+        461
+      ]
+    },
     {
       "t": "2026-12-29T07:15:52Z",
       "rule_id": 795,
@@ -665,11 +694,11 @@
     }
   ],
   "rule_now": {
-    "summary": "The water in container 1 is low, the valve is pumping, and the compressor is running. Compressed air is going into the container 1 airlift, which lifts water across into container 2. Last rule activity: Rule 795 · Pump after 8 h float low at 2026-12-29T07:15:52Z. The float in container 1 had stayed low for 8 hours, so a pumping cycle was started to lift water across into container 2.",
+    "summary": "The water in container 1 is low, the valve is aeration, and the compressor is off. Compressed air is bubbling into container 1 only, with no transfer to container 2. Last rule activity: Rule 795 · Pump after 8 h float low at 2026-12-29T10:16:25Z. The float in container 1 had stayed low for 8 hours, so a pumping cycle was started to lift water across into container 2.",
     "rule_id": 795,
     "rule_name": "Pump after 8 h float low",
     "badge": "Rule 795 · Pump after 8 h float low",
-    "since": "2026-12-29T07:15:52Z",
+    "since": "2026-12-29T10:16:25Z",
     "last_summary": "The float in container 1 had stayed low for 8 hours, so a pumping cycle was started to lift water across into container 2."
   }
 }
