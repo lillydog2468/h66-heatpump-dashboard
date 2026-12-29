@@ -2,13 +2,13 @@
   "schema": 1,
   "sample": false,
   "available": true,
-  "updated": "2026-12-29T16:48:27Z",
+  "updated": "2026-12-29T16:59:30Z",
   "partial": false,
   "water": {
     "level": "low",
     "switch": "off",
     "since": "2026-12-28T23:15:52Z",
-    "duration_seconds": 63155
+    "duration_seconds": 63818
   },
   "valve": {
     "position": "aeration",
@@ -54,16 +54,6 @@
       "running": false,
       "start_seen": true,
       "summary": "Compressor ran for 79 h 37 min"
-    },
-    {
-      "t": "2026-12-27T16:58:44Z",
-      "kind": "water_high",
-      "summary": "Water level in container 1 went high"
-    },
-    {
-      "t": "2026-12-27T16:58:58Z",
-      "kind": "valve_pumping",
-      "summary": "Valve switched to pumping: air into the container 1 airlift, lifting water across into container 2"
     },
     {
       "t": "2026-12-28T08:25:24Z",
@@ -613,30 +603,6 @@
       "rule_name": "Stuck-high alert",
       "badge": "Rule 792 · Stuck-high alert",
       "summary": "The float switch in container 1 reported that the water dropped to Low, which can trigger Rule 792 · Stuck-high alert.",
-      "source": "rule",
-      "devices": [
-        375
-      ]
-    },
-    {
-      "t": "2026-12-27T16:58:55Z",
-      "rule_id": 790,
-      "rule_name": "Float high/low",
-      "badge": "Rule 790 · Float high/low",
-      "summary": "Water in container 1 rose to High (held for 10 s) — switched the valve to Pumping so air goes into the container 1 airlift and water is lifted across into container 2, turned the compressor on.",
-      "source": "rule",
-      "devices": [
-        421,
-        461,
-        488
-      ]
-    },
-    {
-      "t": "2026-12-27T16:58:44Z",
-      "rule_id": 792,
-      "rule_name": "Stuck-high alert",
-      "badge": "Rule 792 · Stuck-high alert",
-      "summary": "The float switch in container 1 reported that the water rose to High, which can trigger Rule 792 · Stuck-high alert.",
       "source": "rule",
       "devices": [
         375
