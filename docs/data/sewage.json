@@ -2,17 +2,17 @@
   "schema": 1,
   "sample": false,
   "available": true,
-  "updated": "2026-12-30T18:51:12Z",
+  "updated": "2026-12-30T19:02:07Z",
   "partial": false,
   "water": {
-    "level": "low",
-    "switch": "off",
-    "since": "2026-12-30T18:26:16Z",
-    "duration_seconds": 1496
+    "level": "high",
+    "switch": "on",
+    "since": "2026-12-30T18:56:17Z",
+    "duration_seconds": 350
   },
   "valve": {
-    "position": "aeration",
-    "since": "2026-12-30T18:26:26Z",
+    "position": "pumping",
+    "since": "2026-12-30T18:56:31Z",
     "moving": false,
     "aeration_relay": "off",
     "pumping_relay": "off",
@@ -24,14 +24,14 @@
     "running": true,
     "switch": "on",
     "since": "2026-12-30T10:08:55Z",
-    "run_seconds": 31337,
+    "run_seconds": 31992,
     "long_run": false,
     "long_run_hours": 12.0
   },
   "agitation": {
-    "active": true,
-    "switch": "on",
-    "since": "2026-12-30T18:26:26Z"
+    "active": false,
+    "switch": "off",
+    "since": "2026-12-30T18:56:28Z"
   },
   "warnings": {
     "valve_conflict": false,
@@ -230,10 +230,10 @@
       "t": "2026-12-30T10:08:55Z",
       "start": "2026-12-30T10:08:55Z",
       "stop": null,
-      "duration_seconds": 31337,
+      "duration_seconds": 31992,
       "running": true,
       "start_seen": true,
-      "summary": "Compressor running for 8 h 42 min"
+      "summary": "Compressor running for 8 h 53 min"
     },
     {
       "t": "2026-12-30T10:08:58Z",
@@ -284,10 +284,50 @@
       "t": "2026-12-30T18:26:26Z",
       "kind": "agitation_start",
       "summary": "Agitation cycle started in container 1"
+    },
+    {
+      "t": "2026-12-30T18:56:17Z",
+      "kind": "water_high",
+      "summary": "Water level in container 1 went high"
+    },
+    {
+      "t": "2026-12-30T18:56:28Z",
+      "kind": "agitation_stop",
+      "summary": "Agitation cycle ended in container 1"
+    },
+    {
+      "t": "2026-12-30T18:56:31Z",
+      "kind": "valve_pumping",
+      "summary": "Valve switched to pumping: air into the container 1 airlift, lifting water across into container 2"
     }
   ],
   "history_hours": 48,
   "rule_activity": [
+    {
+      "t": "2026-12-30T18:56:28Z",
+      "rule_id": 790,
+      "rule_name": "Float high/low",
+      "badge": "Rule 790 · Float high/low",
+      "summary": "Water in container 1 rose to High (held for 10 s) — cancelled agitation in container 1, switched the valve to Pumping so air goes into the container 1 airlift and water is lifted across into container 2, turned the compressor on.",
+      "source": "rule",
+      "devices": [
+        421,
+        461,
+        463,
+        488
+      ]
+    },
+    {
+      "t": "2026-12-30T18:56:17Z",
+      "rule_id": 792,
+      "rule_name": "Stuck-high alert",
+      "badge": "Rule 792 · Stuck-high alert",
+      "summary": "The float switch in container 1 reported that the water rose to High, which can trigger Rule 792 · Stuck-high alert.",
+      "source": "rule",
+      "devices": [
+        375
+      ]
+    },
     {
       "t": "2026-12-30T18:26:26Z",
       "rule_id": 789,
@@ -848,11 +888,11 @@
     }
   ],
   "rule_now": {
-    "summary": "The water in container 1 is low, the valve is aeration, and the compressor is running. Compressed air is bubbling into container 1 only, with no transfer to container 2. Last rule activity: Rule 789 · Agitation run at 2026-12-30T18:26:26Z. Aeration run started — pulsed the valve to Aeration and ran the compressor so air bubbles into container 1 only.",
-    "rule_id": 789,
-    "rule_name": "Agitation run",
-    "badge": "Rule 789 · Agitation run",
-    "since": "2026-12-30T18:26:26Z",
-    "last_summary": "Aeration run started — pulsed the valve to Aeration and ran the compressor so air bubbles into container 1 only."
+    "summary": "The water in container 1 is high, the valve is pumping, and the compressor is running. Compressed air is going into the container 1 airlift, which lifts water across into container 2. Last rule activity: Rule 790 · Float high/low at 2026-12-30T18:56:28Z. Water in container 1 rose to High (held for 10 s) — cancelled agitation in container 1, switched the valve to Pumping so air goes into the container 1 airlift and water is lifted across into container 2, turned the compressor on.",
+    "rule_id": 790,
+    "rule_name": "Float high/low",
+    "badge": "Rule 790 · Float high/low",
+    "since": "2026-12-30T18:56:28Z",
+    "last_summary": "Water in container 1 rose to High (held for 10 s) — cancelled agitation in container 1, switched the valve to Pumping so air goes into the container 1 airlift and water is lifted across into container 2, turned the compressor on."
   }
 }
