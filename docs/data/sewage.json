@@ -2,17 +2,17 @@
   "schema": 1,
   "sample": false,
   "available": true,
-  "updated": "2026-12-30T09:22:28Z",
+  "updated": "2026-12-30T09:33:32Z",
   "partial": false,
   "water": {
     "level": "low",
     "switch": "off",
     "since": "2026-12-30T00:43:17Z",
-    "duration_seconds": 31151
+    "duration_seconds": 31815
   },
   "valve": {
-    "position": "pumping",
-    "since": "2026-12-30T08:00:04Z",
+    "position": "aeration",
+    "since": "2026-12-30T09:32:04Z",
     "moving": false,
     "aeration_relay": "off",
     "pumping_relay": "off",
@@ -23,15 +23,15 @@
     "state": "running",
     "running": true,
     "switch": "on",
-    "since": "2026-12-30T08:00:02Z",
-    "run_seconds": 4946,
+    "since": "2026-12-30T09:32:04Z",
+    "run_seconds": 88,
     "long_run": false,
     "long_run_hours": 12.0
   },
   "agitation": {
-    "active": false,
-    "switch": "off",
-    "since": "2026-12-30T00:48:43Z"
+    "active": true,
+    "switch": "on",
+    "since": "2026-12-30T09:32:04Z"
   },
   "warnings": {
     "valve_conflict": false,
@@ -229,20 +229,137 @@
       "kind": "compressor_run",
       "t": "2026-12-30T08:00:02Z",
       "start": "2026-12-30T08:00:02Z",
-      "stop": null,
-      "duration_seconds": 4946,
-      "running": true,
+      "stop": "2026-12-30T09:31:05Z",
+      "duration_seconds": 5463,
+      "running": false,
       "start_seen": true,
-      "summary": "Compressor running for 1 h 22 min"
+      "summary": "Compressor ran for 1 h 31 min"
     },
     {
       "t": "2026-12-30T08:00:04Z",
       "kind": "valve_pumping",
       "summary": "Valve switched to pumping: air into the container 1 airlift, lifting water across into container 2"
+    },
+    {
+      "t": "2026-12-30T09:30:29Z",
+      "kind": "valve_aeration",
+      "summary": "Valve switched to aeration: air bubbling into container 1 only, with no transfer to container 2"
+    },
+    {
+      "t": "2026-12-30T09:30:29Z",
+      "kind": "agitation_start",
+      "summary": "Agitation cycle started in container 1"
+    },
+    {
+      "t": "2026-12-30T09:31:03Z",
+      "kind": "agitation_stop",
+      "summary": "Agitation cycle ended in container 1"
+    },
+    {
+      "t": "2026-12-30T09:32:04Z",
+      "kind": "valve_aeration",
+      "summary": "Valve switched to aeration: air bubbling into container 1 only, with no transfer to container 2"
+    },
+    {
+      "t": "2026-12-30T09:32:04Z",
+      "kind": "agitation_start",
+      "summary": "Agitation cycle started in container 1"
+    },
+    {
+      "kind": "compressor_run",
+      "t": "2026-12-30T09:32:04Z",
+      "start": "2026-12-30T09:32:04Z",
+      "stop": null,
+      "duration_seconds": 88,
+      "running": true,
+      "start_seen": true,
+      "summary": "Compressor running for 1 min"
     }
   ],
   "history_hours": 48,
   "rule_activity": [
+    {
+      "t": "2026-12-30T09:32:04Z",
+      "rule_id": 789,
+      "rule_name": "Agitation run",
+      "badge": "Rule 789 · Agitation run",
+      "summary": "Aeration run started — pulsed the valve to Aeration and ran the compressor so air bubbles into container 1 only.",
+      "source": "rule",
+      "devices": [
+        421,
+        461
+      ]
+    },
+    {
+      "t": "2026-12-30T09:32:04Z",
+      "rule_id": 823,
+      "rule_name": "3 h manual agitation cap",
+      "badge": "Rule 823 · 3 h manual agitation cap",
+      "summary": "Manual agitation cap is watching the 3 hour limit for container 1.",
+      "source": "rule",
+      "devices": [
+        463
+      ]
+    },
+    {
+      "t": "2026-12-30T09:32:04Z",
+      "rule_id": 789,
+      "rule_name": "Agitation run",
+      "badge": "Rule 789 · Agitation run",
+      "summary": "Aeration run started — pulsed the valve to Aeration and ran the compressor so air bubbles into container 1 only.",
+      "source": "rule",
+      "devices": [
+        488
+      ]
+    },
+    {
+      "t": "2026-12-30T09:31:03Z",
+      "rule_id": 789,
+      "rule_name": "Agitation run",
+      "badge": "Rule 789 · Agitation run",
+      "summary": "Aeration run finished — agitation in container 1 ended and the compressor was turned off.",
+      "source": "rule",
+      "devices": [
+        421,
+        461,
+        463,
+        488
+      ]
+    },
+    {
+      "t": "2026-12-30T09:30:29Z",
+      "rule_id": 789,
+      "rule_name": "Agitation run",
+      "badge": "Rule 789 · Agitation run",
+      "summary": "Aeration run started — pulsed the valve to Aeration and ran the compressor so air bubbles into container 1 only.",
+      "source": "rule",
+      "devices": [
+        421,
+        461
+      ]
+    },
+    {
+      "t": "2026-12-30T09:30:29Z",
+      "rule_id": 823,
+      "rule_name": "3 h manual agitation cap",
+      "badge": "Rule 823 · 3 h manual agitation cap",
+      "summary": "Manual agitation cap is watching the 3 hour limit for container 1.",
+      "source": "rule",
+      "devices": [
+        463
+      ]
+    },
+    {
+      "t": "2026-12-30T09:30:29Z",
+      "rule_id": 789,
+      "rule_name": "Agitation run",
+      "badge": "Rule 789 · Agitation run",
+      "summary": "Aeration run started — pulsed the valve to Aeration and ran the compressor so air bubbles into container 1 only.",
+      "source": "rule",
+      "devices": [
+        488
+      ]
+    },
     {
       "t": "2026-12-30T08:00:01Z",
       "rule_id": 794,
@@ -699,11 +816,11 @@
     }
   ],
   "rule_now": {
-    "summary": "The water in container 1 is low, the valve is pumping, and the compressor is running. Compressed air is going into the container 1 airlift, which lifts water across into container 2. Last rule activity: Rule 794 · Daily 09:00 forced run at 2026-12-30T08:00:01Z. Daily 09:00 scheduled run started a pumping cycle: air into the container 1 airlift, lifting water across into container 2.",
-    "rule_id": 794,
-    "rule_name": "Daily 09:00 forced run",
-    "badge": "Rule 794 · Daily 09:00 forced run",
-    "since": "2026-12-30T08:00:01Z",
-    "last_summary": "Daily 09:00 scheduled run started a pumping cycle: air into the container 1 airlift, lifting water across into container 2."
+    "summary": "The water in container 1 is low, the valve is aeration, and the compressor is running. Compressed air is bubbling into container 1 only, with no transfer to container 2. Last rule activity: Rule 789 · Agitation run at 2026-12-30T09:32:04Z. Aeration run started — pulsed the valve to Aeration and ran the compressor so air bubbles into container 1 only.",
+    "rule_id": 789,
+    "rule_name": "Agitation run",
+    "badge": "Rule 789 · Agitation run",
+    "since": "2026-12-30T09:32:04Z",
+    "last_summary": "Aeration run started — pulsed the valve to Aeration and ran the compressor so air bubbles into container 1 only."
   }
 }
