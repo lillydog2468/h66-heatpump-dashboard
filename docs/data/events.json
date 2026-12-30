@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-30T16:06:04Z",
+  "updated": "2026-12-30T16:17:02Z",
   "events": [
     {
       "t": "2026-12-09T18:16:31Z",
@@ -966,12 +966,6 @@
       "to": 0,
       "unit": "min",
       "id": "7209"
-    },
-    {
-      "t": "2026-12-24T16:19:11Z",
-      "kind": "boost_control",
-      "summary": "Extra Hot Water aborted: the heat pump alarm came on, boost set to 0",
-      "minutes": 120
     },
     {
       "t": "2026-12-24T18:48:27Z",
@@ -3618,6 +3612,14 @@
       "from": 0,
       "to": 1,
       "mode": "hot_water"
+    },
+    {
+      "t": "2026-12-30T16:11:03Z",
+      "kind": "valve_change",
+      "summary": "Diverter valve moved to heating",
+      "from": 1,
+      "to": 0,
+      "mode": "heating"
     }
   ]
 }
