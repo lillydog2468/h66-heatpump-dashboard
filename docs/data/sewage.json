@@ -2,13 +2,13 @@
   "schema": 1,
   "sample": false,
   "available": true,
-  "updated": "2026-12-30T23:05:57Z",
+  "updated": "2026-12-30T23:17:07Z",
   "partial": false,
   "water": {
     "level": "low",
     "switch": "off",
     "since": "2026-12-30T21:07:34Z",
-    "duration_seconds": 7103
+    "duration_seconds": 7773
   },
   "valve": {
     "position": "aeration",
@@ -54,21 +54,6 @@
       "running": false,
       "start_seen": true,
       "summary": "Compressor ran for 79 h 37 min"
-    },
-    {
-      "t": "2026-12-28T23:15:52Z",
-      "kind": "water_low",
-      "summary": "Water level in container 1 went low"
-    },
-    {
-      "t": "2026-12-28T23:16:02Z",
-      "kind": "valve_aeration",
-      "summary": "Valve switched to aeration: air bubbling into container 1 only, with no transfer to container 2"
-    },
-    {
-      "t": "2026-12-28T23:16:02Z",
-      "kind": "agitation_start",
-      "summary": "Agitation cycle started in container 1"
     },
     {
       "t": "2026-12-28T23:21:17Z",
@@ -757,51 +742,6 @@
         461,
         463,
         488
-      ]
-    },
-    {
-      "t": "2026-12-28T23:16:02Z",
-      "rule_id": 789,
-      "rule_name": "Agitation run",
-      "badge": "Rule 789 · Agitation run",
-      "summary": "Aeration run started — pulsed the valve to Aeration and ran the compressor so air bubbles into container 1 only.",
-      "source": "rule",
-      "devices": [
-        421,
-        461
-      ]
-    },
-    {
-      "t": "2026-12-28T23:16:02Z",
-      "rule_id": 790,
-      "rule_name": "Float high/low",
-      "badge": "Rule 790 · Float high/low",
-      "summary": "Float high/low rule ran after the water level in container 1 settled.",
-      "source": "rule",
-      "devices": [
-        463
-      ]
-    },
-    {
-      "t": "2026-12-28T23:16:02Z",
-      "rule_id": 789,
-      "rule_name": "Agitation run",
-      "badge": "Rule 789 · Agitation run",
-      "summary": "Aeration run started — pulsed the valve to Aeration and ran the compressor so air bubbles into container 1 only.",
-      "source": "rule",
-      "devices": [
-        488
-      ]
-    },
-    {
-      "t": "2026-12-28T23:15:52Z",
-      "rule_id": 792,
-      "rule_name": "Stuck-high alert",
-      "badge": "Rule 792 · Stuck-high alert",
-      "summary": "The float switch in container 1 reported that the water dropped to Low, which can trigger Rule 792 · Stuck-high alert.",
-      "source": "rule",
-      "devices": [
-        375
       ]
     }
   ],
