@@ -2,13 +2,13 @@
   "schema": 1,
   "sample": false,
   "available": true,
-  "updated": "2026-12-30T19:02:07Z",
+  "updated": "2026-12-30T19:13:18Z",
   "partial": false,
   "water": {
     "level": "high",
     "switch": "on",
     "since": "2026-12-30T18:56:17Z",
-    "duration_seconds": 350
+    "duration_seconds": 1021
   },
   "valve": {
     "position": "pumping",
@@ -24,7 +24,7 @@
     "running": true,
     "switch": "on",
     "since": "2026-12-30T10:08:55Z",
-    "run_seconds": 31992,
+    "run_seconds": 32663,
     "long_run": false,
     "long_run_hours": 12.0
   },
@@ -230,10 +230,10 @@
       "t": "2026-12-30T10:08:55Z",
       "start": "2026-12-30T10:08:55Z",
       "stop": null,
-      "duration_seconds": 31992,
+      "duration_seconds": 32663,
       "running": true,
       "start_seen": true,
-      "summary": "Compressor running for 8 h 53 min"
+      "summary": "Compressor running for 9 h 4 min"
     },
     {
       "t": "2026-12-30T10:08:58Z",
