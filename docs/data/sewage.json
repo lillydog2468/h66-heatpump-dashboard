@@ -2,13 +2,13 @@
   "schema": 1,
   "sample": false,
   "available": true,
-  "updated": "2026-12-30T23:17:07Z",
+  "updated": "2026-12-30T23:28:11Z",
   "partial": false,
   "water": {
     "level": "low",
     "switch": "off",
     "since": "2026-12-30T21:07:34Z",
-    "duration_seconds": 7773
+    "duration_seconds": 8437
   },
   "valve": {
     "position": "aeration",
@@ -45,21 +45,6 @@
     "completed": true
   },
   "timeline": [
-    {
-      "kind": "compressor_run",
-      "t": "2026-12-25T15:43:41Z",
-      "start": "2026-12-25T15:43:41Z",
-      "stop": "2026-12-28T23:21:18Z",
-      "duration_seconds": 286657,
-      "running": false,
-      "start_seen": true,
-      "summary": "Compressor ran for 79 h 37 min"
-    },
-    {
-      "t": "2026-12-28T23:21:17Z",
-      "kind": "agitation_stop",
-      "summary": "Agitation cycle ended in container 1"
-    },
     {
       "kind": "compressor_run",
       "t": "2026-12-29T07:15:52Z",
@@ -727,20 +712,6 @@
       "devices": [
         421,
         461,
-        488
-      ]
-    },
-    {
-      "t": "2026-12-28T23:21:17Z",
-      "rule_id": 789,
-      "rule_name": "Agitation run",
-      "badge": "Rule 789 · Agitation run",
-      "summary": "Aeration run finished — agitation in container 1 ended and the compressor was turned off.",
-      "source": "rule",
-      "devices": [
-        421,
-        461,
-        463,
         488
       ]
     }
