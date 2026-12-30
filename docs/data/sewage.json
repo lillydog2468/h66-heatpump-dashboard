@@ -2,13 +2,13 @@
   "schema": 1,
   "sample": false,
   "available": true,
-  "updated": "2026-12-30T21:13:17Z",
+  "updated": "2026-12-30T21:24:36Z",
   "partial": false,
   "water": {
     "level": "low",
     "switch": "off",
     "since": "2026-12-30T21:07:34Z",
-    "duration_seconds": 343
+    "duration_seconds": 1022
   },
   "valve": {
     "position": "aeration",
@@ -54,21 +54,6 @@
       "running": false,
       "start_seen": true,
       "summary": "Compressor ran for 79 h 37 min"
-    },
-    {
-      "t": "2026-12-28T21:16:49Z",
-      "kind": "water_high",
-      "summary": "Water level in container 1 went high"
-    },
-    {
-      "t": "2026-12-28T21:17:00Z",
-      "kind": "agitation_stop",
-      "summary": "Agitation cycle ended in container 1"
-    },
-    {
-      "t": "2026-12-28T21:17:03Z",
-      "kind": "valve_pumping",
-      "summary": "Valve switched to pumping: air into the container 1 airlift, lifting water across into container 2"
     },
     {
       "t": "2026-12-28T23:15:52Z",
@@ -814,42 +799,6 @@
       "rule_name": "Stuck-high alert",
       "badge": "Rule 792 · Stuck-high alert",
       "summary": "The float switch in container 1 reported that the water dropped to Low, which can trigger Rule 792 · Stuck-high alert.",
-      "source": "rule",
-      "devices": [
-        375
-      ]
-    },
-    {
-      "t": "2026-12-28T21:17:00Z",
-      "rule_id": 790,
-      "rule_name": "Float high/low",
-      "badge": "Rule 790 · Float high/low",
-      "summary": "Water in container 1 rose to High (held for 10 s) — cancelled agitation in container 1, switched the valve to Pumping so air goes into the container 1 airlift and water is lifted across into container 2.",
-      "source": "rule",
-      "devices": [
-        421,
-        461,
-        463
-      ]
-    },
-    {
-      "t": "2026-12-28T21:16:59Z",
-      "rule_id": 790,
-      "rule_name": "Float high/low",
-      "badge": "Rule 790 · Float high/low",
-      "summary": "Water in container 1 rose to High (held for 10 s) — turned the compressor on.",
-      "source": "rule",
-      "devices": [
-        421,
-        488
-      ]
-    },
-    {
-      "t": "2026-12-28T21:16:49Z",
-      "rule_id": 792,
-      "rule_name": "Stuck-high alert",
-      "badge": "Rule 792 · Stuck-high alert",
-      "summary": "The float switch in container 1 reported that the water rose to High, which can trigger Rule 792 · Stuck-high alert.",
       "source": "rule",
       "devices": [
         375
