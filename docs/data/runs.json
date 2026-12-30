@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-30T13:34:48Z",
+  "updated": "2026-12-30T13:45:53Z",
   "timezone": "Europe/Prague",
   "status": {
     "compressor": {
-      "running": false,
-      "since": null,
-      "detail": null,
-      "since_seen": null,
-      "valve": "heating"
+      "running": true,
+      "since": "2026-12-30T13:42:17Z",
+      "detail": "hot water",
+      "since_seen": true,
+      "valve": "hot water"
     },
     "immersion": {
       "running": false,
@@ -22,18 +22,18 @@
   },
   "summary": {
     "last_24h": {
-      "compressor_h": 3.75,
-      "compressor_heating_h": 1.73,
-      "compressor_hot_water_h": 2.03,
+      "compressor_h": 3.63,
+      "compressor_heating_h": 1.63,
+      "compressor_hot_water_h": 2,
       "immersion_h": 0,
-      "combined_h": 3.75
+      "combined_h": 3.63
     },
     "last_7d": {
-      "compressor_h": 18.1,
-      "compressor_heating_h": 6.45,
-      "compressor_hot_water_h": 11.66,
+      "compressor_h": 18,
+      "compressor_heating_h": 6.38,
+      "compressor_hot_water_h": 11.62,
       "immersion_h": 16.72,
-      "combined_h": 34.82
+      "combined_h": 34.72
     }
   },
   "lifetime_h": {
@@ -42,6 +42,16 @@
     "source": "Rego run-hour counters"
   },
   "runs": [
+    {
+      "unit": "compressor",
+      "detail": "hot water",
+      "start": "2026-12-30T13:42:17Z",
+      "stop": null,
+      "running": true,
+      "duration_seconds": 216,
+      "start_seen": true,
+      "stop_estimated": false
+    },
     {
       "unit": "compressor",
       "detail": "hot water",
@@ -529,16 +539,6 @@
       "stop": "2026-12-28T08:03:45Z",
       "running": false,
       "duration_seconds": 1053,
-      "start_seen": true,
-      "stop_estimated": false
-    },
-    {
-      "unit": "immersion",
-      "detail": "steps 1 + 2",
-      "start": "2026-12-28T06:29:17Z",
-      "stop": "2026-12-28T07:03:02Z",
-      "running": false,
-      "duration_seconds": 2025,
       "start_seen": true,
       "stop_estimated": false
     }
