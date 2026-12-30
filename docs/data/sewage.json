@@ -2,13 +2,13 @@
   "schema": 1,
   "sample": false,
   "available": true,
-  "updated": "2026-12-30T13:23:38Z",
+  "updated": "2026-12-30T13:34:54Z",
   "partial": false,
   "water": {
     "level": "high",
     "switch": "on",
     "since": "2026-12-30T12:57:45Z",
-    "duration_seconds": 1553
+    "duration_seconds": 2229
   },
   "valve": {
     "position": "pumping",
@@ -24,7 +24,7 @@
     "running": true,
     "switch": "on",
     "since": "2026-12-30T10:08:55Z",
-    "run_seconds": 11683,
+    "run_seconds": 12359,
     "long_run": false,
     "long_run_hours": 12.0
   },
@@ -54,21 +54,6 @@
       "running": false,
       "start_seen": true,
       "summary": "Compressor ran for 79 h 37 min"
-    },
-    {
-      "t": "2026-12-28T13:30:16Z",
-      "kind": "water_low",
-      "summary": "Water level in container 1 went low"
-    },
-    {
-      "t": "2026-12-28T13:30:26Z",
-      "kind": "agitation_start",
-      "summary": "Agitation cycle started in container 1"
-    },
-    {
-      "t": "2026-12-28T13:30:27Z",
-      "kind": "valve_aeration",
-      "summary": "Valve switched to aeration: air bubbling into container 1 only, with no transfer to container 2"
     },
     {
       "t": "2026-12-28T13:56:38Z",
@@ -290,10 +275,10 @@
       "t": "2026-12-30T10:08:55Z",
       "start": "2026-12-30T10:08:55Z",
       "stop": null,
-      "duration_seconds": 11683,
+      "duration_seconds": 12359,
       "running": true,
       "start_seen": true,
-      "summary": "Compressor running for 3 h 14 min"
+      "summary": "Compressor running for 3 h 25 min"
     },
     {
       "t": "2026-12-30T10:08:58Z",
@@ -886,42 +871,6 @@
       "rule_name": "Stuck-high alert",
       "badge": "Rule 792 · Stuck-high alert",
       "summary": "The float switch in container 1 reported that the water rose to High, which can trigger Rule 792 · Stuck-high alert.",
-      "source": "rule",
-      "devices": [
-        375
-      ]
-    },
-    {
-      "t": "2026-12-28T13:30:27Z",
-      "rule_id": 789,
-      "rule_name": "Agitation run",
-      "badge": "Rule 789 · Agitation run",
-      "summary": "Aeration run started — pulsed the valve to Aeration and ran the compressor so air bubbles into container 1 only.",
-      "source": "rule",
-      "devices": [
-        421,
-        461,
-        488
-      ]
-    },
-    {
-      "t": "2026-12-28T13:30:26Z",
-      "rule_id": 790,
-      "rule_name": "Float high/low",
-      "badge": "Rule 790 · Float high/low",
-      "summary": "Valve pulse finished after the motorised valve reached position.",
-      "source": "rule",
-      "devices": [
-        461,
-        463
-      ]
-    },
-    {
-      "t": "2026-12-28T13:30:16Z",
-      "rule_id": 792,
-      "rule_name": "Stuck-high alert",
-      "badge": "Rule 792 · Stuck-high alert",
-      "summary": "The float switch in container 1 reported that the water dropped to Low, which can trigger Rule 792 · Stuck-high alert.",
       "source": "rule",
       "devices": [
         375
