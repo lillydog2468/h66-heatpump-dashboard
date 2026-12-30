@@ -2,13 +2,13 @@
   "schema": 1,
   "sample": false,
   "available": true,
-  "updated": "2026-12-30T09:33:32Z",
+  "updated": "2026-12-30T09:44:23Z",
   "partial": false,
   "water": {
     "level": "low",
     "switch": "off",
     "since": "2026-12-30T00:43:17Z",
-    "duration_seconds": 31815
+    "duration_seconds": 32466
   },
   "valve": {
     "position": "aeration",
@@ -24,7 +24,7 @@
     "running": true,
     "switch": "on",
     "since": "2026-12-30T09:32:04Z",
-    "run_seconds": 88,
+    "run_seconds": 739,
     "long_run": false,
     "long_run_hours": 12.0
   },
@@ -270,10 +270,10 @@
       "t": "2026-12-30T09:32:04Z",
       "start": "2026-12-30T09:32:04Z",
       "stop": null,
-      "duration_seconds": 88,
+      "duration_seconds": 739,
       "running": true,
       "start_seen": true,
-      "summary": "Compressor running for 1 min"
+      "summary": "Compressor running for 12 min"
     }
   ],
   "history_hours": 48,
@@ -515,7 +515,8 @@
       "summary": "Aeration run started — pulsed the valve to Aeration and ran the compressor so air bubbles into container 1 only.",
       "source": "rule",
       "devices": [
-        421
+        421,
+        461
       ]
     },
     {
@@ -523,10 +524,9 @@
       "rule_id": 790,
       "rule_name": "Float high/low",
       "badge": "Rule 790 · Float high/low",
-      "summary": "Valve pulse finished after the motorised valve reached position.",
+      "summary": "Float high/low rule ran after the water level in container 1 settled.",
       "source": "rule",
       "devices": [
-        461,
         463
       ]
     },
