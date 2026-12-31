@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-31T13:39:42Z",
+  "updated": "2026-12-31T13:50:33Z",
   "status": {
     "version": "360801",
     "controller": "Rego 600",
-    "system_time": "14:39:42",
-    "uptime": "5d, 3h, 37m",
+    "system_time": "14:50:33",
+    "uptime": "5d, 3h, 48m",
     "boot_count": 99,
     "set_count": 15,
     "hd_online": "down",
@@ -53,36 +53,36 @@
       "label": "Brine in",
       "device_name": "Brine in/Evaporator",
       "group": "temperature",
-      "value": 10.8,
+      "value": 10.9,
       "unit": "°C",
-      "display": "10.8 °C"
+      "display": "10.9 °C"
     },
     {
       "id": "0006",
       "label": "Brine out",
       "device_name": "Brine out/Condenser",
       "group": "temperature",
-      "value": 11.2,
+      "value": 11.3,
       "unit": "°C",
-      "display": "11.2 °C"
+      "display": "11.3 °C"
     },
     {
       "id": "0007",
       "label": "Outdoor",
       "device_name": "Outdoor",
       "group": "temperature",
-      "value": 9.3,
+      "value": 9.2,
       "unit": "°C",
-      "display": "9.3 °C"
+      "display": "9.2 °C"
     },
     {
       "id": "0009",
       "label": "Hot water, top",
       "device_name": "Warm water 1 / Top",
       "group": "temperature",
-      "value": 42.2,
+      "value": 41.6,
       "unit": "°C",
-      "display": "42.2 °C"
+      "display": "41.6 °C"
     },
     {
       "id": "000B",
@@ -107,9 +107,9 @@
       "label": "Heating setpoint",
       "device_name": "Heating setpoint",
       "group": "temperature",
-      "value": 24.6,
+      "value": 24.7,
       "unit": "°C",
-      "display": "24.6 °C"
+      "display": "24.7 °C"
     },
     {
       "id": "0111",
