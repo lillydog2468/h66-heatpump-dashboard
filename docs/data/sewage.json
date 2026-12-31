@@ -2,13 +2,13 @@
   "schema": 1,
   "sample": false,
   "available": true,
-  "updated": "2026-12-31T07:12:36Z",
+  "updated": "2026-12-31T07:23:27Z",
   "partial": false,
   "water": {
     "level": "high",
     "switch": "on",
     "since": "2026-12-31T06:54:02Z",
-    "duration_seconds": 1114
+    "duration_seconds": 1765
   },
   "valve": {
     "position": "pumping",
@@ -24,7 +24,7 @@
     "running": true,
     "switch": "on",
     "since": "2026-12-31T06:54:12Z",
-    "run_seconds": 1104,
+    "run_seconds": 1755,
     "long_run": false,
     "long_run_hours": 12.0
   },
@@ -54,11 +54,6 @@
       "running": false,
       "start_seen": true,
       "summary": "Compressor ran for 3 hours"
-    },
-    {
-      "t": "2026-12-29T07:15:55Z",
-      "kind": "valve_pumping",
-      "summary": "Valve switched to pumping: air into the container 1 airlift, lifting water across into container 2"
     },
     {
       "t": "2026-12-29T10:16:10Z",
@@ -270,10 +265,10 @@
       "t": "2026-12-31T06:54:12Z",
       "start": "2026-12-31T06:54:12Z",
       "stop": null,
-      "duration_seconds": 1104,
+      "duration_seconds": 1755,
       "running": true,
       "start_seen": true,
-      "summary": "Compressor running for 18 min"
+      "summary": "Compressor running for 29 min"
     },
     {
       "t": "2026-12-31T06:54:15Z",
@@ -744,19 +739,6 @@
       "devices": [
         421,
         461
-      ]
-    },
-    {
-      "t": "2026-12-29T07:15:52Z",
-      "rule_id": 795,
-      "rule_name": "Pump after 8 h float low",
-      "badge": "Rule 795 · Pump after 8 h float low",
-      "summary": "The float in container 1 had stayed low for 8 hours, so a pumping cycle was started to lift water across into container 2.",
-      "source": "rule",
-      "devices": [
-        421,
-        461,
-        488
       ]
     }
   ],
