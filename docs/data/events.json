@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-31T20:48:20Z",
+  "updated": "2026-12-31T20:59:36Z",
   "events": [
     {
       "t": "2026-12-09T18:16:31Z",
@@ -966,11 +966,6 @@
       "to": 0,
       "unit": "min",
       "id": "7209"
-    },
-    {
-      "t": "2026-12-25T20:14:21Z",
-      "kind": "compressor_stop",
-      "summary": "Compressor stopped"
     },
     {
       "t": "2026-12-25T20:14:21Z",
@@ -3659,6 +3654,11 @@
       "t": "2026-12-31T20:11:50Z",
       "kind": "compressor_stop",
       "summary": "Compressor stopped"
+    },
+    {
+      "t": "2026-12-31T20:54:08Z",
+      "kind": "compressor_start",
+      "summary": "Compressor started"
     }
   ]
 }
