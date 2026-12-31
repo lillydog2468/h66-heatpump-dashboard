@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-31T16:56:22Z",
+  "updated": "2026-12-31T17:07:22Z",
   "status": {
     "version": "360801",
     "controller": "Rego 600",
-    "system_time": "17:56:22",
-    "uptime": "5d, 6h, 54m",
+    "system_time": "18:07:22",
+    "uptime": "5d, 7h, 5m",
     "boot_count": 99,
     "set_count": 16,
     "hd_online": "down",
@@ -26,9 +26,9 @@
       "label": "Radiator return",
       "device_name": "Radiator Return",
       "group": "temperature",
-      "value": 22.2,
+      "value": 22.1,
       "unit": "°C",
-      "display": "22.2 °C"
+      "display": "22.1 °C"
     },
     {
       "id": "0003",
@@ -62,18 +62,18 @@
       "label": "Brine out",
       "device_name": "Brine out/Condenser",
       "group": "temperature",
-      "value": 18.4,
+      "value": 18.8,
       "unit": "°C",
-      "display": "18.4 °C"
+      "display": "18.8 °C"
     },
     {
       "id": "0007",
       "label": "Outdoor",
       "device_name": "Outdoor",
       "group": "temperature",
-      "value": 7.6,
+      "value": 7.4,
       "unit": "°C",
-      "display": "7.6 °C"
+      "display": "7.4 °C"
     },
     {
       "id": "0009",
@@ -89,9 +89,9 @@
       "label": "Hot gas",
       "device_name": "Hot gas",
       "group": "temperature",
-      "value": 11.8,
+      "value": 11.6,
       "unit": "°C",
-      "display": "11.8 °C"
+      "display": "11.6 °C"
     },
     {
       "id": "3104",
