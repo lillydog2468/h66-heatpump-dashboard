@@ -1,29 +1,29 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-31T23:44:43Z",
+  "updated": "2026-12-31T23:55:40Z",
   "commissioned_year": 2004,
   "age_years": 23,
   "age_label": "approx., ~23 years",
   "timezone": "Europe/Prague",
   "counters": {
-    "compressor_heating_h": 10072,
+    "compressor_heating_h": 10073,
     "compressor_hot_water_h": 13080,
     "aux_heating_h": 1040,
     "aux_hot_water_h": 1448
   },
   "totals": {
-    "compressor_h": 23152,
+    "compressor_h": 23153,
     "aux_h": 2488,
-    "heating_h": 11112,
+    "heating_h": 11113,
     "hot_water_h": 14528
   },
   "per_year": {
-    "compressor_h": 1006.6,
+    "compressor_h": 1006.7,
     "aux_h": 108.2,
-    "heating_h": 483.1,
+    "heating_h": 483.2,
     "hot_water_h": 631.7,
-    "compressor_heating_h": 437.9,
+    "compressor_heating_h": 438,
     "compressor_hot_water_h": 568.7,
     "aux_heating_h": 45.2,
     "aux_hot_water_h": 63
@@ -39,8 +39,8 @@
   "power_configured": false,
   "since_start": {
     "from": "2026-12-09T15:51:38Z",
-    "to": "2026-12-31T23:44:43Z",
-    "compressor_heating_h": 37,
+    "to": "2026-12-31T23:55:40Z",
+    "compressor_heating_h": 38,
     "compressor_hot_water_h": 47,
     "aux_heating_h": 21,
     "aux_hot_water_h": 15
@@ -663,8 +663,8 @@
       "aux_hot_water_h": 1448
     },
     {
-      "t": "2026-12-31T23:44:43Z",
-      "compressor_heating_h": 10072,
+      "t": "2026-12-31T23:55:40Z",
+      "compressor_heating_h": 10073,
       "compressor_hot_water_h": 13080,
       "aux_heating_h": 1040,
       "aux_hot_water_h": 1448
@@ -858,7 +858,7 @@
     {
       "date": "2027-01-01",
       "partial": false,
-      "compressor_heating_h": 0,
+      "compressor_heating_h": 1,
       "compressor_hot_water_h": 0,
       "aux_heating_h": 0,
       "aux_hot_water_h": 0
@@ -888,7 +888,7 @@
     },
     {
       "week": "2026-W53",
-      "compressor_heating_h": 3,
+      "compressor_heating_h": 4,
       "compressor_hot_water_h": 8,
       "aux_heating_h": 5,
       "aux_hot_water_h": 4
