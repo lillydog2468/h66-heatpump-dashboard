@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2026-12-31T15:50:36Z",
+  "updated": "2026-12-31T16:01:32Z",
   "timezone": "Europe/Prague",
   "status": {
     "compressor": {
@@ -48,7 +48,7 @@
       "start": "2026-12-31T15:40:51Z",
       "stop": null,
       "running": true,
-      "duration_seconds": 585,
+      "duration_seconds": 1241,
       "start_seen": true,
       "stop_estimated": false
     },
