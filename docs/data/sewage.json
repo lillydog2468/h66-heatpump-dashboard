@@ -2,19 +2,19 @@
   "schema": 1,
   "sample": false,
   "available": true,
-  "updated": "2027-01-01T20:11:04Z",
+  "updated": "2027-01-01T20:22:20Z",
   "partial": false,
   "water": {
     "level": "low",
     "switch": "off",
     "since": "2027-01-01T20:10:46Z",
-    "duration_seconds": 18
+    "duration_seconds": 694
   },
   "valve": {
     "position": "aeration",
     "since": "2027-01-01T20:10:56Z",
-    "moving": true,
-    "aeration_relay": "on",
+    "moving": false,
+    "aeration_relay": "off",
     "pumping_relay": "off",
     "aeration_device_id": 421,
     "pumping_device_id": 461
@@ -24,7 +24,7 @@
     "running": true,
     "switch": "on",
     "since": "2027-01-01T09:42:50Z",
-    "run_seconds": 37694,
+    "run_seconds": 38370,
     "long_run": false,
     "long_run_hours": 12.0
   },
@@ -215,10 +215,10 @@
       "t": "2027-01-01T09:42:50Z",
       "start": "2027-01-01T09:42:50Z",
       "stop": null,
-      "duration_seconds": 37694,
+      "duration_seconds": 38370,
       "running": true,
       "start_seen": true,
-      "summary": "Compressor running for 10 h 28 min"
+      "summary": "Compressor running for 10 h 39 min"
     },
     {
       "t": "2027-01-01T09:42:53Z",
@@ -929,7 +929,7 @@
     }
   ],
   "rule_now": {
-    "summary": "The water in container 1 is low, the valve is moving, and the compressor is running. Last rule activity: Rule 789 · Agitation run at 2027-01-01T20:10:56Z. Aeration run started — pulsed the valve to Aeration and ran the compressor so air bubbles into container 1 only.",
+    "summary": "The water in container 1 is low, the valve is aeration, and the compressor is running. Compressed air is bubbling into container 1 only, with no transfer to container 2. Last rule activity: Rule 789 · Agitation run at 2027-01-01T20:10:56Z. Aeration run started — pulsed the valve to Aeration and ran the compressor so air bubbles into container 1 only.",
     "rule_id": 789,
     "rule_name": "Agitation run",
     "badge": "Rule 789 · Agitation run",
