@@ -2,13 +2,13 @@
   "schema": 1,
   "sample": false,
   "available": true,
-  "updated": "2027-01-01T21:07:25Z",
+  "updated": "2027-01-01T21:18:27Z",
   "partial": false,
   "water": {
     "level": "high",
     "switch": "on",
     "since": "2027-01-01T20:40:50Z",
-    "duration_seconds": 1595
+    "duration_seconds": 2257
   },
   "valve": {
     "position": "pumping",
@@ -24,7 +24,7 @@
     "running": true,
     "switch": "on",
     "since": "2027-01-01T09:42:50Z",
-    "run_seconds": 41075,
+    "run_seconds": 41737,
     "long_run": false,
     "long_run_hours": 12.0
   },
@@ -45,36 +45,6 @@
     "completed": true
   },
   "timeline": [
-    {
-      "kind": "compressor_run",
-      "t": "2026-12-30T10:08:55Z",
-      "start": "2026-12-30T10:08:55Z",
-      "stop": "2026-12-30T21:13:00Z",
-      "duration_seconds": 39845,
-      "running": false,
-      "start_seen": true,
-      "summary": "Compressor ran for 11 h 4 min"
-    },
-    {
-      "t": "2026-12-30T21:07:34Z",
-      "kind": "water_low",
-      "summary": "Water level in container 1 went low"
-    },
-    {
-      "t": "2026-12-30T21:07:45Z",
-      "kind": "valve_aeration",
-      "summary": "Valve switched to aeration: air bubbling into container 1 only, with no transfer to container 2"
-    },
-    {
-      "t": "2026-12-30T21:07:45Z",
-      "kind": "agitation_start",
-      "summary": "Agitation cycle started in container 1"
-    },
-    {
-      "t": "2026-12-30T21:13:00Z",
-      "kind": "agitation_stop",
-      "summary": "Agitation cycle ended in container 1"
-    },
     {
       "t": "2026-12-31T06:54:02Z",
       "kind": "water_high",
@@ -215,10 +185,10 @@
       "t": "2027-01-01T09:42:50Z",
       "start": "2027-01-01T09:42:50Z",
       "stop": null,
-      "duration_seconds": 41075,
+      "duration_seconds": 41737,
       "running": true,
       "start_seen": true,
-      "summary": "Compressor running for 11 h 24 min"
+      "summary": "Compressor running for 11 h 35 min"
     },
     {
       "t": "2027-01-01T09:42:53Z",
@@ -853,65 +823,6 @@
       "rule_name": "Stuck-high alert",
       "badge": "Rule 792 · Stuck-high alert",
       "summary": "The float switch in container 1 reported that the water rose to High, which can trigger Rule 792 · Stuck-high alert.",
-      "source": "rule",
-      "devices": [
-        375
-      ]
-    },
-    {
-      "t": "2026-12-30T21:13:00Z",
-      "rule_id": 789,
-      "rule_name": "Agitation run",
-      "badge": "Rule 789 · Agitation run",
-      "summary": "Aeration run finished — agitation in container 1 ended and the compressor was turned off.",
-      "source": "rule",
-      "devices": [
-        421,
-        461,
-        463,
-        488
-      ]
-    },
-    {
-      "t": "2026-12-30T21:07:45Z",
-      "rule_id": 789,
-      "rule_name": "Agitation run",
-      "badge": "Rule 789 · Agitation run",
-      "summary": "Aeration run started — pulsed the valve to Aeration and ran the compressor so air bubbles into container 1 only.",
-      "source": "rule",
-      "devices": [
-        421,
-        461
-      ]
-    },
-    {
-      "t": "2026-12-30T21:07:45Z",
-      "rule_id": 790,
-      "rule_name": "Float high/low",
-      "badge": "Rule 790 · Float high/low",
-      "summary": "Float high/low rule ran after the water level in container 1 settled.",
-      "source": "rule",
-      "devices": [
-        463
-      ]
-    },
-    {
-      "t": "2026-12-30T21:07:45Z",
-      "rule_id": 789,
-      "rule_name": "Agitation run",
-      "badge": "Rule 789 · Agitation run",
-      "summary": "Aeration run started — pulsed the valve to Aeration and ran the compressor so air bubbles into container 1 only.",
-      "source": "rule",
-      "devices": [
-        488
-      ]
-    },
-    {
-      "t": "2026-12-30T21:07:34Z",
-      "rule_id": 792,
-      "rule_name": "Stuck-high alert",
-      "badge": "Rule 792 · Stuck-high alert",
-      "summary": "The float switch in container 1 reported that the water dropped to Low, which can trigger Rule 792 · Stuck-high alert.",
       "source": "rule",
       "devices": [
         375
