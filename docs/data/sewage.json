@@ -2,13 +2,13 @@
   "schema": 1,
   "sample": false,
   "available": true,
-  "updated": "2027-01-01T07:58:06Z",
+  "updated": "2027-01-01T08:09:22Z",
   "partial": false,
   "water": {
     "level": "low",
     "switch": "off",
     "since": "2026-12-31T23:15:37Z",
-    "duration_seconds": 31349
+    "duration_seconds": 32025
   },
   "valve": {
     "position": "aeration",
@@ -54,11 +54,6 @@
       "running": false,
       "start_seen": true,
       "summary": "Compressor ran for 1 h 31 min"
-    },
-    {
-      "t": "2026-12-30T08:00:04Z",
-      "kind": "valve_pumping",
-      "summary": "Valve switched to pumping: air into the container 1 airlift, lifting water across into container 2"
     },
     {
       "t": "2026-12-30T09:30:29Z",
@@ -944,19 +939,6 @@
       "summary": "Aeration run started — pulsed the valve to Aeration and ran the compressor so air bubbles into container 1 only.",
       "source": "rule",
       "devices": [
-        488
-      ]
-    },
-    {
-      "t": "2026-12-30T08:00:01Z",
-      "rule_id": 794,
-      "rule_name": "Daily 09:00 forced run",
-      "badge": "Rule 794 · Daily 09:00 forced run",
-      "summary": "Daily 09:00 scheduled run started a pumping cycle: air into the container 1 airlift, lifting water across into container 2.",
-      "source": "rule",
-      "devices": [
-        421,
-        461,
         488
       ]
     }
