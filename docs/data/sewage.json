@@ -2,13 +2,13 @@
   "schema": 1,
   "sample": false,
   "available": true,
-  "updated": "2027-01-01T21:40:54Z",
+  "updated": "2027-01-01T21:52:18Z",
   "partial": false,
   "water": {
     "level": "high",
     "switch": "on",
     "since": "2027-01-01T20:40:50Z",
-    "duration_seconds": 3604
+    "duration_seconds": 4288
   },
   "valve": {
     "position": "pumping",
@@ -24,8 +24,8 @@
     "running": true,
     "switch": "on",
     "since": "2027-01-01T09:42:50Z",
-    "run_seconds": 43084,
-    "long_run": false,
+    "run_seconds": 43768,
+    "long_run": true,
     "long_run_hours": 12.0
   },
   "agitation": {
@@ -35,8 +35,14 @@
   },
   "warnings": {
     "valve_conflict": false,
-    "compressor_long_run": false,
-    "items": []
+    "compressor_long_run": true,
+    "items": [
+      {
+        "kind": "compressor_long_run",
+        "level": "warning",
+        "text": "The sewage compressor has been running for more than 12 hours, which is unusual."
+      }
+    ]
   },
   "last_pump_down": {
     "start": "2027-01-01T17:03:33Z",
@@ -185,10 +191,10 @@
       "t": "2027-01-01T09:42:50Z",
       "start": "2027-01-01T09:42:50Z",
       "stop": null,
-      "duration_seconds": 43084,
+      "duration_seconds": 43768,
       "running": true,
       "start_seen": true,
-      "summary": "Compressor running for 11 h 58 min"
+      "summary": "Compressor running for 12 h 9 min"
     },
     {
       "t": "2027-01-01T09:42:53Z",
