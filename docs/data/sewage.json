@@ -2,13 +2,13 @@
   "schema": 1,
   "sample": false,
   "available": true,
-  "updated": "2027-01-01T22:46:34Z",
+  "updated": "2027-01-01T22:57:11Z",
   "partial": false,
   "water": {
     "level": "low",
     "switch": "off",
     "since": "2027-01-01T22:44:30Z",
-    "duration_seconds": 124
+    "duration_seconds": 761
   },
   "valve": {
     "position": "aeration",
@@ -20,29 +20,23 @@
     "pumping_device_id": 461
   },
   "compressor": {
-    "state": "running",
-    "running": true,
-    "switch": "on",
-    "since": "2027-01-01T09:42:50Z",
-    "run_seconds": 47024,
-    "long_run": true,
+    "state": "off",
+    "running": false,
+    "switch": "off",
+    "since": "2027-01-01T22:49:56Z",
+    "run_seconds": 0,
+    "long_run": false,
     "long_run_hours": 12.0
   },
   "agitation": {
-    "active": true,
-    "switch": "on",
-    "since": "2027-01-01T22:44:41Z"
+    "active": false,
+    "switch": "off",
+    "since": "2027-01-01T22:49:56Z"
   },
   "warnings": {
     "valve_conflict": false,
-    "compressor_long_run": true,
-    "items": [
-      {
-        "kind": "compressor_long_run",
-        "level": "warning",
-        "text": "The sewage compressor has been running for more than 12 hours, which is unusual."
-      }
-    ]
+    "compressor_long_run": false,
+    "items": []
   },
   "last_pump_down": {
     "start": "2027-01-01T20:40:50Z",
@@ -190,11 +184,11 @@
       "kind": "compressor_run",
       "t": "2027-01-01T09:42:50Z",
       "start": "2027-01-01T09:42:50Z",
-      "stop": null,
-      "duration_seconds": 47024,
-      "running": true,
+      "stop": "2027-01-01T22:49:56Z",
+      "duration_seconds": 47226,
+      "running": false,
       "start_seen": true,
-      "summary": "Compressor running for 13 h 3 min"
+      "summary": "Compressor ran for 13 h 7 min"
     },
     {
       "t": "2027-01-01T09:42:53Z",
@@ -305,10 +299,29 @@
       "t": "2027-01-01T22:44:41Z",
       "kind": "agitation_start",
       "summary": "Agitation cycle started in container 1"
+    },
+    {
+      "t": "2027-01-01T22:49:56Z",
+      "kind": "agitation_stop",
+      "summary": "Agitation cycle ended in container 1"
     }
   ],
   "history_hours": 48,
   "rule_activity": [
+    {
+      "t": "2027-01-01T22:49:56Z",
+      "rule_id": 789,
+      "rule_name": "Agitation run",
+      "badge": "Rule 789 · Agitation run",
+      "summary": "Aeration run finished — agitation in container 1 ended and the compressor was turned off.",
+      "source": "rule",
+      "devices": [
+        421,
+        461,
+        463,
+        488
+      ]
+    },
     {
       "t": "2027-01-01T22:44:41Z",
       "rule_id": 789,
@@ -946,11 +959,11 @@
     }
   ],
   "rule_now": {
-    "summary": "The water in container 1 is low, the valve is aeration, and the compressor is running. Compressed air is bubbling into container 1 only, with no transfer to container 2. Last rule activity: Rule 789 · Agitation run at 2027-01-01T22:44:41Z. Aeration run started — pulsed the valve to Aeration and ran the compressor so air bubbles into container 1 only.",
+    "summary": "The water in container 1 is low, the valve is aeration, and the compressor is off. Compressed air is bubbling into container 1 only, with no transfer to container 2. Last rule activity: Rule 789 · Agitation run at 2027-01-01T22:49:56Z. Aeration run finished — agitation in container 1 ended and the compressor was turned off.",
     "rule_id": 789,
     "rule_name": "Agitation run",
     "badge": "Rule 789 · Agitation run",
-    "since": "2027-01-01T22:44:41Z",
-    "last_summary": "Aeration run started — pulsed the valve to Aeration and ran the compressor so air bubbles into container 1 only."
+    "since": "2027-01-01T22:49:56Z",
+    "last_summary": "Aeration run finished — agitation in container 1 ended and the compressor was turned off."
   }
 }
