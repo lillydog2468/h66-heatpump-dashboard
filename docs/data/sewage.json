@@ -2,13 +2,13 @@
   "schema": 1,
   "sample": false,
   "available": true,
-  "updated": "2027-01-01T09:27:22Z",
+  "updated": "2027-01-01T09:38:07Z",
   "partial": false,
   "water": {
     "level": "low",
     "switch": "off",
     "since": "2026-12-31T23:15:37Z",
-    "duration_seconds": 36705
+    "duration_seconds": 37350
   },
   "valve": {
     "position": "aeration",
@@ -45,41 +45,6 @@
     "completed": true
   },
   "timeline": [
-    {
-      "kind": "compressor_run",
-      "t": "2026-12-30T08:00:02Z",
-      "start": "2026-12-30T08:00:02Z",
-      "stop": "2026-12-30T09:31:05Z",
-      "duration_seconds": 5463,
-      "running": false,
-      "start_seen": true,
-      "summary": "Compressor ran for 1 h 31 min"
-    },
-    {
-      "t": "2026-12-30T09:30:29Z",
-      "kind": "valve_aeration",
-      "summary": "Valve switched to aeration: air bubbling into container 1 only, with no transfer to container 2"
-    },
-    {
-      "t": "2026-12-30T09:30:29Z",
-      "kind": "agitation_start",
-      "summary": "Agitation cycle started in container 1"
-    },
-    {
-      "t": "2026-12-30T09:31:03Z",
-      "kind": "agitation_stop",
-      "summary": "Agitation cycle ended in container 1"
-    },
-    {
-      "t": "2026-12-30T09:32:04Z",
-      "kind": "valve_aeration",
-      "summary": "Valve switched to aeration: air bubbling into container 1 only, with no transfer to container 2"
-    },
-    {
-      "t": "2026-12-30T09:32:04Z",
-      "kind": "agitation_start",
-      "summary": "Agitation cycle started in container 1"
-    },
     {
       "kind": "compressor_run",
       "t": "2026-12-30T09:32:04Z",
@@ -857,88 +822,6 @@
         421,
         461,
         463,
-        488
-      ]
-    },
-    {
-      "t": "2026-12-30T09:32:04Z",
-      "rule_id": 789,
-      "rule_name": "Agitation run",
-      "badge": "Rule 789 · Agitation run",
-      "summary": "Aeration run started — pulsed the valve to Aeration and ran the compressor so air bubbles into container 1 only.",
-      "source": "rule",
-      "devices": [
-        421,
-        461
-      ]
-    },
-    {
-      "t": "2026-12-30T09:32:04Z",
-      "rule_id": 823,
-      "rule_name": "3 h manual agitation cap",
-      "badge": "Rule 823 · 3 h manual agitation cap",
-      "summary": "Manual agitation cap is watching the 3 hour limit for container 1.",
-      "source": "rule",
-      "devices": [
-        463
-      ]
-    },
-    {
-      "t": "2026-12-30T09:32:04Z",
-      "rule_id": 789,
-      "rule_name": "Agitation run",
-      "badge": "Rule 789 · Agitation run",
-      "summary": "Aeration run started — pulsed the valve to Aeration and ran the compressor so air bubbles into container 1 only.",
-      "source": "rule",
-      "devices": [
-        488
-      ]
-    },
-    {
-      "t": "2026-12-30T09:31:03Z",
-      "rule_id": 789,
-      "rule_name": "Agitation run",
-      "badge": "Rule 789 · Agitation run",
-      "summary": "Aeration run finished — agitation in container 1 ended and the compressor was turned off.",
-      "source": "rule",
-      "devices": [
-        421,
-        461,
-        463,
-        488
-      ]
-    },
-    {
-      "t": "2026-12-30T09:30:29Z",
-      "rule_id": 789,
-      "rule_name": "Agitation run",
-      "badge": "Rule 789 · Agitation run",
-      "summary": "Aeration run started — pulsed the valve to Aeration and ran the compressor so air bubbles into container 1 only.",
-      "source": "rule",
-      "devices": [
-        421,
-        461
-      ]
-    },
-    {
-      "t": "2026-12-30T09:30:29Z",
-      "rule_id": 823,
-      "rule_name": "3 h manual agitation cap",
-      "badge": "Rule 823 · 3 h manual agitation cap",
-      "summary": "Manual agitation cap is watching the 3 hour limit for container 1.",
-      "source": "rule",
-      "devices": [
-        463
-      ]
-    },
-    {
-      "t": "2026-12-30T09:30:29Z",
-      "rule_id": 789,
-      "rule_name": "Agitation run",
-      "badge": "Rule 789 · Agitation run",
-      "summary": "Aeration run started — pulsed the valve to Aeration and ran the compressor so air bubbles into container 1 only.",
-      "source": "rule",
-      "devices": [
         488
       ]
     }
