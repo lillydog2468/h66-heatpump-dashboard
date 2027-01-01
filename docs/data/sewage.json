@@ -2,17 +2,17 @@
   "schema": 1,
   "sample": false,
   "available": true,
-  "updated": "2027-01-01T09:38:07Z",
+  "updated": "2027-01-01T09:49:15Z",
   "partial": false,
   "water": {
-    "level": "low",
-    "switch": "off",
-    "since": "2026-12-31T23:15:37Z",
-    "duration_seconds": 37350
+    "level": "high",
+    "switch": "on",
+    "since": "2027-01-01T09:42:40Z",
+    "duration_seconds": 395
   },
   "valve": {
-    "position": "aeration",
-    "since": "2026-12-31T23:15:48Z",
+    "position": "pumping",
+    "since": "2027-01-01T09:42:53Z",
     "moving": false,
     "aeration_relay": "off",
     "pumping_relay": "off",
@@ -20,11 +20,11 @@
     "pumping_device_id": 461
   },
   "compressor": {
-    "state": "off",
-    "running": false,
-    "switch": "off",
-    "since": "2026-12-31T23:21:03Z",
-    "run_seconds": 0,
+    "state": "running",
+    "running": true,
+    "switch": "on",
+    "since": "2027-01-01T09:42:50Z",
+    "run_seconds": 385,
     "long_run": false,
     "long_run_hours": 12.0
   },
@@ -289,10 +289,54 @@
       "t": "2026-12-31T23:21:03Z",
       "kind": "agitation_stop",
       "summary": "Agitation cycle ended in container 1"
+    },
+    {
+      "t": "2027-01-01T09:42:40Z",
+      "kind": "water_high",
+      "summary": "Water level in container 1 went high"
+    },
+    {
+      "kind": "compressor_run",
+      "t": "2027-01-01T09:42:50Z",
+      "start": "2027-01-01T09:42:50Z",
+      "stop": null,
+      "duration_seconds": 385,
+      "running": true,
+      "start_seen": true,
+      "summary": "Compressor running for 6 min"
+    },
+    {
+      "t": "2027-01-01T09:42:53Z",
+      "kind": "valve_pumping",
+      "summary": "Valve switched to pumping: air into the container 1 airlift, lifting water across into container 2"
     }
   ],
   "history_hours": 48,
   "rule_activity": [
+    {
+      "t": "2027-01-01T09:42:50Z",
+      "rule_id": 790,
+      "rule_name": "Float high/low",
+      "badge": "Rule 790 · Float high/low",
+      "summary": "Water in container 1 rose to High (held for 10 s) — switched the valve to Pumping so air goes into the container 1 airlift and water is lifted across into container 2, turned the compressor on.",
+      "source": "rule",
+      "devices": [
+        421,
+        461,
+        488
+      ]
+    },
+    {
+      "t": "2027-01-01T09:42:40Z",
+      "rule_id": 792,
+      "rule_name": "Stuck-high alert",
+      "badge": "Rule 792 · Stuck-high alert",
+      "summary": "The float switch in container 1 reported that the water rose to High, which can trigger Rule 792 · Stuck-high alert.",
+      "source": "rule",
+      "devices": [
+        375
+      ]
+    },
     {
       "t": "2026-12-31T23:21:03Z",
       "rule_id": 789,
@@ -877,11 +921,11 @@
     }
   ],
   "rule_now": {
-    "summary": "The water in container 1 is low, the valve is aeration, and the compressor is off. Compressed air is bubbling into container 1 only, with no transfer to container 2. Last rule activity: Rule 789 · Agitation run at 2026-12-31T23:21:03Z. Aeration run finished — agitation in container 1 ended and the compressor was turned off.",
-    "rule_id": 789,
-    "rule_name": "Agitation run",
-    "badge": "Rule 789 · Agitation run",
-    "since": "2026-12-31T23:21:03Z",
-    "last_summary": "Aeration run finished — agitation in container 1 ended and the compressor was turned off."
+    "summary": "The water in container 1 is high, the valve is pumping, and the compressor is running. Compressed air is going into the container 1 airlift, which lifts water across into container 2. Last rule activity: Rule 790 · Float high/low at 2027-01-01T09:42:50Z. Water in container 1 rose to High (held for 10 s) — switched the valve to Pumping so air goes into the container 1 airlift and water is lifted across into container 2, turned the compressor on.",
+    "rule_id": 790,
+    "rule_name": "Float high/low",
+    "badge": "Rule 790 · Float high/low",
+    "since": "2027-01-01T09:42:50Z",
+    "last_summary": "Water in container 1 rose to High (held for 10 s) — switched the valve to Pumping so air goes into the container 1 airlift and water is lifted across into container 2, turned the compressor on."
   }
 }
