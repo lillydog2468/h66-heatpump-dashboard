@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2027-01-02T06:36:53Z",
+  "updated": "2027-01-02T06:47:58Z",
   "events": [
     {
       "t": "2026-12-09T18:16:31Z",
@@ -966,13 +966,6 @@
       "to": 0,
       "unit": "min",
       "id": "7209"
-    },
-    {
-      "t": "2026-12-28T08:03:45Z",
-      "kind": "alarm_cleared",
-      "summary": "High pressure switch (HP) cleared",
-      "code": 15,
-      "description": "High pressure switch (HP)"
     },
     {
       "t": "2026-12-28T08:21:42Z",
@@ -3606,6 +3599,11 @@
       "from": 1,
       "to": 0,
       "mode": "heating"
+    },
+    {
+      "t": "2027-01-02T06:40:04Z",
+      "kind": "compressor_stop",
+      "summary": "Compressor stopped"
     }
   ]
 }
