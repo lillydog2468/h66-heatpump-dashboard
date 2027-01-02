@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2027-01-02T02:47:55Z",
+  "updated": "2027-01-02T02:58:58Z",
   "events": [
     {
       "t": "2026-12-09T18:16:31Z",
@@ -966,14 +966,6 @@
       "to": 0,
       "unit": "min",
       "id": "7209"
-    },
-    {
-      "t": "2026-12-27T16:27:26Z",
-      "kind": "valve_change",
-      "summary": "Diverter valve moved to heating",
-      "from": 1,
-      "to": 0,
-      "mode": "heating"
     },
     {
       "t": "2026-12-27T17:22:35Z",
@@ -3639,6 +3631,11 @@
       "t": "2027-01-02T01:08:28Z",
       "kind": "compressor_stop",
       "summary": "Compressor stopped"
+    },
+    {
+      "t": "2027-01-02T02:53:59Z",
+      "kind": "compressor_start",
+      "summary": "Compressor started"
     }
   ]
 }
