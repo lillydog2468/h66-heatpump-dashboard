@@ -43,6 +43,7 @@ from poller.sewage_rules import (
     parse_produced_by,
     parse_rule_events,
     parse_triggered,
+    visual_activity,
 )
 from poller.store import Store
 
@@ -444,6 +445,8 @@ class StoreAndExportTests(unittest.TestCase):
         self.assertTrue(pumping["rule_activity"])
         self.assertEqual(len(pumping["rules_guide"]), 8)
         self.assertTrue(any(item["rule_id"] == 790 for item in pumping["rule_activity"]))
+        self.assertTrue(all(item.get("kind") and item.get("label") and item.get("kinds") for item in pumping["rule_activity"]))
+        self.assertFalse(any(str(item.get("summary") or "").startswith("Valve pulse finished") for item in pumping["rule_activity"]))
         self.assertIn("pumping", pumping["rule_now"]["summary"])
         self.assertIn("container 1", pumping["rule_now"]["summary"])
         self.assertIn("container 2", pumping["rule_now"]["summary"])
@@ -559,6 +562,69 @@ class RuleParseTests(unittest.TestCase):
         self.assertIn("container 1 airlift", feed[0]["summary"])
         self.assertIn("container 2", feed[0]["summary"])
         self.assertEqual(feed[0]["badge"], "Manual / device")
+        self.assertEqual(feed[0]["kind"], "valve_pumping")
+        self.assertEqual(feed[0]["label"], "Valve → Pumping")
+        self.assertIn("valve_pumping", feed[0]["kinds"])
+
+    def test_visual_fields_and_pulse_finish_are_collapsed(self) -> None:
+        payload_float = [
+            {
+                "name": "switch",
+                "value": "on",
+                "date": "2026-12-27T08:58:40+0000",
+                "producedBy": "<a href='/device/edit/375'>Sewage float switch</a>",
+                "triggered": "<ul><li><a href='/installedapp/configure/790'>Sewage - float high/low (10s debounce)</a></li></ul>",
+            }
+        ]
+        payload_valve_on = [
+            {"name": "command-on", "value": "on", "date": "2026-12-27T08:58:51+0000", "producedBy": PRODUCED_RULE},
+            {"name": "switch", "value": "on", "date": "2026-12-27T08:58:51.3+0000", "producedBy": PRODUCED_DEVICE},
+        ]
+        payload_valve_off = [
+            {"name": "command-off", "value": "off", "date": "2026-12-27T08:59:06+0000", "producedBy": PRODUCED_RULE},
+            {"name": "switch", "value": "off", "date": "2026-12-27T08:59:06.2+0000", "producedBy": PRODUCED_DEVICE},
+        ]
+        events = (
+            parse_rule_events(payload_float, 375)
+            + parse_rule_events(payload_valve_on, 461)
+            + parse_rule_events(payload_valve_off, 461)
+        )
+        feed = build_rule_activity(events, now=NOW + timedelta(hours=1))
+        self.assertFalse(any(str(item.get("summary") or "").startswith("Valve pulse finished") for item in feed))
+        self.assertFalse(any("water level in container 1 settled" in str(item.get("summary") or "") for item in feed))
+        pumping = next(item for item in feed if item["rule_id"] == 790 and "Pumping" in item["summary"])
+        self.assertEqual(pumping["kind"], "valve_pumping")
+        self.assertEqual(pumping["label"], "Valve → Pumping")
+        self.assertIn("pumping_start", pumping["kinds"])
+        visual = visual_activity(
+            "Aeration run started — pulsed the valve to Aeration and ran the compressor so air bubbles into container 1 only.",
+            {421: "on", 488: "on"},
+            rule_id=789,
+            manual=False,
+        )
+        self.assertEqual(visual["kind"], "valve_aeration")
+        self.assertEqual(visual["label"], "Valve → Aeration")
+        self.assertIn("aeration_start", visual["kinds"])
+        self.assertIn("compressor_on", visual["kinds"])
+
+    def test_duplicate_aeration_starts_collapse(self) -> None:
+        produced = "<a href='/installedapp/configure/789'>Sewage - agitation run</a>"
+        first = [
+            {"name": "command-on", "value": "on", "date": "2026-12-27T08:25:34+0000", "deviceId": 421, "producedBy": produced},
+            {"name": "switch", "value": "on", "date": "2026-12-27T08:25:34.2+0000", "deviceId": 421, "producedBy": produced},
+        ]
+        second = [
+            {"name": "command-on", "value": "on", "date": "2026-12-27T08:25:36+0000", "deviceId": 488, "producedBy": produced},
+            {"name": "switch", "value": "on", "date": "2026-12-27T08:25:36.2+0000", "deviceId": 488, "producedBy": produced},
+        ]
+        feed = build_rule_activity(
+            parse_rule_events(first, 421) + parse_rule_events(second, 488),
+            now=NOW,
+        )
+        aeration = [item for item in feed if item["rule_id"] == 789]
+        self.assertEqual(len(aeration), 1)
+        self.assertEqual(sorted(aeration[0]["devices"]), [421, 488])
+        self.assertIn(aeration[0]["kind"], {"valve_aeration", "aeration_start"})
 
 
 class SafetyTests(unittest.TestCase):

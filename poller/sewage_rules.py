@@ -18,8 +18,54 @@ from typing import Optional
 from poller.model import iso
 
 CLUSTER_SECONDS = 8
+COLLAPSE_SECONDS = 20
 NOISY_ATTRIBUTES = frozenset({"power", "voltage", "amperage", "energy", "current"})
 KEEP_NAMES = frozenset({"switch", "command-on", "command-off"})
+
+VISUAL_LABELS = {
+    "valve_pumping": "Valve → Pumping",
+    "valve_aeration": "Valve → Aeration",
+    "valve_moving": "Valve moving",
+    "aeration_start": "Aeration started",
+    "aeration_stop": "Aeration finished",
+    "pumping_start": "Pumping started",
+    "pumping_stop": "Pumping stopped",
+    "float_high": "Float high",
+    "float_low": "Float low",
+    "compressor_on": "Compressor on",
+    "compressor_off": "Compressor off",
+    "agitation_start": "Agitation started",
+    "agitation_stop": "Agitation finished",
+    "interlock": "Valve interlock",
+    "stuck_high": "Stuck-high alert",
+    "scheduled_pump": "Daily pump",
+    "forced_pump": "Forced pump",
+    "manual": "Manual action",
+    "settled": "Level settled",
+    "other": "Rule activity",
+}
+
+KIND_PRIORITY = (
+    "stuck_high",
+    "interlock",
+    "valve_pumping",
+    "valve_aeration",
+    "pumping_start",
+    "pumping_stop",
+    "aeration_start",
+    "aeration_stop",
+    "scheduled_pump",
+    "forced_pump",
+    "float_high",
+    "float_low",
+    "compressor_on",
+    "compressor_off",
+    "agitation_start",
+    "agitation_stop",
+    "manual",
+    "settled",
+    "other",
+)
 
 _APP_LINK = re.compile(
     r"installedapp/configure/(\d+)[^>]*>([^<]+)</a>",
@@ -432,6 +478,17 @@ def summarise_cluster(
     source = "rule" if rule_id and not manual else ("manual" if manual else "rule")
     if rule_id in {783, 784}:
         source = "rule"
+    visual = visual_activity(
+        summary,
+        actions,
+        rule_id=rule_id,
+        manual=manual,
+        float_id=float_id,
+        compressor_id=compressor_id,
+        agitation_id=agitation_id,
+        aeration_id=aeration_id,
+        pumping_id=pumping_id,
+    )
     return {
         "t": iso(start),
         "rule_id": rule_id,
@@ -440,7 +497,168 @@ def summarise_cluster(
         "summary": summary,
         "source": source,
         "devices": devices,
+        "kind": visual["kind"],
+        "label": visual["label"],
+        "kinds": visual["kinds"],
     }
+
+
+def visual_activity(
+    summary: str,
+    actions: dict[int, str],
+    *,
+    rule_id: Optional[int],
+    manual: bool,
+    float_id: int = 375,
+    compressor_id: int = 488,
+    agitation_id: int = 463,
+    aeration_id: int = 421,
+    pumping_id: int = 461,
+) -> dict:
+    """Compact icon kinds and a 2–5 word label for the Rule Activity feed."""
+    text = summary or ""
+    kinds: list[str] = []
+
+    def add(kind: str) -> None:
+        if kind not in kinds:
+            kinds.append(kind)
+
+    if actions.get(float_id) == "on" or "rose to High" in text or "went high" in text:
+        add("float_high")
+    if actions.get(float_id) == "off" or "dropped to Low" in text or "went low" in text:
+        add("float_low")
+    if actions.get(pumping_id) == "on" or "valve to Pumping" in text or "turned the valve to Pumping" in text:
+        add("valve_pumping")
+        add("pumping_start")
+    if actions.get(aeration_id) == "on" or "valve to Aeration" in text or "back to aeration" in text:
+        add("valve_aeration")
+    if (
+        actions.get(agitation_id) == "on"
+        or "Aeration run started" in text
+        or "started agitation" in text
+    ):
+        add("aeration_start")
+    if (
+        actions.get(agitation_id) == "off"
+        or "cancelled agitation" in text
+        or "Aeration run finished" in text
+        or "agitation in container 1 ended" in text
+        or "stopped agitation" in text
+    ):
+        add("aeration_stop")
+    if actions.get(compressor_id) == "on" or "compressor on" in text or "ran the compressor" in text:
+        add("compressor_on")
+    if (
+        actions.get(compressor_id) == "off"
+        or "compressor off" in text
+        or "compressor was turned off" in text
+    ):
+        add("compressor_off")
+    if "Pumping stopped" in text or "pumping cycle ended" in text:
+        add("pumping_stop")
+    if rule_id in {783, 784} or text.startswith("Interlock") or "Valve interlock" in text:
+        add("interlock")
+    if text.startswith("Stuck-high alert"):
+        add("stuck_high")
+    if "Daily 09:00" in text:
+        add("scheduled_pump")
+        add("pumping_start")
+        add("valve_pumping")
+    if "stayed low for 8 hours" in text:
+        add("forced_pump")
+        add("pumping_start")
+        add("valve_pumping")
+    if "pumping cycle" in text:
+        add("pumping_start")
+    if manual and not kinds:
+        add("manual")
+    if "settled" in text:
+        add("settled")
+    if "Valve pulse finished" in text:
+        add("valve_moving")
+    if not kinds:
+        add("other")
+
+    kind = next((item for item in KIND_PRIORITY if item in kinds), kinds[0])
+    return {"kind": kind, "label": VISUAL_LABELS.get(kind, VISUAL_LABELS["other"]), "kinds": kinds}
+
+
+def _parse_activity_time(stamp: str) -> Optional[datetime]:
+    from poller.model import parse_iso
+
+    try:
+        return parse_iso(stamp)
+    except (TypeError, ValueError):
+        return None
+
+
+def _is_pulse_finished(item: dict) -> bool:
+    summary = str(item.get("summary") or "")
+    return summary.startswith("Valve pulse finished")
+
+
+def _is_settled_noise(item: dict) -> bool:
+    summary = str(item.get("summary") or "")
+    return "water level in container 1 settled" in summary
+
+
+def _merge_activity_items(prev: dict, item: dict) -> None:
+    prev["devices"] = sorted(set(prev.get("devices") or []) | set(item.get("devices") or []))
+    kinds = list(prev.get("kinds") or [])
+    for kind in item.get("kinds") or []:
+        if kind not in kinds:
+            kinds.append(kind)
+    if kinds:
+        prev["kinds"] = kinds
+        prev["kind"] = next((kind for kind in KIND_PRIORITY if kind in kinds), kinds[0])
+        prev["label"] = VISUAL_LABELS.get(prev["kind"], prev.get("label") or VISUAL_LABELS["other"])
+    summaries = []
+    for text in (prev.get("summary"), item.get("summary")):
+        cleaned = str(text or "").strip()
+        if cleaned and cleaned not in summaries:
+            summaries.append(cleaned)
+    if summaries:
+        prev["summary"] = " ".join(summaries)
+
+
+def collapse_rule_activity(activity: list[dict]) -> list[dict]:
+    """Drop 15 s valve-pulse finish rows and merge nearby actions from the same rule."""
+    collapsed: list[dict] = []
+    for item in activity:
+        if _is_pulse_finished(item) or _is_settled_noise(item):
+            continue
+        if collapsed:
+            prev = collapsed[-1]
+            prev_ts = _parse_activity_time(str(prev.get("t") or ""))
+            item_ts = _parse_activity_time(str(item.get("t") or ""))
+            close = (
+                prev_ts is not None
+                and item_ts is not None
+                and abs((prev_ts - item_ts).total_seconds()) <= COLLAPSE_SECONDS
+            )
+            same_rule = prev.get("rule_id") is not None and prev.get("rule_id") == item.get("rule_id")
+            if same_rule and close:
+                _merge_activity_items(prev, item)
+                continue
+        collapsed.append(dict(item))
+    # A settled/pulse row can sit between two identical starts; merge those leftovers.
+    tightened: list[dict] = []
+    for item in collapsed:
+        if tightened:
+            prev = tightened[-1]
+            prev_ts = _parse_activity_time(str(prev.get("t") or ""))
+            item_ts = _parse_activity_time(str(item.get("t") or ""))
+            close = (
+                prev_ts is not None
+                and item_ts is not None
+                and abs((prev_ts - item_ts).total_seconds()) <= COLLAPSE_SECONDS
+            )
+            same = prev.get("rule_id") == item.get("rule_id") and prev.get("summary") == item.get("summary")
+            if same and close:
+                _merge_activity_items(prev, item)
+                continue
+        tightened.append(item)
+    return tightened
 
 
 def build_rule_activity(
@@ -466,19 +684,20 @@ def build_rule_activity(
         )
         if only_pulse_end:
             continue
-        activity.append(
-            summarise_cluster(
-                cluster,
-                history=events,
-                float_id=float_id,
-                compressor_id=compressor_id,
-                agitation_id=agitation_id,
-                aeration_id=aeration_id,
-                pumping_id=pumping_id,
-            )
+        item = summarise_cluster(
+            cluster,
+            history=events,
+            float_id=float_id,
+            compressor_id=compressor_id,
+            agitation_id=agitation_id,
+            aeration_id=aeration_id,
+            pumping_id=pumping_id,
         )
+        if _is_pulse_finished(item):
+            continue
+        activity.append(item)
     activity.sort(key=lambda item: item["t"], reverse=True)
-    return activity
+    return collapse_rule_activity(activity)
 
 
 def current_rule_narrative(doc: dict, activity: list[dict]) -> dict:
