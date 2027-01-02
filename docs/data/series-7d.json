@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "sample": false,
-  "updated": "2027-01-02T19:00:28Z",
+  "updated": "2027-01-02T19:11:23Z",
   "window": "7d",
-  "from": "2026-12-26T19:00:51Z",
-  "to": "2027-01-02T19:00:51Z",
+  "from": "2026-12-26T19:11:45Z",
+  "to": "2027-01-02T19:11:45Z",
   "binary": "duty",
   "break_gap_seconds": 2700,
   "power_configured": false,
@@ -16635,17 +16635,17 @@
       "hc_delta": 0.816
     },
     {
-      "t": "2027-01-02T19:00:28Z",
-      "brine_in": 10.5,
-      "brine_out": 11,
-      "hc_return": 22.3,
-      "hc_forward": 23.2,
-      "hot_gas": 11.2,
-      "ww_top": 44.9,
+      "t": "2027-01-02T19:11:23Z",
+      "brine_in": 10.583,
+      "brine_out": 11.157,
+      "hc_return": 22.265,
+      "hc_forward": 23.083,
+      "hot_gas": 11.07,
+      "ww_top": 44.565,
       "ww_mid": null,
       "outdoor": 2.3,
       "indoor": null,
-      "rad_return": 23.6,
+      "rad_return": 23.548,
       "rad_forward": null,
       "compressor": 0,
       "valve": 0,
@@ -16657,7 +16657,7 @@
       "power_w": 0,
       "alarm": 0,
       "boost_min": 0,
-      "hc_delta": 0.9
+      "hc_delta": 0.817
     }
   ]
 }
