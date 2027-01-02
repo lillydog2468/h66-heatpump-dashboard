@@ -2,13 +2,13 @@
   "schema": 1,
   "sample": false,
   "available": true,
-  "updated": "2027-01-02T04:47:58Z",
+  "updated": "2027-01-02T04:58:45Z",
   "partial": false,
   "water": {
     "level": "low",
     "switch": "off",
     "since": "2027-01-01T22:44:30Z",
-    "duration_seconds": 21808
+    "duration_seconds": 22455
   },
   "valve": {
     "position": "aeration",
