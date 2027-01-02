@@ -2,13 +2,13 @@
   "schema": 1,
   "sample": false,
   "available": true,
-  "updated": "2027-01-02T17:44:37Z",
+  "updated": "2027-01-02T17:55:24Z",
   "partial": false,
   "water": {
     "level": "high",
     "switch": "on",
     "since": "2027-01-02T16:27:52Z",
-    "duration_seconds": 4605
+    "duration_seconds": 5252
   },
   "valve": {
     "position": "pumping",
@@ -24,7 +24,7 @@
     "running": true,
     "switch": "on",
     "since": "2027-01-02T08:29:10Z",
-    "run_seconds": 33327,
+    "run_seconds": 33974,
     "long_run": false,
     "long_run_hours": 12.0
   },
@@ -47,13 +47,13 @@
   "timeline": [
     {
       "kind": "compressor_run",
-      "t": "2026-12-31T06:54:12Z",
-      "start": "2026-12-31T06:54:12Z",
+      "t": "2026-12-31T17:55:24Z",
+      "start": "2026-12-31T17:55:24Z",
       "stop": "2026-12-31T23:21:03Z",
-      "duration_seconds": 59211,
+      "duration_seconds": 19538,
       "running": false,
-      "start_seen": true,
-      "summary": "Compressor ran for 16 h 26 min"
+      "start_seen": false,
+      "summary": "Compressor ran for 5 h 25 min"
     },
     {
       "t": "2026-12-31T20:37:29Z",
@@ -245,10 +245,10 @@
       "t": "2027-01-02T08:29:10Z",
       "start": "2027-01-02T08:29:10Z",
       "stop": null,
-      "duration_seconds": 33327,
+      "duration_seconds": 33974,
       "running": true,
       "start_seen": true,
-      "summary": "Compressor running for 9 h 15 min"
+      "summary": "Compressor running for 9 h 26 min"
     },
     {
       "t": "2027-01-02T08:29:13Z",
