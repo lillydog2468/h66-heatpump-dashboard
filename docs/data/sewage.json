@@ -2,13 +2,13 @@
   "schema": 1,
   "sample": false,
   "available": true,
-  "updated": "2027-01-02T06:48:06Z",
+  "updated": "2027-01-02T06:59:05Z",
   "partial": false,
   "water": {
     "level": "low",
     "switch": "off",
     "since": "2027-01-01T22:44:30Z",
-    "duration_seconds": 29016
+    "duration_seconds": 29675
   },
   "valve": {
     "position": "aeration",
@@ -46,11 +46,6 @@
   },
   "timeline": [
     {
-      "t": "2026-12-31T06:54:02Z",
-      "kind": "water_high",
-      "summary": "Water level in container 1 went high"
-    },
-    {
       "kind": "compressor_run",
       "t": "2026-12-31T06:54:12Z",
       "start": "2026-12-31T06:54:12Z",
@@ -59,11 +54,6 @@
       "running": false,
       "start_seen": true,
       "summary": "Compressor ran for 16 h 26 min"
-    },
-    {
-      "t": "2026-12-31T06:54:15Z",
-      "kind": "valve_pumping",
-      "summary": "Valve switched to pumping: air into the container 1 airlift, lifting water across into container 2"
     },
     {
       "t": "2026-12-31T09:16:17Z",
@@ -878,30 +868,6 @@
       "rule_name": "Stuck-high alert",
       "badge": "Rule 792 · Stuck-high alert",
       "summary": "The float switch in container 1 reported that the water dropped to Low, which can trigger Rule 792 · Stuck-high alert.",
-      "source": "rule",
-      "devices": [
-        375
-      ]
-    },
-    {
-      "t": "2026-12-31T06:54:12Z",
-      "rule_id": 790,
-      "rule_name": "Float high/low",
-      "badge": "Rule 790 · Float high/low",
-      "summary": "Water in container 1 rose to High (held for 10 s) — switched the valve to Pumping so air goes into the container 1 airlift and water is lifted across into container 2, turned the compressor on.",
-      "source": "rule",
-      "devices": [
-        421,
-        461,
-        488
-      ]
-    },
-    {
-      "t": "2026-12-31T06:54:02Z",
-      "rule_id": 792,
-      "rule_name": "Stuck-high alert",
-      "badge": "Rule 792 · Stuck-high alert",
-      "summary": "The float switch in container 1 reported that the water rose to High, which can trigger Rule 792 · Stuck-high alert.",
       "source": "rule",
       "devices": [
         375
